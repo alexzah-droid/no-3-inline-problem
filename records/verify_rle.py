@@ -98,10 +98,16 @@ def verify_exact_om3(n: int, pts):
 def main():
     paths = [Path(p) for p in sys.argv[1:]]
     if not paths:
-        paths = sorted(Path(__file__).resolve().parent.parent.glob("witnesses/*.rle"))
+        paths = sorted(Path(__file__).resolve().parent.glob("*.rle"))
+    if not paths:
+        raise SystemExit("No RLE files found")
     for p in paths:
-        raw = p.read_text(encoding="utf-8")
-        sha = hashlib.sha256(raw.encode("utf-8")).hexdigest()
+        try:
+            data = p.read_bytes()
+        except OSError as exc:
+            raise SystemExit(f"Cannot read {p}: {exc.strerror}") from None
+        raw = data.decode("utf-8")
+        sha = hashlib.sha256(data).hexdigest()
         n, pts = parse_rle(raw)
         triples, sym = verify_exact_om3(n, pts)
         re_enc = encode_rle(n, pts)

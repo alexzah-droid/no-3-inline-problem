@@ -38,7 +38,7 @@
         "gain_sum": 38
       }
     },
-    "verification": "Decoded coordinates of all 36 RLE files (35 improved bounds + 1 additional C4 witness at n=108, k=196) verified T=0 by two algorithms: records/solver/verify_rle.py and ThomasPrellberg/ntil tools/verify.cpp. Separately, records/verify_rle.py checked RLE re-encoding point-set preservation (36/36 by point set; 33/36 byte-exact, with n=166,174,194 differing in RLE formatting only)."
+    "verification": "All 36 final RLE witnesses were verified T=0 by three programs implementing two algorithms. records/solver/verify_rle.py and ThomasPrellberg/ntil tools/verify.cpp check direction uniqueness. records/verify_rle.py independently enumerates all 154,399,605 triples, checks rotational symmetry and verifies RLE re-encoding (36/36 by point set, 33/36 byte-exact, with n=166,174,194 differing only in formatting)."
   },
   "records": [
     {
