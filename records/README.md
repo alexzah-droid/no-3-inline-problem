@@ -18,6 +18,7 @@ Applying the following criteria in order separates numerical implications from s
 - `112.rle`: Xuanyi Liu, Shixu Liu, Xiaochen Liao, Jingsong Zhou, Dewei Li.
 - `131.rle`: JackYBT (AI-agent search: Gemini, Codex).
 - `136.rle`, `140.rle`, `144.rle`, `148.rle`, `152.rle`, `156.rle`, `160.rle`, `164.rle`, `168.rle`, `172.rle`, `176.rle`, `180.rle`, `184.rle`, `188.rle`, `192.rle`, `196.rle`: kiro_conic (rStation).
+- Other Phase 2A sources include `80` by Harrison Green, `89`, `91`, `96`, `121` and `122` by JackYBT, and `117` by Xuanyi Liu, Shixu Liu, Xiaochen Liao, Jingsong Zhou and Dewei Li.
 
 ## Complete Table of 35 Verified Configurations
 
