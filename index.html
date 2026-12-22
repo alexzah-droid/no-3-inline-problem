@@ -768,6 +768,173 @@
     transform: scale(1.12);
   }
 
+
+  /* ==================== POLISH PASS: VISUALS, ANIMATIONS, ROTATION, MOBILE ==================== */
+  body { overflow-x: clip; }
+  .hud-value, .stat-value, .progress-head, .rot-badge, .crystal-num, .pill-count, .n-btn {
+    font-variant-numeric: tabular-nums;
+  }
+  .card {
+    box-shadow: 0 1px 2px rgba(31, 41, 55, 0.04), 0 8px 24px rgba(31, 41, 55, 0.05);
+    transition: box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+  .board-card {
+    box-shadow: 0 2px 6px rgba(31, 41, 55, 0.05), 0 14px 34px rgba(79, 70, 229, 0.07);
+    transition: box-shadow 0.22s ease;
+  }
+  .btn {
+    min-height: 42px;
+    padding: 9px 14px;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+  }
+  .btn:hover:not(:disabled) {
+    transform: translateY(-1.5px);
+    box-shadow: 0 5px 14px rgba(79, 70, 229, 0.13);
+  }
+  .btn:active:not(:disabled) {
+    transform: translateY(0) scale(0.97);
+    box-shadow: 0 1px 4px rgba(31, 41, 55, 0.08);
+  }
+  .btn:focus-visible, .n-btn:focus-visible, .submode-btn:focus-visible, .mode-tab:focus-visible {
+    outline: 2.5px solid var(--primary);
+    outline-offset: 2px;
+  }
+  .n-btn {
+    min-width: 44px;
+    min-height: 42px;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .n-btn:hover { transform: translateY(-1px); }
+  .n-btn:active { transform: translateY(0) scale(0.96); }
+  .submode-btn {
+    min-height: 38px;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .rot-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 36px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 800;
+    background: var(--primary-soft);
+    color: var(--primary);
+    border: 1px solid #c7d2fe;
+    line-height: 1.2;
+  }
+  .btn-rotate:hover:not(:disabled) .rot-badge {
+    background: #ffffff;
+  }
+  .victory-rot-note {
+    display: none;
+    margin: 8px 0 0;
+    padding: 7px 11px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid #bae6fd;
+    color: #0369a1;
+    font-size: 0.84rem;
+    font-weight: 700;
+  }
+  .victory-rot-note.show { display: block; animation: popIn 0.2s ease; }
+
+  /* 4-metric scannable HUD (4 cols desktop, 2x2 mobile) */
+  .game-hud {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .hud-pill {
+    box-shadow: 0 1px 3px rgba(31, 41, 55, 0.04);
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.18s ease;
+  }
+  .hud-value {
+    font-size: 1.04rem;
+    line-height: 1.25;
+  }
+  .hud-sub {
+    font-size: 0.76rem;
+    color: var(--muted);
+    margin-top: 2px;
+    font-weight: 600;
+  }
+
+  /* Smooth forbidden-cell fading & crystal spring animations */
+  .cell-bg { transition: fill 0.22s ease; }
+  .cell-blocked-fx {
+    opacity: 0;
+    transition: opacity 0.22s ease;
+    pointer-events: none;
+  }
+  .cell-blocked-fx.is-blocked { opacity: 1; }
+  .cell-hit { -webkit-tap-highlight-color: transparent; }
+  .cell-hit.is-free:hover { fill: rgba(79, 70, 229, 0.08); }
+  .crystal-node {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .crystal-node.pop-in {
+    animation: crystalPopIn 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+  .crystal-ghost.pop-out {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: crystalPopOut 0.19s ease-in forwards;
+  }
+  @keyframes crystalPopIn {
+    0% { opacity: 0; transform: scale(0.35); }
+    70% { opacity: 1; transform: scale(1.12); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+  @keyframes crystalPopOut {
+    0% { opacity: 0.95; transform: scale(1); }
+    100% { opacity: 0; transform: scale(0.3); }
+  }
+  .board-svg-wrap.rot-pulse {
+    animation: boardRotatePulse 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes boardRotatePulse {
+    0% { transform: rotate(-10deg) scale(0.985); }
+    100% { transform: rotate(0deg) scale(1); }
+  }
+
+  /* Mobile comfort (~390px and below) */
+  @media (max-width: 760px) {
+    .game-hud { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  }
+  @media (max-width: 520px) {
+    .topbar-inner { padding: 10px 12px; gap: 8px; }
+    .container { padding: 14px 12px 36px; }
+    .card { padding: 14px 14px; border-radius: 14px; }
+    .board-card { padding: 10px; border-radius: 14px; }
+    .section-title { font-size: 1.16rem; }
+    .section-desc { font-size: 0.88rem; }
+    .mode-tabs { width: 100%; justify-content: stretch; }
+    .mode-tab { flex: 1; justify-content: center; padding: 8px 8px; font-size: 0.82rem; }
+    .submode-switch { width: 100%; }
+    .submode-btn { flex: 1; justify-content: center; padding: 8px 8px; font-size: 0.8rem; }
+    .n-btn { min-width: 40px; height: 40px; padding: 0 8px; font-size: 0.9rem; }
+    .hud-pill { padding: 9px 10px; }
+    .hud-value { font-size: 0.95rem; }
+    .btn { padding: 9px 11px; font-size: 0.84rem; }
+    .progress-head { flex-direction: column; gap: 2px; font-size: 0.86rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
 </style>
 </head>
 <body>
@@ -840,12 +1007,19 @@
           <div class="hud-value" id="game-goal-label">Надо поставить 2n = 10 точек</div>
         </div>
         <div class="hud-pill" id="hud-placed-pill">
-          <div class="hud-label">Счётчик точек</div>
-          <div class="hud-value" id="game-counter-label">Поставлено: 0, осталось: 10</div>
+          <div class="hud-label">Поставлено</div>
+          <div class="hud-value" id="game-placed-val">0</div>
+          <div class="hud-sub" id="game-counter-label">Поставлено: 0, осталось: 10</div>
+        </div>
+        <div class="hud-pill" id="hud-left-pill">
+          <div class="hud-label">Осталось</div>
+          <div class="hud-value" id="game-left-val">10</div>
+          <div class="hud-sub">до чистого кристалла</div>
         </div>
         <div class="hud-pill" id="hud-avail-pill">
-          <div class="hud-label">Свободные ходы</div>
-          <div class="hud-value" id="game-avail-label">Доступно клеток: 25</div>
+          <div class="hud-label">Доступно клеток</div>
+          <div class="hud-value" id="game-avail-val">25</div>
+          <div class="hud-sub" id="game-avail-label">Доступно клеток: 25</div>
         </div>
       </div>
     </div>
@@ -865,8 +1039,10 @@
       <h2 class="victory-title">🎉 Вы нашли решение!</h2>
       <p class="victory-text" id="game-victory-text"></p>
       <div class="victory-sym-box" id="game-victory-sym"></div>
-      <div class="btn-row">
+      <div class="victory-rot-note" id="victory-rot-note"></div>
+      <div class="btn-row" style="margin-top: 10px;">
         <button class="btn btn-primary" id="btn-play-another">✨ Найти другое</button>
+        <button class="btn btn-rotate" id="btn-victory-rotate">↻ Повернуть 90° <span class="rot-badge" id="victory-rot-badge">0°</span></button>
         <button class="btn btn-export" id="btn-export-png">🖼️ Скачать PNG</button>
         <button class="btn btn-export" id="btn-export-svg">📐 Скачать SVG</button>
         <button class="btn btn-export" id="btn-export-txt">📄 Скачать .txt</button>
@@ -889,6 +1065,7 @@
         </div>
         <div class="btn-row" style="margin-bottom: 14px;">
           <button class="btn" id="btn-undo" disabled>↩️ Отменить ход</button>
+          <button class="btn btn-rotate" id="btn-rotate-90" disabled>↻ Повернуть 90° <span class="rot-badge" id="game-rot-badge">0°</span></button>
           <button class="btn" id="btn-reset" disabled>🧹 Очистить</button>
         </div>
         <label class="toggle-label">
@@ -931,7 +1108,7 @@
       <div>
         <div style="font-weight: 700; font-size: 0.88rem; margin-bottom: 8px;">Попробуй покрутить и отзеркалить (D4):</div>
         <div class="btn-row" style="margin-bottom: 12px;">
-          <button class="btn" id="insp-rot90">↻ Повернуть 90°</button>
+          <button class="btn btn-rotate" id="insp-rot90">↻ Повернуть 90° <span class="rot-badge" id="insp-rot-badge">0°</span></button>
           <button class="btn" id="insp-flipx">↔ Отразить</button>
           <button class="btn" id="insp-flipy">↕ Отразить</button>
           <button class="btn" id="insp-reset">↺ Сбросить</button>
@@ -1448,6 +1625,7 @@ const MapMode = (() => {
   let inspN = 5;
   let inspOriginalPts = [];
   let inspCurrentPts = [];
+  let inspRotDeg = 0;
 
   const nSelectorEl = document.getElementById("map-n-selector");
   const statsEl = document.getElementById("map-stats");
@@ -1539,6 +1717,7 @@ const MapMode = (() => {
     inspN = n;
     inspOriginalPts = GeometryEngine.decodePoints(c.p, n);
     inspCurrentPts = inspOriginalPts.map(p => [p[0], p[1]]);
+    inspRotDeg = 0;
     inspTitleEl.textContent = "Чистый кристалл #" + (idx + 1) + " (доска " + n + "×" + n + ", " + (2 * n) + " точек)";
     inspSubEl.innerHTML = "<span class=\"sym-badge sym-" + c.g + "\">" + meta.short + " — " + meta.name + "</span> · Орбита: ×" + c.o;
     const stabList = c.s.map(op => "<li>" + (D4_OP_NAMES[op] || op) + "</li>").join("");
@@ -1548,6 +1727,8 @@ const MapMode = (() => {
   }
 
   function updateInspectorView() {
+    const badge = document.getElementById("insp-rot-badge");
+    if (badge) badge.textContent = inspRotDeg + "°";
     inspSvgWrap.innerHTML = GeometryEngine.renderCrystalSVG(inspCurrentPts, inspN, { showAxes: true });
     const same = GeometryEngine.sortKey(inspCurrentPts) === GeometryEngine.sortKey(inspOriginalPts);
     inspMatchWrap.innerHTML = same
@@ -1561,10 +1742,10 @@ const MapMode = (() => {
   document.getElementById("inspector-close").addEventListener("click", closeInspector);
   modalEl.addEventListener("click", e => { if (e.target === modalEl) closeInspector(); });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && modalEl.classList.contains("open")) closeInspector(); });
-  document.getElementById("insp-rot90").addEventListener("click", () => { inspCurrentPts = GeometryEngine.applyD4(inspCurrentPts, inspN, "rot90"); updateInspectorView(); });
+  document.getElementById("insp-rot90").addEventListener("click", () => { inspCurrentPts = GeometryEngine.applyD4(inspCurrentPts, inspN, "rot90"); inspRotDeg = (inspRotDeg + 90) % 360; updateInspectorView(); });
   document.getElementById("insp-flipx").addEventListener("click", () => { inspCurrentPts = GeometryEngine.applyD4(inspCurrentPts, inspN, "flipX"); updateInspectorView(); });
   document.getElementById("insp-flipy").addEventListener("click", () => { inspCurrentPts = GeometryEngine.applyD4(inspCurrentPts, inspN, "flipY"); updateInspectorView(); });
-  document.getElementById("insp-reset").addEventListener("click", () => { inspCurrentPts = inspOriginalPts.map(p => [p[0], p[1]]); updateInspectorView(); });
+  document.getElementById("insp-reset").addEventListener("click", () => { inspCurrentPts = inspOriginalPts.map(p => [p[0], p[1]]); inspRotDeg = 0; updateInspectorView(); });
 
   function render() { renderNSelector(); renderStats(); renderFilters(); renderGallery(); }
   renderLegend();
@@ -1581,6 +1762,7 @@ const Confetti = (() => {
   window.addEventListener("resize", resize);
   resize();
   function burst() {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const colors = ["#4f46e5", "#0ea5e9", "#10b981", "#f59e0b", "#ec4899", "#8b5cf6"];
     const cx = canvas.width / 2, cy = Math.min(260, canvas.height * 0.35);
     for (let i = 0; i < 90; i++) {
@@ -1617,14 +1799,25 @@ const GameMode = (() => {
   let hoveredBlocked = null;
   let wonCurrentBoard = false;
   let advancedMode = false;
+  let rotationDeg = 0;
+  let victoryBaseKey = null;
+  let builtBoardN = null;
+  let currentBlocked = new Map();
+  let currentAvailCount = 25;
+  let lastAddedKey = null;
+  let removedGhost = null;
 
   const nSelectorEl = document.getElementById("game-n-selector");
   const submodeClassicBtn = document.getElementById("submode-classic");
   const submodeAllBtn = document.getElementById("submode-all");
   const goalLabelEl = document.getElementById("game-goal-label");
+  const placedValEl = document.getElementById("game-placed-val");
+  const leftValEl = document.getElementById("game-left-val");
+  const availValEl = document.getElementById("game-avail-val");
   const counterLabelEl = document.getElementById("game-counter-label");
   const availLabelEl = document.getElementById("game-avail-label");
   const hudPlacedPill = document.getElementById("hud-placed-pill");
+  const hudLeftPill = document.getElementById("hud-left-pill");
   const hudAvailPill = document.getElementById("hud-avail-pill");
   const deadendEl = document.getElementById("game-deadend");
   const deadendSubEl = document.getElementById("game-deadend-sub");
@@ -1636,12 +1829,17 @@ const GameMode = (() => {
   const freeLabel = document.getElementById("game-free-label");
   const progressFill = document.getElementById("game-progress-fill");
   const btnUndo = document.getElementById("btn-undo");
+  const btnRotate90 = document.getElementById("btn-rotate-90");
+  const gameRotBadge = document.getElementById("game-rot-badge");
   const btnReset = document.getElementById("btn-reset");
   const toggleLines = document.getElementById("toggle-all-lines");
   const liveSymEl = document.getElementById("game-live-symmetry");
   const victoryEl = document.getElementById("game-victory");
   const victoryText = document.getElementById("game-victory-text");
   const victorySymEl = document.getElementById("game-victory-sym");
+  const victoryRotNoteEl = document.getElementById("victory-rot-note");
+  const btnVictoryRotate = document.getElementById("btn-victory-rotate");
+  const victoryRotBadge = document.getElementById("victory-rot-badge");
   const btnPlayAnother = document.getElementById("btn-play-another");
   const btnExportPng = document.getElementById("btn-export-png");
   const btnExportSvg = document.getElementById("btn-export-svg");
@@ -1653,10 +1851,32 @@ const GameMode = (() => {
   const collectionFill = document.getElementById("game-collection-fill");
   const collectionStickers = document.getElementById("game-collection-stickers");
 
+  function syncRotationBadges() {
+    const label = rotationDeg + "°";
+    if (gameRotBadge) gameRotBadge.textContent = label;
+    if (victoryRotBadge) victoryRotBadge.textContent = label;
+  }
+
+  function updateVictoryRotationNote() {
+    if (!wonCurrentBoard || rotationDeg === 0) {
+      victoryRotNoteEl.classList.remove("show");
+      victoryRotNoteEl.textContent = "";
+      return;
+    }
+    const curKey = GeometryEngine.sortKey(placed);
+    const sameAsStart = victoryBaseKey && curKey === victoryBaseKey;
+    victoryRotNoteEl.textContent = sameAsStart
+      ? "↻ Поворот " + rotationDeg + "° — кристалл совпал сам с собой (инвариантен относительно поворота на " + rotationDeg + "°)!"
+      : "↻ Поворот " + rotationDeg + "° — другое положение той же уникальной конфигурации (с точностью до симметрий D₄, T = 0).";
+    victoryRotNoteEl.classList.add("show");
+  }
+
   function setLevel(newN) {
     n = newN; placed = []; history = []; hoveredBlocked = null; wonCurrentBoard = false;
+    rotationDeg = 0; victoryBaseKey = null; lastAddedKey = null; removedGhost = null;
     victoryEl.classList.remove("show");
     deadendEl.classList.remove("show");
+    syncRotationBadges();
     renderAll();
   }
 
@@ -1716,31 +1936,60 @@ const GameMode = (() => {
         placed = GeometryEngine.decodePoints(c.p, n);
         hoveredBlocked = null;
         wonCurrentBoard = true;
+        rotationDeg = 0;
+        lastAddedKey = null;
+        removedGhost = null;
+        syncRotationBadges();
         renderBoardAndStatus();
         onVictory(true);
       });
     });
   }
 
-  function handleCellClick(x, y, blockedMap) {
+  function handleCellClick(x, y) {
     const idx = placed.findIndex(p => p[0] === x && p[1] === y);
     if (idx !== -1) {
       history.push(placed.map(p => [p[0], p[1]]));
       placed.splice(idx, 1);
       wonCurrentBoard = false;
+      victoryBaseKey = null;
       victoryEl.classList.remove("show");
       hoveredBlocked = null;
+      lastAddedKey = null;
+      removedGhost = [x, y];
       renderBoardAndStatus();
       return;
     }
-    if (blockedMap.has(x + "," + y)) return;
+    if (currentBlocked.has(x + "," + y)) return;
     history.push(placed.map(p => [p[0], p[1]]));
     placed.push([x, y]);
     hoveredBlocked = null;
+    lastAddedKey = x + "," + y;
+    removedGhost = null;
     renderBoardAndStatus();
     if (placed.length === 2 * n && GeometryEngine.countCollinearTriples(placed) === 0 && !wonCurrentBoard) {
       wonCurrentBoard = true;
       onVictory(false);
+    }
+  }
+
+  function rotate90() {
+    if (placed.length === 0) return;
+    history.push(placed.map(p => [p[0], p[1]]));
+    placed = GeometryEngine.applyD4(placed, n, "rot90");
+    rotationDeg = (rotationDeg + 90) % 360;
+    hoveredBlocked = null;
+    lastAddedKey = null;
+    removedGhost = null;
+    syncRotationBadges();
+    boardWrap.classList.remove("rot-pulse");
+    void boardWrap.offsetWidth;
+    boardWrap.classList.add("rot-pulse");
+    renderBoardAndStatus();
+    if (wonCurrentBoard) {
+      const sym = GeometryEngine.analyzeSymmetry(placed, n);
+      victorySymEl.innerHTML = renderSymmetryHtml(sym);
+      updateVictoryRotationNote();
     }
   }
 
@@ -1755,6 +2004,11 @@ const GameMode = (() => {
 
   function onVictory(fromReplay) {
     if (!fromReplay) Confetti.burst();
+    victoryBaseKey = GeometryEngine.sortKey(placed);
+    rotationDeg = 0;
+    syncRotationBadges();
+    updateVictoryRotationNote();
+
     const sym = GeometryEngine.analyzeSymmetry(placed, n);
     const match = GeometryEngine.identifyCrystal(placed, n);
     const entry = FLAMMENKAMP_DATA[String(n)];
@@ -1803,20 +2057,111 @@ const GameMode = (() => {
     hoverInfoEl.textContent = "Нажми на свободную клетку, чтобы поставить точку, или на точку, чтобы убрать её.";
   }
 
+  function drawHoverReasons(x, y, reasons) {
+    const hoverLayer = document.getElementById("hover-line-layer");
+    if (!hoverLayer) return;
+    if (!reasons || reasons.length === 0) { hoverLayer.innerHTML = ""; return; }
+    const pad = 28, cell = 48, r = cell * 0.34;
+    const r0 = reasons[0], seg = r0.seg;
+    const x1 = pad + seg[0] * cell + cell / 2, y1 = pad + seg[1] * cell + cell / 2;
+    const x2 = pad + seg[2] * cell + cell / 2, y2 = pad + seg[3] * cell + cell / 2;
+    const hx = pad + x * cell + cell / 2, hy = pad + y * cell + cell / 2;
+    const p1x = pad + r0.p1[0] * cell + cell / 2, p1y = pad + r0.p1[1] * cell + cell / 2;
+    const p2x = pad + r0.p2[0] * cell + cell / 2, p2y = pad + r0.p2[1] * cell + cell / 2;
+    hoverLayer.innerHTML =
+      "<line x1=\"" + x1 + "\" y1=\"" + y1 + "\" x2=\"" + x2 + "\" y2=\"" + y2 + "\" stroke=\"#e11d48\" stroke-width=\"3.2\" stroke-dasharray=\"7 5\" stroke-linecap=\"round\" opacity=\"0.88\"/>" +
+      "<circle cx=\"" + p1x + "\" cy=\"" + p1y + "\" r=\"" + (r * 1.25) + "\" fill=\"none\" stroke=\"#e11d48\" stroke-width=\"3\"/>" +
+      "<circle cx=\"" + p2x + "\" cy=\"" + p2y + "\" r=\"" + (r * 1.25) + "\" fill=\"none\" stroke=\"#e11d48\" stroke-width=\"3\"/>" +
+      "<circle cx=\"" + hx + "\" cy=\"" + hy + "\" r=\"" + (cell * 0.28) + "\" fill=\"#e11d48\" fill-opacity=\"0.22\" stroke=\"#e11d48\" stroke-width=\"2\"/>";
+  }
+
+  function ensureBoardScaffold() {
+    if (builtBoardN === n && document.getElementById("game-svg")) return;
+    builtBoardN = n;
+    const pad = 28, cell = 48, gridSize = n * cell, total = gridSize + pad * 2;
+    const out = [];
+    out.push("<svg id=\"game-svg\" viewBox=\"0 0 " + total + " " + total + "\" width=\"100%\" height=\"100%\" xmlns=\"http://www.w3.org/2000/svg\">");
+    out.push("<defs><pattern id=\"hatch\" width=\"8\" height=\"8\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"8\" stroke=\"#e2d9cb\" stroke-width=\"2\"/></pattern></defs>");
+    out.push("<rect x=\"" + pad + "\" y=\"" + pad + "\" width=\"" + gridSize + "\" height=\"" + gridSize + "\" rx=\"8\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"2\"/>");
+    for (let i = 0; i < n; i++) {
+      const c = pad + i * cell + cell / 2;
+      out.push("<text x=\"" + c + "\" y=\"" + (pad - 9) + "\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#64748b\">" + (i + 1) + "</text>");
+      out.push("<text x=\"" + (pad - 10) + "\" y=\"" + (c + 5) + "\" text-anchor=\"end\" font-size=\"13\" font-weight=\"700\" fill=\"#64748b\">" + (i + 1) + "</text>");
+    }
+    for (let y = 0; y < n; y++) {
+      for (let x = 0; x < n; x++) {
+        const key = x + "," + y;
+        const rx = pad + x * cell, ry = pad + y * cell;
+        const cx = rx + cell / 2, cy = ry + cell / 2;
+        const d = cell * 0.16;
+        const baseFill = (x + y) % 2 === 1 ? "#faf7f2" : "#ffffff";
+        out.push("<rect class=\"cell-bg\" data-cell=\"" + key + "\" data-base-fill=\"" + baseFill + "\" x=\"" + rx + "\" y=\"" + ry + "\" width=\"" + cell + "\" height=\"" + cell + "\" fill=\"" + baseFill + "\" stroke=\"#e5ded3\" stroke-width=\"1\"/>");
+        out.push("<g class=\"cell-blocked-fx\" data-cell=\"" + key + "\">");
+        out.push("<rect x=\"" + rx + "\" y=\"" + ry + "\" width=\"" + cell + "\" height=\"" + cell + "\" fill=\"url(#hatch)\" opacity=\"0.75\"/>");
+        out.push("<line x1=\"" + (cx - d) + "\" y1=\"" + (cy - d) + "\" x2=\"" + (cx + d) + "\" y2=\"" + (cy + d) + "\" stroke=\"#cbd5e1\" stroke-width=\"2.2\" stroke-linecap=\"round\"/>");
+        out.push("<line x1=\"" + (cx + d) + "\" y1=\"" + (cy - d) + "\" x2=\"" + (cx - d) + "\" y2=\"" + (cy + d) + "\" stroke=\"#cbd5e1\" stroke-width=\"2.2\" stroke-linecap=\"round\"/>");
+        out.push("</g>");
+      }
+    }
+    out.push("<g id=\"all-lines-layer\" pointer-events=\"none\"></g>");
+    out.push("<g id=\"hover-line-layer\" pointer-events=\"none\"></g>");
+    out.push("<g id=\"fx-layer\" pointer-events=\"none\"></g>");
+    out.push("<g id=\"points-layer\" pointer-events=\"none\"></g>");
+    for (let y = 0; y < n; y++) {
+      for (let x = 0; x < n; x++) {
+        out.push("<rect class=\"cell-hit is-free\" data-x=\"" + x + "\" data-y=\"" + y + "\" x=\"" + (pad + x * cell) + "\" y=\"" + (pad + y * cell) + "\" width=\"" + cell + "\" height=\"" + cell + "\" fill=\"transparent\" style=\"cursor:pointer;\"/>");
+      }
+    }
+    out.push("</svg>");
+    boardWrap.innerHTML = out.join("");
+
+    boardWrap.querySelectorAll(".cell-hit").forEach(rect => {
+      const x = Number(rect.dataset.x), y = Number(rect.dataset.y), key = x + "," + y;
+      rect.addEventListener("click", () => handleCellClick(x, y));
+      rect.addEventListener("mouseenter", () => {
+        if (currentBlocked.has(key)) {
+          const reasons = currentBlocked.get(key);
+          hoveredBlocked = { x: x, y: y, reasons: reasons };
+          drawHoverReasons(x, y, reasons);
+          updateHoverUI(currentAvailCount);
+        } else if (hoveredBlocked) {
+          hoveredBlocked = null;
+          drawHoverReasons(0, 0, null);
+          updateHoverUI(currentAvailCount);
+        }
+      });
+    });
+    boardWrap.onmouseleave = () => {
+      if (hoveredBlocked) {
+        hoveredBlocked = null;
+        drawHoverReasons(0, 0, null);
+        updateHoverUI(currentAvailCount);
+      }
+    };
+  }
+
   function renderBoardAndStatus() {
+    ensureBoardScaffold();
+
     const res = GeometryEngine.computeBlocked(placed, n);
-    const blocked = res.blocked, lines = res.lines;
+    currentBlocked = res.blocked;
+    const lines = res.lines;
     const availCount = GeometryEngine.countAvailableCells(placed, n);
+    currentAvailCount = availCount;
     const target = 2 * n;
     const remaining = Math.max(0, target - placed.length);
     const isDeadEnd = placed.length < target && availCount === 0;
     const isSolvedNow = placed.length === target && GeometryEngine.countCollinearTriples(placed) === 0;
 
     goalLabelEl.textContent = "Надо поставить 2n = " + target + " точек";
+    placedValEl.textContent = String(placed.length);
+    leftValEl.textContent = String(remaining);
+    availValEl.textContent = String(availCount);
     counterLabelEl.textContent = "Поставлено: " + placed.length + ", осталось: " + remaining;
     availLabelEl.textContent = "Доступно клеток: " + availCount;
 
     hudPlacedPill.classList.toggle("done", isSolvedNow);
+    hudLeftPill.classList.toggle("done", isSolvedNow);
     hudAvailPill.classList.toggle("warn", isDeadEnd);
     hudAvailPill.classList.toggle("done", isSolvedNow);
 
@@ -1824,6 +2169,7 @@ const GameMode = (() => {
     freeLabel.textContent = "Доступно клеток: " + availCount;
     progressFill.style.width = Math.min(100, (placed.length / target) * 100) + "%";
     btnUndo.disabled = history.length === 0;
+    btnRotate90.disabled = placed.length === 0;
     btnReset.disabled = placed.length === 0;
 
     deadendEl.classList.toggle("show", isDeadEnd);
@@ -1845,98 +2191,66 @@ const GameMode = (() => {
       liveSymEl.style.display = "none";
     }
 
-    const pad = 28, cell = 48, gridSize = n * cell, total = gridSize + pad * 2, r = cell * 0.34;
-    const out = [];
-    out.push("<svg id=\"game-svg\" viewBox=\"0 0 " + total + " " + total + "\" width=\"100%\" height=\"100%\" xmlns=\"http://www.w3.org/2000/svg\">");
-    out.push("<defs><pattern id=\"hatch\" width=\"8\" height=\"8\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"8\" stroke=\"#e2d9cb\" stroke-width=\"2\"/></pattern></defs>");
-    out.push("<rect x=\"" + pad + "\" y=\"" + pad + "\" width=\"" + gridSize + "\" height=\"" + gridSize + "\" rx=\"8\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"2\"/>");
-    for (let i = 0; i < n; i++) {
-      const c = pad + i * cell + cell / 2;
-      out.push("<text x=\"" + c + "\" y=\"" + (pad - 9) + "\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#64748b\">" + (i + 1) + "</text>");
-      out.push("<text x=\"" + (pad - 10) + "\" y=\"" + (c + 5) + "\" text-anchor=\"end\" font-size=\"13\" font-weight=\"700\" fill=\"#64748b\">" + (i + 1) + "</text>");
-    }
-    for (let y = 0; y < n; y++) {
-      for (let x = 0; x < n; x++) {
-        const key = x + "," + y;
-        const isBlocked = blocked.has(key);
-        const rx = pad + x * cell, ry = pad + y * cell;
-        const cx = rx + cell / 2, cy = ry + cell / 2;
-        const fill = isBlocked ? "#f3efe8" : ((x + y) % 2 === 1 ? "#faf7f2" : "#ffffff");
-        out.push("<rect x=\"" + rx + "\" y=\"" + ry + "\" width=\"" + cell + "\" height=\"" + cell + "\" fill=\"" + fill + "\" stroke=\"#e5ded3\" stroke-width=\"1\"/>");
-        if (isBlocked) {
-          const d = cell * 0.16;
-          out.push("<rect x=\"" + rx + "\" y=\"" + ry + "\" width=\"" + cell + "\" height=\"" + cell + "\" fill=\"url(#hatch)\" opacity=\"0.75\"/>");
-          out.push("<line x1=\"" + (cx - d) + "\" y1=\"" + (cy - d) + "\" x2=\"" + (cx + d) + "\" y2=\"" + (cy + d) + "\" stroke=\"#cbd5e1\" stroke-width=\"2.2\" stroke-linecap=\"round\"/>");
-          out.push("<line x1=\"" + (cx + d) + "\" y1=\"" + (cy - d) + "\" x2=\"" + (cx - d) + "\" y2=\"" + (cy + d) + "\" stroke=\"#cbd5e1\" stroke-width=\"2.2\" stroke-linecap=\"round\"/>");
-        }
-      }
-    }
+    // Update persistent SVG cell states smoothly (fade in/out forbidden cells)
+    const placedSet = new Set(placed.map(p => p[0] + "," + p[1]));
+    boardWrap.querySelectorAll(".cell-bg").forEach(rect => {
+      const key = rect.dataset.cell;
+      const isB = currentBlocked.has(key);
+      rect.setAttribute("fill", isB ? "#f3efe8" : rect.dataset.baseFill);
+    });
+    boardWrap.querySelectorAll(".cell-blocked-fx").forEach(g => {
+      g.classList.toggle("is-blocked", currentBlocked.has(g.dataset.cell));
+    });
+    boardWrap.querySelectorAll(".cell-hit").forEach(rect => {
+      const key = rect.dataset.x + "," + rect.dataset.y;
+      const isB = currentBlocked.has(key);
+      const isP = placedSet.has(key);
+      rect.style.cursor = isB ? "not-allowed" : "pointer";
+      rect.classList.toggle("is-free", !isB && !isP);
+    });
+
+    const pad = 28, cell = 48, r = cell * 0.34;
+    const allLinesLayer = document.getElementById("all-lines-layer");
     if (showAllLines) {
+      const lOut = [];
       for (const seg of lines) {
         const x1 = pad + seg[0] * cell + cell / 2, y1 = pad + seg[1] * cell + cell / 2;
         const x2 = pad + seg[2] * cell + cell / 2, y2 = pad + seg[3] * cell + cell / 2;
-        out.push("<line x1=\"" + x1 + "\" y1=\"" + y1 + "\" x2=\"" + x2 + "\" y2=\"" + y2 + "\" stroke=\"#6366f1\" stroke-opacity=\"0.28\" stroke-width=\"2.2\" stroke-linecap=\"round\" pointer-events=\"none\"/>");
+        lOut.push("<line x1=\"" + x1 + "\" y1=\"" + y1 + "\" x2=\"" + x2 + "\" y2=\"" + y2 + "\" stroke=\"#6366f1\" stroke-opacity=\"0.28\" stroke-width=\"2.2\" stroke-linecap=\"round\"/>");
       }
+      allLinesLayer.innerHTML = lOut.join("");
+    } else {
+      allLinesLayer.innerHTML = "";
     }
-    out.push("<g id=\"hover-line-layer\" pointer-events=\"none\"></g>");
+
+    const fxLayer = document.getElementById("fx-layer");
+    if (removedGhost) {
+      const gx = pad + removedGhost[0] * cell + cell / 2, gy = pad + removedGhost[1] * cell + cell / 2;
+      const top = gx + "," + (gy - r), right = (gx + r * 0.88) + "," + gy, bottom = gx + "," + (gy + r), left = (gx - r * 0.88) + "," + gy;
+      fxLayer.innerHTML = "<g class=\"crystal-ghost pop-out\"><polygon points=\"" + top + " " + right + " " + bottom + " " + left + "\" fill=\"#818cf8\" stroke=\"#4338ca\" stroke-width=\"1.6\"/></g>";
+      removedGhost = null;
+    } else {
+      fxLayer.innerHTML = "";
+    }
+
+    const ptsLayer = document.getElementById("points-layer");
+    const pOut = [];
     for (const p of placed) {
+      const key = p[0] + "," + p[1];
       const cx = pad + p[0] * cell + cell / 2, cy = pad + p[1] * cell + cell / 2;
       const top = cx + "," + (cy - r), right = (cx + r * 0.88) + "," + cy, bottom = cx + "," + (cy + r), left = (cx - r * 0.88) + "," + cy;
-      out.push("<g pointer-events=\"none\">");
-      out.push("<circle cx=\"" + cx + "\" cy=\"" + cy + "\" r=\"" + (r * 1.15) + "\" fill=\"#6366f1\" fill-opacity=\"0.14\"/>");
-      out.push("<polygon points=\"" + top + " " + right + " " + bottom + " " + left + "\" fill=\"#4f46e5\" stroke=\"#312e81\" stroke-width=\"1.8\"/>");
-      out.push("<polygon points=\"" + top + " " + right + " " + cx + "," + (cy - r * 0.08) + "\" fill=\"#93c5fd\" fill-opacity=\"0.88\"/>");
-      out.push("<circle cx=\"" + (cx - r * 0.22) + "\" cy=\"" + (cy - r * 0.22) + "\" r=\"" + (r * 0.16) + "\" fill=\"#ffffff\" fill-opacity=\"0.92\"/>");
-      out.push("</g>");
+      const cls = key === lastAddedKey ? "crystal-node pop-in" : "crystal-node";
+      pOut.push("<g class=\"" + cls + "\">");
+      pOut.push("<circle cx=\"" + cx + "\" cy=\"" + cy + "\" r=\"" + (r * 1.18) + "\" fill=\"#6366f1\" fill-opacity=\"0.15\"/>");
+      pOut.push("<polygon points=\"" + top + " " + right + " " + bottom + " " + left + "\" fill=\"#4f46e5\" stroke=\"#312e81\" stroke-width=\"1.8\"/>");
+      pOut.push("<polygon points=\"" + top + " " + right + " " + cx + "," + (cy - r * 0.08) + "\" fill=\"#93c5fd\" fill-opacity=\"0.88\"/>");
+      pOut.push("<circle cx=\"" + (cx - r * 0.22) + "\" cy=\"" + (cy - r * 0.22) + "\" r=\"" + (r * 0.16) + "\" fill=\"#ffffff\" fill-opacity=\"0.92\"/>");
+      pOut.push("</g>");
     }
-    for (let y = 0; y < n; y++) {
-      for (let x = 0; x < n; x++) {
-        const cursor = blocked.has(x + "," + y) ? "not-allowed" : "pointer";
-        out.push("<rect class=\"cell-hit\" data-x=\"" + x + "\" data-y=\"" + y + "\" x=\"" + (pad + x * cell) + "\" y=\"" + (pad + y * cell) + "\" width=\"" + cell + "\" height=\"" + cell + "\" fill=\"transparent\" style=\"cursor:" + cursor + ";\"/>");
-      }
-    }
-    out.push("</svg>");
-    boardWrap.innerHTML = out.join("");
+    ptsLayer.innerHTML = pOut.join("");
+    lastAddedKey = null;
 
-    const hoverLayer = document.getElementById("hover-line-layer");
-    function drawHoverReasons(x, y, reasons) {
-      if (!reasons || reasons.length === 0) { hoverLayer.innerHTML = ""; return; }
-      const r0 = reasons[0], seg = r0.seg;
-      const x1 = pad + seg[0] * cell + cell / 2, y1 = pad + seg[1] * cell + cell / 2;
-      const x2 = pad + seg[2] * cell + cell / 2, y2 = pad + seg[3] * cell + cell / 2;
-      const hx = pad + x * cell + cell / 2, hy = pad + y * cell + cell / 2;
-      const p1x = pad + r0.p1[0] * cell + cell / 2, p1y = pad + r0.p1[1] * cell + cell / 2;
-      const p2x = pad + r0.p2[0] * cell + cell / 2, p2y = pad + r0.p2[1] * cell + cell / 2;
-      hoverLayer.innerHTML =
-        "<line x1=\"" + x1 + "\" y1=\"" + y1 + "\" x2=\"" + x2 + "\" y2=\"" + y2 + "\" stroke=\"#e11d48\" stroke-width=\"3.2\" stroke-dasharray=\"7 5\" stroke-linecap=\"round\" opacity=\"0.88\"/>" +
-        "<circle cx=\"" + p1x + "\" cy=\"" + p1y + "\" r=\"" + (r * 1.25) + "\" fill=\"none\" stroke=\"#e11d48\" stroke-width=\"3\"/>" +
-        "<circle cx=\"" + p2x + "\" cy=\"" + p2y + "\" r=\"" + (r * 1.25) + "\" fill=\"none\" stroke=\"#e11d48\" stroke-width=\"3\"/>" +
-        "<circle cx=\"" + hx + "\" cy=\"" + hy + "\" r=\"" + (cell * 0.28) + "\" fill=\"#e11d48\" fill-opacity=\"0.22\" stroke=\"#e11d48\" stroke-width=\"2\"/>";
-    }
-
-    boardWrap.querySelectorAll(".cell-hit").forEach(rect => {
-      const x = Number(rect.dataset.x), y = Number(rect.dataset.y), key = x + "," + y;
-      rect.addEventListener("click", () => handleCellClick(x, y, blocked));
-      rect.addEventListener("mouseenter", () => {
-        if (blocked.has(key)) {
-          const reasons = blocked.get(key);
-          hoveredBlocked = { x: x, y: y, reasons: reasons };
-          drawHoverReasons(x, y, reasons);
-          updateHoverUI(availCount);
-        } else if (hoveredBlocked) {
-          hoveredBlocked = null;
-          drawHoverReasons(0, 0, null);
-          updateHoverUI(availCount);
-        }
-      });
-    });
-    boardWrap.onmouseleave = () => {
-      if (hoveredBlocked) {
-        hoveredBlocked = null;
-        drawHoverReasons(0, 0, null);
-        updateHoverUI(availCount);
-      }
-    };
+    drawHoverReasons(0, 0, null);
     updateHoverUI(availCount);
   }
 
@@ -1944,22 +2258,32 @@ const GameMode = (() => {
 
   function doUndo() {
     if (history.length === 0) return;
-    placed = history.pop(); wonCurrentBoard = false; victoryEl.classList.remove("show"); hoveredBlocked = null;
+    placed = history.pop(); wonCurrentBoard = false; victoryBaseKey = null;
+    victoryEl.classList.remove("show"); hoveredBlocked = null; lastAddedKey = null; removedGhost = null;
     renderBoardAndStatus();
   }
   function doReset() {
     if (placed.length === 0) return;
     history.push(placed.map(p => [p[0], p[1]]));
-    placed = []; wonCurrentBoard = false; victoryEl.classList.remove("show"); hoveredBlocked = null;
+    placed = []; wonCurrentBoard = false; victoryBaseKey = null; rotationDeg = 0;
+    victoryEl.classList.remove("show"); hoveredBlocked = null; lastAddedKey = null; removedGhost = null;
+    syncRotationBadges();
     renderBoardAndStatus();
   }
 
   btnUndo.addEventListener("click", doUndo);
+  btnRotate90.addEventListener("click", rotate90);
+  btnVictoryRotate.addEventListener("click", rotate90);
   btnReset.addEventListener("click", doReset);
   btnDeadendUndo.addEventListener("click", doUndo);
   btnDeadendReset.addEventListener("click", doReset);
   toggleLines.addEventListener("change", () => { showAllLines = toggleLines.checked; renderBoardAndStatus(); });
-  btnPlayAnother.addEventListener("click", () => { placed = []; history = []; wonCurrentBoard = false; victoryEl.classList.remove("show"); hoveredBlocked = null; renderBoardAndStatus(); });
+  btnPlayAnother.addEventListener("click", () => {
+    placed = []; history = []; wonCurrentBoard = false; victoryBaseKey = null; rotationDeg = 0;
+    victoryEl.classList.remove("show"); hoveredBlocked = null; lastAddedKey = null; removedGhost = null;
+    syncRotationBadges();
+    renderBoardAndStatus();
+  });
   btnNextLevel.addEventListener("click", () => { if (n < 10) setLevel(n + 1); });
   btnExportPng.addEventListener("click", () => { if (placed.length > 0) ExportEngine.downloadPng(placed, n, GeometryEngine.analyzeSymmetry(placed, n)); });
   btnExportSvg.addEventListener("click", () => { if (placed.length > 0) ExportEngine.downloadSvg(placed, n, GeometryEngine.analyzeSymmetry(placed, n)); });
