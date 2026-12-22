@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Чистые кристаллы — тренажёр мышления · Задача об отсутствии трёх точек на одной прямой (задача Генри Дьюдени)</title>
+<title>Pure Crystals · No-Three-in-Line Problem (Henry Dudeney's Puzzle)</title>
 <style>
   :root {
     --bg: #fdfaf5;
@@ -935,6 +935,96 @@
     }
   }
 
+
+  .topbar-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .lang-switch {
+    display: inline-flex;
+    gap: 3px;
+    background: var(--bg-accent);
+    padding: 4px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+  .lang-btn {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-weight: 800;
+    font-size: 0.78rem;
+    letter-spacing: 0.03em;
+    padding: 7px 11px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+  .lang-btn:hover { color: var(--text); }
+  .lang-btn.active {
+    background: var(--card);
+    color: var(--primary);
+    box-shadow: 0 2px 6px rgba(31, 41, 55, 0.08);
+  }
+  details.glossary-explainer {
+    margin-top: 10px;
+    margin-bottom: 12px;
+  }
+  .glossary-intro {
+    margin: 8px 0 12px;
+    font-size: 0.86rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .glossary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 10px;
+    margin-top: 8px;
+  }
+  .glossary-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 11px 13px;
+    box-shadow: var(--shadow-sm);
+  }
+  .glossary-term {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 800;
+    font-size: 0.88rem;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  .glossary-def {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.5;
+    margin: 0;
+  }
+  .glossary-sym-wrap {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border-strong);
+  }
+  .glossary-sym-title {
+    font-weight: 800;
+    font-size: 0.85rem;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+  @media (max-width: 520px) {
+    .topbar-controls { width: 100%; justify-content: space-between; gap: 8px; }
+    .topbar-controls .mode-tabs { flex: 1; min-width: 0; }
+    .lang-btn { padding: 7px 9px; font-size: 0.76rem; }
+    .glossary-grid { grid-template-columns: 1fr; }
+  }
+
 </style>
 </head>
 <body>
@@ -951,158 +1041,160 @@
         </svg>
       </span>
       <div>
-        Чистые кристаллы
-        <span class="brand-sub">Тренажёр мышления · Задача об отсутствии трёх точек на одной прямой (задача Генри Дьюдени) · n = 3..10</span>
+        <span data-i18n="brandTitle">Pure Crystals</span>
+        <span class="brand-sub" data-i18n="brandSub">No-Three-in-Line Problem (Henry Dudeney's Puzzle) · n = 3..10</span>
       </div>
     </div>
-    <nav class="mode-tabs" role="tablist" aria-label="Режимы приложения">
-      <button class="mode-tab" id="tab-map" data-mode="map" role="tab" aria-selected="false">
-        <span>🗺️</span> Карта Фламменкампа
-      </button>
-      <button class="mode-tab active" id="tab-game" data-mode="game" role="tab" aria-selected="true">
-        <span>💎</span> Игра «Собери кристалл»
-      </button>
-    </nav>
+    <div class="topbar-controls">
+      <nav class="mode-tabs" role="tablist" data-i18n-aria="modeTabsAria" aria-label="App modes">
+        <button class="mode-tab active" id="tab-game" data-mode="game" role="tab" aria-selected="true">
+          <span>💎</span> <span data-i18n="tabGame">Play: Build a Crystal</span>
+        </button>
+        <button class="mode-tab" id="tab-map" data-mode="map" role="tab" aria-selected="false">
+          <span>🗺️</span> <span data-i18n="tabMap">Flammenkamp's Map</span>
+        </button>
+      </nav>
+      <div class="lang-switch" role="group" data-i18n-aria="langSwitchAria" aria-label="Language">
+        <button type="button" class="lang-btn active" id="lang-en" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" class="lang-btn" id="lang-ru" data-lang="ru" aria-pressed="false">RU</button>
+      </div>
+    </div>
   </div>
 </header>
 
 <main class="container">
-  <!-- ==================== MODE 1: FLAMMENKAMP MAP ==================== -->
-  <section id="panel-map" class="mode-panel" aria-label="Карта Фламменкампа">
+  <!-- ==================== MODE 1 (DEFAULT): PURE CRYSTAL GAME (SPOILER-FREE) ==================== -->
+  <section id="panel-game" class="mode-panel active" data-i18n-aria="panelGameAria" aria-label="Play: Build a Crystal">
     <div class="card">
-      <h1 class="section-title">Карта чистых кристаллов Фламменкампа</h1>
-      <p class="section-desc">
-        <strong>Чистый кристалл</strong> на доске <em>n × n</em> — это ровно <strong>2n</strong> точек, среди которых никакие три не лежат на одной прямой (ни по горизонтали, ни по вертикали, ни по любой наклонной диагонали). Все кристаллы ниже проверены математически и сгруппированы с учётом симметрий квадрата.
+      <h1 class="section-title" data-i18n="gameTitle">Build a Pure Crystal</h1>
+      <p class="section-desc" data-i18n-html="gameDesc">
+        <strong>No-Three-in-Line Problem (Henry Dudeney's Puzzle):</strong> place exactly <strong>2n</strong> points (crystals) on an <em>n × n</em> board so that no three lie on the same straight line — not horizontally, not vertically, and not along any tilted diagonal. As soon as you place a pair of points, all other cells on their line are blocked.
       </p>
-      <div class="n-selector" id="map-n-selector"><span class="n-label">Размер n:</span></div>
-      <div class="stats-grid" id="map-stats"></div>
-      <details class="explainer">
-        <summary>💡 Что такое группа симметрий D4 и почему уникальных кристаллов меньше, чем всех решений?</summary>
-        <p>Если повернуть квадратную доску на 90°, 180°, 270° или отзеркалить её по вертикали, горизонтали или диагонали, чистый кристалл останется чистым кристаллом. Всего у квадрата <strong>8 симметрий</strong> — в математике эта группа называется <strong>D4</strong>.</p>
-        <p>Если кристалл сам по себе несимметричен (группа <strong>C1</strong>), он даёт <strong>8 разных положений</strong> на доске (орбита ×8). А если он идеально симметричен, как снежинка (<strong>D4</strong>), все 8 поворотов и отражений переводят его в самого себя — это всего <strong>1 положение</strong> (орбита ×1). В общем случае размер орбиты равен <code>8 / |Aut|</code>.</p>
-        <div class="sym-legend" id="map-sym-legend"></div>
+      <details class="explainer" style="margin-top: 10px; margin-bottom: 10px;">
+        <summary data-i18n="dudeneySummary">📜 Where did Henry Dudeney's puzzle come from?</summary>
+        <p data-i18n-html="dudeneyP1"></p>
+        <p data-i18n-html="dudeneyP2"></p>
       </details>
-    </div>
-    <div class="filter-bar" id="map-filter-bar"></div>
-    <div class="gallery" id="map-gallery"></div>
-  </section>
-
-  <!-- ==================== MODE 2: PURE CRYSTAL GAME (SPOILER-FREE) ==================== -->
-  <section id="panel-game" class="mode-panel active" aria-label="Игра Собери кристалл">
-    <div class="card">
-      <h1 class="section-title">Тренажёр мышления «Собери чистый кристалл»</h1>
-      <p class="section-desc">
-        <strong>Задача об отсутствии трёх точек на одной прямой (задача Генри Дьюдени):</strong> расставь на доске <em>n × n</em> ровно <strong>2n</strong> точек (кристаллов) так, чтобы никакие три не оказались на одной прямой — ни по горизонтали, ни по вертикали, ни по любой наклонной. Как только ты ставишь пару точек, все остальные клетки на их прямой сразу закрываются.
-      </p>
-      <details class="explainer" style="margin-top: 10px; margin-bottom: 12px;">
-        <summary>📜 Откуда взялась задача Генри Дьюдени?</summary>
-        <p>В 1917 году английский математик и автор головоломок <strong>Генри Эрнест Дьюдени</strong> опубликовал в сборнике <em>Amusements in Mathematics</em> (головоломка № 317) задачу о расстановке пешек на шахматной доске 8×8 так, чтобы никакие три не лежали на одной прямой — ни по горизонтали, ни по вертикали, ни по диагонали.</p>
-        <p>Со временем эта шахматная головоломка выросла в знаменитую открытую проблему комбинаторной геометрии: для каких размеров сетки <em>n × n</em> можно расставить максимальные <strong>2n</strong> точек без единой коллинеарной тройки.</p>
+      <details class="explainer glossary-explainer" id="game-glossary">
+        <summary data-i18n="glossarySummary">📖 Math Glossary — simple guide to terms, symmetries &amp; orbits</summary>
+        <div data-glossary-body></div>
       </details>
       <div class="game-top-row">
-        <div class="n-selector" id="game-n-selector" style="margin-top: 0;"><span class="n-label">Уровень n:</span></div>
-        <div class="submode-switch" role="group" aria-label="Режим игры">
-          <button class="submode-btn active" id="submode-classic" data-submode="classic" aria-pressed="true">🎯 Обычная игра</button>
-          <button class="submode-btn" id="submode-all" data-submode="all" aria-pressed="false">🏆 Найти все решения</button>
+        <div class="n-selector" id="game-n-selector" style="margin-top: 0;"><span class="n-label" data-i18n="levelLabel">Level n:</span></div>
+        <div class="submode-switch" role="group" data-i18n-aria="submodeAria" aria-label="Game mode">
+          <button class="submode-btn active" id="submode-classic" data-submode="classic" aria-pressed="true" data-i18n="submodeClassic">🎯 Classic play</button>
+          <button class="submode-btn" id="submode-all" data-submode="all" aria-pressed="false" data-i18n="submodeAll">🏆 Find all solutions</button>
         </div>
       </div>
       <div class="game-hud" aria-live="polite">
         <div class="hud-pill goal" id="hud-goal-pill">
-          <div class="hud-label">Цель</div>
-          <div class="hud-value" id="game-goal-label">Надо поставить 2n = 10 точек</div>
+          <div class="hud-label" data-i18n="hudGoal">Goal</div>
+          <div class="hud-value" id="game-goal-label">Place 2n = 10 points</div>
         </div>
         <div class="hud-pill" id="hud-placed-pill">
-          <div class="hud-label">Поставлено</div>
+          <div class="hud-label" data-i18n="hudPlaced">Placed</div>
           <div class="hud-value" id="game-placed-val">0</div>
-          <div class="hud-sub" id="game-counter-label">Поставлено: 0, осталось: 10</div>
+          <div class="hud-sub" id="game-counter-label">Placed: 0, left: 10</div>
         </div>
         <div class="hud-pill" id="hud-left-pill">
-          <div class="hud-label">Осталось</div>
+          <div class="hud-label" data-i18n="hudLeft">Left</div>
           <div class="hud-value" id="game-left-val">10</div>
-          <div class="hud-sub">до чистого кристалла</div>
+          <div class="hud-sub" data-i18n="hudLeftSub">to a pure crystal</div>
         </div>
         <div class="hud-pill" id="hud-avail-pill">
-          <div class="hud-label">Доступно клеток</div>
+          <div class="hud-label" data-i18n="hudAvail">Available cells</div>
           <div class="hud-value" id="game-avail-val">25</div>
-          <div class="hud-sub" id="game-avail-label">Доступно клеток: 25</div>
+          <div class="hud-sub" id="game-avail-label">Available cells: 25</div>
         </div>
       </div>
     </div>
 
     <div id="game-deadend" class="deadend-banner" role="alert" aria-live="assertive">
       <div>
-        <div class="deadend-title">⚠️ Свободных клеток нет, попробуйте другую конфигурацию</div>
-        <div style="font-size: 0.85rem; margin-top: 2px;" id="game-deadend-sub">Все оставшиеся пустые клетки образуют тройку на одной прямой.</div>
+        <div class="deadend-title" data-i18n="deadendTitle">⚠️ No free cells left — try another configuration</div>
+        <div style="font-size: 0.85rem; margin-top: 2px;" id="game-deadend-sub">Every remaining empty cell creates three points in a line.</div>
       </div>
       <div class="btn-row">
-        <button class="btn" id="btn-deadend-undo">↩️ Отменить ход</button>
-        <button class="btn" id="btn-deadend-reset">🧹 Начать заново</button>
+        <button class="btn" id="btn-deadend-undo" data-i18n="btnUndo">↩️ Undo</button>
+        <button class="btn" id="btn-deadend-reset" data-i18n="btnStartOver">🧹 Start over</button>
       </div>
     </div>
 
     <div id="game-victory" class="victory-banner" role="status" aria-live="polite">
-      <h2 class="victory-title">🎉 Вы нашли решение!</h2>
+      <h2 class="victory-title" data-i18n="victoryTitle">🎉 You found a solution!</h2>
       <p class="victory-text" id="game-victory-text"></p>
       <div class="victory-sym-box" id="game-victory-sym"></div>
       <div class="victory-rot-note" id="victory-rot-note"></div>
       <div class="btn-row" style="margin-top: 10px;">
-        <button class="btn btn-primary" id="btn-play-another">✨ Найти другое</button>
-        <button class="btn btn-rotate" id="btn-victory-rotate">↻ Повернуть 90° <span class="rot-badge" id="victory-rot-badge">0°</span></button>
-        <button class="btn btn-export" id="btn-export-png">🖼️ Скачать PNG</button>
-        <button class="btn btn-export" id="btn-export-svg">📐 Скачать SVG</button>
-        <button class="btn btn-export" id="btn-export-txt">📄 Скачать .txt</button>
-        <button class="btn" id="btn-next-level">➡️ Перейти к следующему n</button>
+        <button class="btn btn-primary" id="btn-play-another" data-i18n="btnPlayAnother">✨ Find another</button>
+        <button class="btn btn-rotate" id="btn-victory-rotate"><span data-i18n="btnRotate90">↻ Rotate 90°</span> <span class="rot-badge" id="victory-rot-badge">0°</span></button>
+        <button class="btn btn-export" id="btn-export-png" data-i18n="btnExportPng">🖼️ Save PNG</button>
+        <button class="btn btn-export" id="btn-export-svg" data-i18n="btnExportSvg">📐 Save SVG</button>
+        <button class="btn btn-export" id="btn-export-txt" data-i18n="btnExportTxt">📄 Save .txt</button>
+        <button class="btn" id="btn-next-level" data-i18n="btnNextLevel">➡️ Next n</button>
       </div>
     </div>
 
     <div class="game-layout">
       <div class="board-card">
         <div class="board-svg-wrap" id="game-board-wrap"></div>
-        <div class="hover-info" id="game-hover-info">Нажми на свободную клетку, чтобы поставить точку, или на точку, чтобы убрать её.</div>
+        <div class="hover-info" id="game-hover-info">Click an open cell to place a point, or click a placed point to remove it.</div>
       </div>
       <div class="card" style="margin-bottom: 0;">
         <div class="progress-wrap" style="margin-top: 0;">
           <div class="progress-head">
-            <span id="game-progress-label">Поставлено: 0, осталось: 10</span>
-            <span id="game-free-label" style="color: var(--muted);">Доступно клеток: 25</span>
+            <span id="game-progress-label">Placed: 0, left: 10</span>
+            <span id="game-free-label" style="color: var(--muted);">Available cells: 25</span>
           </div>
           <div class="progress-track"><div class="progress-fill" id="game-progress-fill"></div></div>
         </div>
         <div class="btn-row" style="margin-bottom: 14px;">
-          <button class="btn" id="btn-undo" disabled>↩️ Отменить ход</button>
-          <button class="btn btn-rotate" id="btn-rotate-90" disabled>↻ Повернуть 90° <span class="rot-badge" id="game-rot-badge">0°</span></button>
-          <button class="btn" id="btn-reset" disabled>🧹 Очистить</button>
+          <button class="btn" id="btn-undo" disabled data-i18n="btnUndo">↩️ Undo</button>
+          <button class="btn btn-rotate" id="btn-rotate-90" disabled><span data-i18n="btnRotate90">↻ Rotate 90°</span> <span class="rot-badge" id="game-rot-badge">0°</span></button>
+          <button class="btn" id="btn-reset" disabled data-i18n="btnClear">🧹 Clear</button>
         </div>
         <label class="toggle-label">
           <input type="checkbox" id="toggle-all-lines">
-          <span>Показать все прямые между точками</span>
+          <span data-i18n="toggleAllLines">Show all lines between points</span>
         </label>
         <div class="sym-card" id="game-live-symmetry" style="display: none;"></div>
-        <div class="advanced-panel" id="game-advanced-panel" aria-label="Продвинутый режим Найти все решения">
+        <div class="advanced-panel" id="game-advanced-panel" data-i18n-aria="advancedPanelAria" aria-label="Advanced mode: Find all solutions">
           <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap;">
-            <div style="font-weight: 800; font-size: 0.94rem;" id="game-collection-title">Найдено 0 из 5 уникальных решений</div>
-            <span style="font-size: 0.78rem; color: var(--muted); font-weight: 700;" id="game-collection-total">Всего открыто: 0 / 307</span>
+            <div style="font-weight: 800; font-size: 0.94rem;" id="game-collection-title">Found 0 of 5 unique solutions</div>
+            <span style="font-size: 0.78rem; color: var(--muted); font-weight: 700;" id="game-collection-total">Total discovered: 0 / 307</span>
           </div>
           <div class="advanced-progress-track"><div class="advanced-progress-fill" id="game-collection-fill"></div></div>
-          <div style="font-size: 0.81rem; color: var(--muted);">Собирай все уникальные чистые кристаллы для выбранного <em>n</em> (с точностью до поворотов и отражений D₄). Прогресс сохраняется в браузере; нажми на ★, чтобы загрузить уже найденное решение.</div>
+          <div style="font-size: 0.81rem; color: var(--muted);" data-i18n-html="advancedDesc"></div>
           <div class="collection-stickers" id="game-collection-stickers"></div>
         </div>
         <div style="margin-top: 14px; font-size: 0.85rem; color: var(--muted); line-height: 1.55;">
-          <strong>Как играть:</strong>
-          <ul style="margin: 6px 0 0; padding-left: 18px;">
-            <li>Кликни по свободной клетке, чтобы поставить точку кристалла.</li>
-            <li>Кликни по поставленной точке ещё раз, чтобы снять её.</li>
-            <li>Закрытые клетки отмечены крестиком — наведи на любую из них, чтобы увидеть, какая пара точек её перекрывает (включая косые диагонали 1:2, 1:3, 2:3!).</li>
-          </ul>
+          <strong data-i18n="howToPlayTitle">How to play:</strong>
+          <ul style="margin: 6px 0 0; padding-left: 18px;" data-i18n-html="howToPlayList"></ul>
         </div>
       </div>
     </div>
+  </section>
+
+  <!-- ==================== MODE 2: FLAMMENKAMP MAP ==================== -->
+  <section id="panel-map" class="mode-panel" data-i18n-aria="panelMapAria" aria-label="Flammenkamp's Map">
+    <div class="card">
+      <h1 class="section-title" data-i18n="mapTitle">Flammenkamp's Map of Pure Crystals</h1>
+      <p class="section-desc" data-i18n-html="mapDesc"></p>
+      <div class="n-selector" id="map-n-selector"><span class="n-label" data-i18n="sizeLabel">Size n:</span></div>
+      <div class="stats-grid" id="map-stats"></div>
+      <details class="explainer glossary-explainer" id="map-glossary">
+        <summary data-i18n="glossarySummary">📖 Math Glossary — simple guide to terms, symmetries &amp; orbits</summary>
+        <div data-glossary-body></div>
+      </details>
+    </div>
+    <div class="filter-bar" id="map-filter-bar"></div>
+    <div class="gallery" id="map-gallery"></div>
   </section>
 </main>
 
 <div class="modal-backdrop" id="inspector-modal" role="dialog" aria-modal="true" aria-labelledby="inspector-title">
   <div class="modal">
-    <button class="modal-close" id="inspector-close" aria-label="Закрыть">&times;</button>
+    <button class="modal-close" id="inspector-close" data-i18n-aria="closeAria" aria-label="Close">&times;</button>
     <h2 id="inspector-title" style="margin: 0 36px 4px 0; font-size: 1.25rem; font-weight: 800;"></h2>
     <div id="inspector-subtitle" style="font-size: 0.9rem; color: var(--muted);"></div>
     <div class="inspector-grid">
@@ -1111,22 +1203,22 @@
         <div id="inspector-match-wrap" style="text-align: center;"></div>
       </div>
       <div>
-        <div style="font-weight: 700; font-size: 0.88rem; margin-bottom: 8px;">Попробуй покрутить и отзеркалить (D4):</div>
+        <div style="font-weight: 700; font-size: 0.88rem; margin-bottom: 8px;" data-i18n="inspTryD4">Try rotating and flipping (D₄):</div>
         <div class="btn-row" style="margin-bottom: 12px;">
-          <button class="btn btn-rotate" id="insp-rot90">↻ Повернуть 90° <span class="rot-badge" id="insp-rot-badge">0°</span></button>
-          <button class="btn" id="insp-flipx">↔ Отразить</button>
-          <button class="btn" id="insp-flipy">↕ Отразить</button>
-          <button class="btn" id="insp-reset">↺ Сбросить</button>
+          <button class="btn btn-rotate" id="insp-rot90"><span data-i18n="btnRotate90">↻ Rotate 90°</span> <span class="rot-badge" id="insp-rot-badge">0°</span></button>
+          <button class="btn" id="insp-flipx" data-i18n="inspFlipX">↔ Flip</button>
+          <button class="btn" id="insp-flipy" data-i18n="inspFlipY">↕ Flip</button>
+          <button class="btn" id="insp-reset" data-i18n="inspReset">↺ Reset</button>
         </div>
         <div id="inspector-symmetry-info" style="font-size: 0.88rem; color: var(--text); line-height: 1.55;"></div>
-        <div style="font-weight: 700; font-size: 0.82rem; color: var(--muted); margin-top: 12px;">Координаты точек (столбец, строка от 1 до n):</div>
+        <div style="font-weight: 700; font-size: 0.82rem; color: var(--muted); margin-top: 12px;" data-i18n="inspCoordsLabel">Point coordinates (column, row from 1 to n):</div>
         <div class="coords-box" id="inspector-coords"></div>
       </div>
     </div>
   </div>
 </div>
 
-<footer>Чистые кристаллы — тренажёр мышления · Данные решений: архив Ахима Фламменкампа (n = 3..10, 307 уникальных кристаллов, 2 110 полных решений, проверено T = 0) · Работает полностью офлайн</footer>
+<footer data-i18n="footerText">Pure Crystals · Solutions data: Achim Flammenkamp's archive (n = 3..10, 307 unique crystals, 2,110 total solutions, verified T = 0) · Works completely offline</footer>
 
 <script>
 "use strict";
@@ -1134,26 +1226,291 @@
 // ==================== MODULE 1: DATA (FLAMMENKAMP PURE CRYSTALS n=3..10) ====================
 const FLAMMENKAMP_DATA = {"3":{"n":3,"unique":1,"total":2,"crystals":[{"g":"D2-diag","s":["anti","diag","id","rot180"],"o":2,"p":[0,1,0,2,1,2]}]},"4":{"n":4,"unique":4,"total":11,"crystals":[{"g":"D4","s":["anti","diag","flipX","flipY","id","rot180","rot270","rot90"],"o":1,"p":[1,2,0,3,0,3,1,2]},{"g":"D2-diag","s":["anti","diag","id","rot180"],"o":2,"p":[1,3,0,1,2,3,0,2]},{"g":"C2","s":["id","rot180"],"o":4,"p":[1,3,1,3,0,2,0,2]},{"g":"D1-axis","s":["flipX","id"],"o":4,"p":[0,2,1,3,1,3,0,2]}]},"5":{"n":5,"unique":5,"total":32,"crystals":[{"g":"D1-diag","s":["diag","id"],"o":4,"p":[0,2,2,4,0,1,3,4,1,3]},{"g":"D1-diag","s":["anti","id"],"o":4,"p":[2,4,1,2,3,4,0,3,0,1]},{"g":"C1","s":["id"],"o":8,"p":[1,2,0,2,0,4,1,3,3,4]},{"g":"C1","s":["id"],"o":8,"p":[1,2,2,4,0,4,1,3,0,3]},{"g":"C1","s":["id"],"o":8,"p":[2,3,0,2,0,4,1,4,1,3]}]},"6":{"n":6,"unique":11,"total":50,"crystals":[{"g":"C4","s":["id","rot180","rot270","rot90"],"o":2,"p":[1,2,2,5,4,5,0,1,0,3,3,4]},{"g":"C4","s":["id","rot180","rot270","rot90"],"o":2,"p":[1,3,2,5,0,4,1,5,0,3,2,4]},{"g":"C4","s":["id","rot180","rot270","rot90"],"o":2,"p":[2,4,0,2,4,5,0,1,3,5,1,3]},{"g":"D2-diag","s":["anti","diag","id","rot180"],"o":2,"p":[0,2,2,4,0,1,4,5,1,3,3,5]},{"g":"D2-diag","s":["anti","diag","id","rot180"],"o":2,"p":[1,2,0,4,0,2,3,5,1,5,3,4]},{"g":"C2","s":["id","rot180"],"o":4,"p":[1,2,2,4,0,5,0,5,1,3,3,4]},{"g":"C2","s":["id","rot180"],"o":4,"p":[1,2,4,5,0,2,3,5,0,1,3,4]},{"g":"C1","s":["id"],"o":8,"p":[1,4,1,2,4,5,0,5,2,3,0,3]},{"g":"C1","s":["id"],"o":8,"p":[2,3,4,5,0,2,1,4,3,5,0,1]},{"g":"C1","s":["id"],"o":8,"p":[3,4,1,5,0,2,2,4,3,5,0,1]},{"g":"C1","s":["id"],"o":8,"p":[3,5,1,2,0,4,4,5,0,1,2,3]}]},"7":{"n":7,"unique":22,"total":132,"crystals":[{"g":"C2","s":["id","rot180"],"o":4,"p":[1,5,0,3,2,4,0,6,2,4,3,6,1,5]},{"g":"C2","s":["id","rot180"],"o":4,"p":[1,5,2,3,0,2,0,6,4,6,3,4,1,5]},{"g":"C2","s":["id","rot180"],"o":4,"p":[2,4,0,3,1,5,0,6,1,5,3,6,2,4]},{"g":"C2","s":["id","rot180"],"o":4,"p":[2,5,0,3,2,5,0,6,1,4,3,6,1,4]},{"g":"C2","s":["id","rot180"],"o":4,"p":[2,5,1,2,3,6,0,6,0,3,4,5,1,4]},{"g":"C2","s":["id","rot180"],"o":4,"p":[2,5,2,3,5,6,0,6,0,1,3,4,1,4]},{"g":"C2","s":["id","rot180"],"o":4,"p":[2,5,2,5,0,3,0,6,3,6,1,4,1,4]},{"g":"C2","s":["id","rot180"],"o":4,"p":[2,5,2,5,3,6,0,6,0,3,1,4,1,4]},{"g":"C2","s":["id","rot180"],"o":4,"p":[2,6,1,2,3,5,0,6,1,3,4,5,0,4]},{"g":"C2","s":["id","rot180"],"o":4,"p":[4,6,1,2,3,5,0,6,1,3,4,5,0,2]},{"g":"D1-diag","s":["diag","id"],"o":4,"p":[1,3,0,5,3,5,0,2,4,6,1,2,4,6]},{"g":"C1","s":["id"],"o":8,"p":[1,3,0,4,3,6,0,5,2,6,1,2,4,5]},{"g":"C1","s":["id"],"o":8,"p":[2,3,0,2,3,6,1,5,0,1,4,5,4,6]},{"g":"C1","s":["id"],"o":8,"p":[2,3,1,5,3,6,0,6,0,1,4,5,2,4]},{"g":"C1","s":["id"],"o":8,"p":[2,3,2,5,0,3,5,6,0,1,1,4,4,6]},{"g":"C1","s":["id"],"o":8,"p":[2,4,1,5,1,3,0,6,5,6,0,3,2,4]},{"g":"C1","s":["id"],"o":8,"p":[2,4,2,6,3,5,5,6,0,1,1,3,0,4]},{"g":"C1","s":["id"],"o":8,"p":[2,5,1,2,3,5,0,6,0,6,3,4,1,4]},{"g":"C1","s":["id"],"o":8,"p":[2,5,1,2,3,5,0,6,3,6,1,4,0,4]},{"g":"C1","s":["id"],"o":8,"p":[2,5,1,5,2,3,0,6,0,6,3,4,1,4]},{"g":"C1","s":["id"],"o":8,"p":[3,4,1,5,2,3,0,6,5,6,0,1,2,4]},{"g":"C1","s":["id"],"o":8,"p":[4,5,1,3,0,3,0,6,5,6,1,2,2,4]}]},"8":{"n":8,"unique":57,"total":380,"crystals":[{"g":"C4","s":["id","rot180","rot270","rot90"],"o":2,"p":[2,3,2,3,6,7,6,7,0,1,0,1,4,5,4,5]},{"g":"C4","s":["id","rot180","rot270","rot90"],"o":2,"p":[2,4,2,3,6,7,0,6,1,7,0,1,4,5,3,5]},{"g":"C4","s":["id","rot180","rot270","rot90"],"o":2,"p":[2,4,3,5,1,7,0,6,1,7,0,6,2,4,3,5]},{"g":"C4","s":["id","rot180","rot270","rot90"],"o":2,"p":[3,5,2,3,0,6,6,7,0,1,1,7,4,5,2,4]},{"g":"C2","s":["id","rot180"],"o":4,"p":[0,2,3,5,1,3,0,6,1,7,4,6,2,4,5,7]},{"g":"C2","s":["id","rot180"],"o":4,"p":[2,4,5,7,1,3,0,6,1,7,4,6,0,2,3,5]},{"g":"C2","s":["id","rot180"],"o":4,"p":[3,5,1,2,0,3,1,7,0,6,4,7,5,6,2,4]},{"g":"C2","s":["id","rot180"],"o":4,"p":[3,5,1,7,3,5,1,7,0,6,2,4,0,6,2,4]},{"g":"C2","s":["id","rot180"],"o":4,"p":[3,5,2,6,0,3,1,7,0,6,4,7,1,5,2,4]},{"g":"C2","s":["id","rot180"],"o":4,"p":[3,5,2,7,3,6,1,7,0,6,1,4,0,5,2,4]},{"g":"C2","s":["id","rot180"],"o":4,"p":[5,6,3,7,3,5,0,1,6,7,2,4,0,4,1,2]},{"g":"D1-axis","s":["flipX","id"],"o":4,"p":[4,6,0,2,3,5,1,7,1,7,3,5,0,2,4,6]},{"g":"D1-diag","s":["diag","id"],"o":4,"p":[0,6,3,7,3,5,1,2,5,7,2,4,0,6,1,4]},{"g":"D1-diag","s":["diag","id"],"o":4,"p":[1,3,0,5,3,6,0,2,6,7,1,7,2,4,4,5]},{"g":"D1-diag","s":["diag","id"],"o":4,"p":[1,5,0,2,1,7,3,5,6,7,0,3,4,6,2,4]},{"g":"D1-diag","s":["anti","id"],"o":4,"p":[1,5,3,5,6,7,1,3,4,6,0,2,4,7,0,2]},{"g":"D1-diag","s":["diag","id"],"o":4,"p":[2,4,4,6,0,7,3,5,0,1,3,5,1,7,2,6]},{"g":"C1","s":["id"],"o":8,"p":[0,2,3,5,0,3,6,7,5,7,1,2,4,6,1,4]},{"g":"C1","s":["id"],"o":8,"p":[0,2,3,5,1,3,6,7,1,7,2,4,4,6,0,5]},{"g":"C1","s":["id"],"o":8,"p":[0,2,3,5,1,3,6,7,5,7,0,2,4,6,1,4]},{"g":"C1","s":["id"],"o":8,"p":[0,2,5,6,1,3,6,7,1,7,3,4,0,2,4,5]},{"g":"C1","s":["id"],"o":8,"p":[0,4,3,6,1,3,6,7,5,7,0,2,2,4,1,5]},{"g":"C1","s":["id"],"o":8,"p":[1,3,1,4,3,6,0,7,0,2,5,7,2,5,4,6]},{"g":"C1","s":["id"],"o":8,"p":[1,3,4,6,3,6,1,7,0,2,5,7,0,5,2,4]},{"g":"C1","s":["id"],"o":8,"p":[1,3,4,7,2,3,5,7,0,6,1,2,5,6,0,4]},{"g":"C1","s":["id"],"o":8,"p":[1,4,3,5,1,7,0,3,6,7,0,2,4,6,2,5]},{"g":"C1","s":["id"],"o":8,"p":[1,4,3,5,3,7,0,6,6,7,0,2,2,4,1,5]},{"g":"C1","s":["id"],"o":8,"p":[1,5,0,2,1,7,3,5,6,7,2,3,4,6,0,4]},{"g":"C1","s":["id"],"o":8,"p":[1,5,0,6,3,5,1,3,0,7,4,7,2,6,2,4]},{"g":"C1","s":["id"],"o":8,"p":[1,7,1,4,3,4,0,6,0,2,5,7,2,3,5,6]},{"g":"C1","s":["id"],"o":8,"p":[2,3,1,5,2,3,6,7,0,6,0,4,1,7,4,5]},{"g":"C1","s":["id"],"o":8,"p":[2,4,0,3,0,6,3,6,5,7,1,2,1,7,4,5]},{"g":"C1","s":["id"],"o":8,"p":[2,4,3,5,1,3,0,6,1,7,4,6,0,2,5,7]},{"g":"C1","s":["id"],"o":8,"p":[2,4,3,5,1,3,0,6,1,7,5,6,2,4,0,7]},{"g":"C1","s":["id"],"o":8,"p":[2,4,3,7,1,3,0,6,5,7,0,1,2,4,5,6]},{"g":"C1","s":["id"],"o":8,"p":[2,4,3,7,1,3,0,6,5,7,0,2,4,6,1,5]},{"g":"C1","s":["id"],"o":8,"p":[2,5,0,4,1,7,0,3,6,7,1,3,2,6,4,5]},{"g":"C1","s":["id"],"o":8,"p":[2,5,0,6,3,5,1,3,0,7,1,4,6,7,2,4]},{"g":"C1","s":["id"],"o":8,"p":[2,5,0,6,3,5,1,3,0,7,4,7,2,6,1,4]},{"g":"C1","s":["id"],"o":8,"p":[2,6,2,4,0,7,3,5,0,1,3,5,1,7,4,6]},{"g":"C1","s":["id"],"o":8,"p":[2,6,4,6,0,7,3,5,0,1,3,5,1,7,2,4]},{"g":"C1","s":["id"],"o":8,"p":[3,4,1,7,3,4,0,6,0,1,6,7,2,5,2,5]},{"g":"C1","s":["id"],"o":8,"p":[3,5,1,2,0,3,6,7,0,6,2,4,1,5,4,7]},{"g":"C1","s":["id"],"o":8,"p":[3,5,1,2,3,6,1,7,0,6,4,7,0,5,2,4]},{"g":"C1","s":["id"],"o":8,"p":[3,5,1,2,3,6,6,7,0,2,1,7,4,5,0,4]},{"g":"C1","s":["id"],"o":8,"p":[3,5,1,6,0,3,1,7,0,6,2,4,5,7,2,4]},{"g":"C1","s":["id"],"o":8,"p":[3,5,1,6,1,3,6,7,0,2,4,7,0,2,4,5]},{"g":"C1","s":["id"],"o":8,"p":[3,5,1,6,2,3,6,7,0,2,1,7,4,5,0,4]},{"g":"C1","s":["id"],"o":8,"p":[3,5,1,6,3,5,1,7,0,2,4,7,0,2,4,6]},{"g":"C1","s":["id"],"o":8,"p":[3,5,1,6,3,6,1,7,0,2,4,7,0,5,2,4]},{"g":"C1","s":["id"],"o":8,"p":[3,5,1,7,0,3,1,7,0,6,2,4,5,6,2,4]},{"g":"C1","s":["id"],"o":8,"p":[3,5,1,7,3,5,1,7,0,2,4,6,0,2,4,6]},{"g":"C1","s":["id"],"o":8,"p":[3,5,1,7,3,6,1,7,0,6,2,4,0,5,2,4]},{"g":"C1","s":["id"],"o":8,"p":[3,5,5,6,0,1,1,3,0,7,2,4,6,7,2,4]},{"g":"C1","s":["id"],"o":8,"p":[4,5,2,7,1,3,3,7,0,6,1,2,5,6,0,4]},{"g":"C1","s":["id"],"o":8,"p":[4,5,2,7,1,7,3,6,0,2,0,6,4,5,1,3]},{"g":"C1","s":["id"],"o":8,"p":[4,5,2,7,2,3,0,6,6,7,1,4,0,5,1,3]}]},"9":{"n":9,"unique":51,"total":368,"crystals":[{"g":"C2","s":["id","rot180"],"o":4,"p":[2,3,2,4,0,7,3,7,0,8,1,5,1,8,4,6,5,6]},{"g":"C2","s":["id","rot180"],"o":4,"p":[2,3,4,6,0,7,3,7,0,8,1,5,1,8,2,4,5,6]},{"g":"C2","s":["id","rot180"],"o":4,"p":[2,7,2,4,7,8,3,5,0,8,3,5,0,1,4,6,1,6]},{"g":"C2","s":["id","rot180"],"o":4,"p":[3,4,1,6,1,3,6,8,0,8,0,2,5,7,2,7,4,5]},{"g":"C2","s":["id","rot180"],"o":4,"p":[3,6,5,7,1,2,4,8,0,8,0,4,6,7,1,3,2,5]},{"g":"C2","s":["id","rot180"],"o":4,"p":[4,6,6,8,0,3,1,3,1,7,5,7,5,8,0,2,2,4]},{"g":"C2","s":["id","rot180"],"o":4,"p":[5,6,5,7,1,2,4,8,0,8,0,4,6,7,1,3,2,3]},{"g":"D1-diag","s":["anti","id"],"o":4,"p":[1,5,5,7,2,4,7,8,0,6,0,2,3,6,1,8,3,4]},{"g":"D1-diag","s":["diag","id"],"o":4,"p":[4,5,1,2,1,7,4,7,0,3,0,8,6,8,2,3,5,6]},{"g":"D1-diag","s":["diag","id"],"o":4,"p":[4,5,2,7,1,7,3,4,0,3,0,8,6,8,1,2,5,6]},{"g":"C1","s":["id"],"o":8,"p":[0,4,3,5,4,8,0,2,1,7,6,8,1,2,3,5,6,7]},{"g":"C1","s":["id"],"o":8,"p":[0,5,3,5,3,4,7,8,0,7,2,8,1,6,1,2,4,6]},{"g":"C1","s":["id"],"o":8,"p":[1,3,5,6,2,8,0,4,4,7,0,7,2,8,5,6,1,3]},{"g":"C1","s":["id"],"o":8,"p":[1,3,6,7,2,4,0,7,4,8,0,2,5,8,5,6,1,3]},{"g":"C1","s":["id"],"o":8,"p":[1,4,0,6,3,5,1,3,7,8,5,7,0,8,2,4,2,6]},{"g":"C1","s":["id"],"o":8,"p":[1,4,4,6,0,3,1,3,7,8,5,7,0,8,2,6,2,5]},{"g":"C1","s":["id"],"o":8,"p":[1,5,4,5,0,8,1,3,0,8,6,7,2,3,4,6,2,7]},{"g":"C1","s":["id"],"o":8,"p":[2,3,4,7,2,4,3,7,0,8,0,6,1,5,6,8,1,5]},{"g":"C1","s":["id"],"o":8,"p":[2,4,0,6,3,7,1,4,7,8,0,1,2,8,5,6,3,5]},{"g":"C1","s":["id"],"o":8,"p":[2,4,2,4,7,8,3,5,0,1,3,5,0,1,6,8,6,7]},{"g":"C1","s":["id"],"o":8,"p":[2,5,1,4,2,7,4,6,0,8,3,6,0,8,1,5,3,7]},{"g":"C1","s":["id"],"o":8,"p":[2,5,3,5,2,7,4,6,7,8,0,6,0,1,1,3,4,8]},{"g":"C1","s":["id"],"o":8,"p":[2,5,5,6,2,4,0,1,7,8,0,8,1,3,3,7,4,6]},{"g":"C1","s":["id"],"o":8,"p":[2,7,1,4,2,7,4,6,0,8,1,3,0,8,5,6,3,5]},{"g":"C1","s":["id"],"o":8,"p":[2,7,1,7,2,4,4,8,0,8,3,6,0,3,5,6,1,5]},{"g":"C1","s":["id"],"o":8,"p":[2,7,2,4,7,8,3,5,0,1,3,5,0,1,6,8,4,6]},{"g":"C1","s":["id"],"o":8,"p":[2,7,4,5,0,2,3,7,0,1,6,8,3,5,6,8,1,4]},{"g":"C1","s":["id"],"o":8,"p":[2,7,4,6,0,2,3,7,0,8,1,3,5,8,4,6,1,5]},{"g":"C1","s":["id"],"o":8,"p":[3,4,1,6,2,7,0,4,7,8,0,1,2,8,5,6,3,5]},{"g":"C1","s":["id"],"o":8,"p":[3,5,1,5,2,4,0,8,6,7,0,2,1,7,3,8,4,6]},{"g":"C1","s":["id"],"o":8,"p":[3,5,5,6,2,8,0,4,7,8,0,1,2,4,1,6,3,7]},{"g":"C1","s":["id"],"o":8,"p":[3,5,5,7,3,4,0,8,0,6,2,8,1,7,1,2,4,6]},{"g":"C1","s":["id"],"o":8,"p":[3,6,2,3,4,8,7,8,0,1,0,2,5,7,1,5,4,6]},{"g":"C1","s":["id"],"o":8,"p":[3,6,2,7,2,4,4,8,0,7,0,3,1,8,5,6,1,5]},{"g":"C1","s":["id"],"o":8,"p":[3,7,2,4,6,7,2,4,0,8,1,3,0,8,5,6,1,5]},{"g":"C1","s":["id"],"o":8,"p":[4,5,0,1,4,7,0,2,7,8,6,8,1,3,3,5,2,6]},{"g":"C1","s":["id"],"o":8,"p":[4,5,0,1,5,7,1,4,7,8,0,3,2,6,6,8,2,3]},{"g":"C1","s":["id"],"o":8,"p":[4,5,1,6,1,3,4,6,0,8,3,8,0,2,5,7,2,7]},{"g":"C1","s":["id"],"o":8,"p":[4,5,1,7,0,4,0,2,6,8,2,8,1,5,3,7,3,6]},{"g":"C1","s":["id"],"o":8,"p":[4,5,1,8,3,7,0,4,6,8,1,2,0,2,5,7,3,6]},{"g":"C1","s":["id"],"o":8,"p":[4,5,2,7,1,7,3,4,3,8,0,8,0,6,1,2,5,6]},{"g":"C1","s":["id"],"o":8,"p":[4,5,2,7,1,7,3,4,6,8,0,2,0,8,3,6,1,5]},{"g":"C1","s":["id"],"o":8,"p":[4,5,6,7,1,2,0,4,2,8,6,7,0,8,1,3,3,5]},{"g":"C1","s":["id"],"o":8,"p":[4,6,2,4,1,8,3,5,0,7,3,5,1,8,0,2,6,7]},{"g":"C1","s":["id"],"o":8,"p":[4,6,2,4,1,8,3,5,0,7,3,5,7,8,0,2,1,6]},{"g":"C1","s":["id"],"o":8,"p":[4,7,2,5,1,7,3,8,0,1,0,8,4,6,2,3,5,6]},{"g":"C1","s":["id"],"o":8,"p":[4,7,2,5,2,8,0,3,1,7,0,8,1,5,3,6,4,6]},{"g":"C1","s":["id"],"o":8,"p":[4,8,1,3,1,6,3,8,6,7,0,2,0,4,2,5,5,7]},{"g":"C1","s":["id"],"o":8,"p":[5,7,2,3,2,8,0,3,7,8,0,1,4,5,1,6,4,6]},{"g":"C1","s":["id"],"o":8,"p":[5,8,0,2,5,7,3,4,7,8,0,1,4,6,1,6,2,3]},{"g":"C1","s":["id"],"o":8,"p":[6,7,2,4,0,8,3,5,0,8,3,5,1,7,2,6,1,4]}]},"10":{"n":10,"unique":156,"total":1135,"crystals":[{"g":"D4","s":["anti","diag","flipX","flipY","id","rot180","rot270","rot90"],"o":1,"p":[4,5,2,7,1,8,3,6,0,9,0,9,3,6,1,8,2,7,4,5]},{"g":"C4","s":["id","rot180","rot270","rot90"],"o":2,"p":[0,9,3,5,3,4,7,8,1,7,2,8,1,2,5,6,4,6,0,9]},{"g":"C4","s":["id","rot180","rot270","rot90"],"o":2,"p":[3,4,3,7,1,4,8,9,7,9,0,2,0,1,5,8,2,6,5,6]},{"g":"C4","s":["id","rot180","rot270","rot90"],"o":2,"p":[3,7,3,7,0,1,8,9,4,5,4,5,0,1,8,9,2,6,2,6]},{"g":"C4","s":["id","rot180","rot270","rot90"],"o":2,"p":[4,6,2,3,4,8,0,8,7,9,0,2,1,9,1,5,6,7,3,5]},{"g":"C4","s":["id","rot180","rot270","rot90"],"o":2,"p":[4,6,3,7,1,4,0,8,7,9,0,2,1,9,5,8,2,6,3,5]},{"g":"C4","s":["id","rot180","rot270","rot90"],"o":2,"p":[5,6,2,3,4,8,0,8,0,7,2,9,1,9,1,5,6,7,3,4]},{"g":"D2-diag","s":["anti","diag","id","rot180"],"o":2,"p":[6,7,3,4,7,9,1,9,1,4,5,8,0,8,0,2,5,6,2,3]},{"g":"C2","s":["id","rot180"],"o":4,"p":[2,6,1,2,4,6,0,4,0,1,8,9,5,9,3,5,7,8,3,7]},{"g":"C2","s":["id","rot180"],"o":4,"p":[2,6,1,7,4,6,0,4,0,1,8,9,5,9,3,5,2,8,3,7]},{"g":"C2","s":["id","rot180"],"o":4,"p":[2,6,2,6,4,8,0,4,1,9,0,8,5,9,1,5,3,7,3,7]},{"g":"C2","s":["id","rot180"],"o":4,"p":[2,6,6,7,1,4,0,4,1,9,0,8,5,9,5,8,2,3,3,7]},{"g":"C2","s":["id","rot180"],"o":4,"p":[3,4,4,7,7,9,1,3,8,9,0,1,6,8,0,2,2,5,5,6]},{"g":"C2","s":["id","rot180"],"o":4,"p":[3,4,5,7,1,9,1,3,7,9,0,2,6,8,0,8,2,4,5,6]},{"g":"C2","s":["id","rot180"],"o":4,"p":[3,9,4,6,2,4,1,7,8,9,0,1,2,8,5,7,3,5,0,6]},{"g":"C2","s":["id","rot180"],"o":4,"p":[4,6,2,7,4,6,0,8,1,9,0,8,1,9,3,5,2,7,3,5]},{"g":"C2","s":["id","rot180"],"o":4,"p":[4,7,2,8,3,5,0,3,8,9,0,1,6,9,4,6,1,7,2,5]},{"g":"C2","s":["id","rot180"],"o":4,"p":[5,7,2,8,3,5,0,3,0,8,1,9,6,9,4,6,1,7,2,4]},{"g":"C2","s":["id","rot180"],"o":4,"p":[6,7,2,3,8,9,0,1,4,5,4,5,8,9,0,1,6,7,2,3]},{"g":"C2","s":["id","rot180"],"o":4,"p":[6,7,2,4,0,6,1,4,0,1,8,9,5,8,3,9,5,7,2,3]},{"g":"C2","s":["id","rot180"],"o":4,"p":[6,7,4,7,0,6,1,4,0,1,8,9,5,8,3,9,2,5,2,3]},{"g":"D1-diag","s":["diag","id"],"o":4,"p":[0,1,0,5,6,8,4,8,3,9,1,7,2,9,5,7,2,3,4,6]},{"g":"D1-diag","s":["anti","id"],"o":4,"p":[2,5,4,7,1,8,0,4,2,9,6,8,0,1,5,9,3,7,3,6]},{"g":"D1-diag","s":["anti","id"],"o":4,"p":[3,6,2,8,0,6,7,9,0,4,2,5,1,9,4,8,1,3,5,7]},{"g":"C1","s":["id"],"o":8,"p":[0,4,1,3,7,9,4,6,7,9,1,3,0,2,5,8,2,5,6,8]},{"g":"C1","s":["id"],"o":8,"p":[0,4,3,7,1,8,4,8,1,9,0,2,6,9,3,5,6,7,2,5]},{"g":"C1","s":["id"],"o":8,"p":[0,4,5,7,0,8,2,4,1,9,2,8,6,9,1,3,6,7,3,5]},{"g":"C1","s":["id"],"o":8,"p":[0,5,3,6,2,8,2,4,7,8,6,9,0,9,1,3,1,7,4,5]},{"g":"C1","s":["id"],"o":8,"p":[0,6,1,3,4,8,4,8,1,9,0,2,7,9,3,5,6,7,2,5]},{"g":"C1","s":["id"],"o":8,"p":[0,6,3,7,1,4,4,8,1,9,0,2,7,9,2,5,6,8,3,5]},{"g":"C1","s":["id"],"o":8,"p":[0,6,3,7,1,4,4,8,1,9,0,2,7,9,3,5,6,8,2,5]},{"g":"C1","s":["id"],"o":8,"p":[1,2,3,6,6,9,0,4,7,8,1,3,0,9,5,7,2,8,4,5]},{"g":"C1","s":["id"],"o":8,"p":[1,2,6,7,1,2,4,6,8,9,0,3,0,9,3,5,7,8,4,5]},{"g":"C1","s":["id"],"o":8,"p":[1,4,0,5,7,8,2,4,7,9,0,2,8,9,1,5,3,6,3,6]},{"g":"C1","s":["id"],"o":8,"p":[1,4,5,7,1,7,2,4,0,9,2,8,8,9,3,5,0,6,3,6]},{"g":"C1","s":["id"],"o":8,"p":[1,4,5,7,2,8,0,3,7,9,0,2,1,9,6,8,4,6,3,5]},{"g":"C1","s":["id"],"o":8,"p":[1,4,6,7,0,2,4,6,1,7,0,9,3,5,3,9,2,8,5,8]},{"g":"C1","s":["id"],"o":8,"p":[1,4,6,7,1,2,4,6,8,9,0,3,0,9,5,7,2,3,5,8]},{"g":"C1","s":["id"],"o":8,"p":[1,5,6,8,3,5,1,3,0,8,7,9,0,2,4,6,2,7,4,9]},{"g":"C1","s":["id"],"o":8,"p":[1,7,2,5,1,4,7,9,4,6,0,8,3,9,0,2,6,8,3,5]},{"g":"C1","s":["id"],"o":8,"p":[1,7,3,6,4,7,1,9,2,4,0,8,5,9,6,8,0,2,3,5]},{"g":"C1","s":["id"],"o":8,"p":[2,3,0,6,1,4,4,7,8,9,0,1,3,9,2,8,5,6,5,7]},{"g":"C1","s":["id"],"o":8,"p":[2,3,0,6,4,8,4,7,8,9,0,1,3,9,1,2,5,6,5,7]},{"g":"C1","s":["id"],"o":8,"p":[2,4,0,3,7,8,2,4,7,9,0,6,1,9,1,5,6,8,3,5]},{"g":"C1","s":["id"],"o":8,"p":[2,4,6,7,1,7,2,9,4,6,0,8,3,9,0,8,3,5,1,5]},{"g":"C1","s":["id"],"o":8,"p":[2,4,6,8,3,9,4,6,0,1,3,7,0,9,1,5,7,8,2,5]},{"g":"C1","s":["id"],"o":8,"p":[2,5,4,5,7,9,0,4,0,2,6,9,1,8,1,3,7,8,3,6]},{"g":"C1","s":["id"],"o":8,"p":[2,5,4,6,1,8,0,4,2,8,1,3,7,9,7,9,0,3,5,6]},{"g":"C1","s":["id"],"o":8,"p":[2,5,4,6,8,9,0,4,2,7,3,9,0,7,1,3,1,8,5,6]},{"g":"C1","s":["id"],"o":8,"p":[2,5,4,7,1,2,4,6,8,9,3,9,0,1,3,5,7,8,0,6]},{"g":"C1","s":["id"],"o":8,"p":[2,5,4,7,1,5,0,4,2,9,6,9,0,8,1,3,3,8,6,7]},{"g":"C1","s":["id"],"o":8,"p":[2,5,4,8,2,9,4,6,0,9,1,3,0,8,1,7,3,5,6,7]},{"g":"C1","s":["id"],"o":8,"p":[2,5,4,9,7,9,0,4,2,8,3,6,0,8,1,3,1,7,5,6]},{"g":"C1","s":["id"],"o":8,"p":[2,5,6,7,0,4,6,9,2,4,0,9,1,3,3,8,7,8,1,5]},{"g":"C1","s":["id"],"o":8,"p":[2,5,6,7,1,2,6,9,4,8,0,9,3,8,0,3,5,7,1,4]},{"g":"C1","s":["id"],"o":8,"p":[2,5,6,7,2,3,4,6,0,8,7,9,0,9,1,3,5,8,1,4]},{"g":"C1","s":["id"],"o":8,"p":[2,5,6,8,2,3,4,6,0,8,7,9,0,9,1,3,5,7,1,4]},{"g":"C1","s":["id"],"o":8,"p":[2,5,8,9,2,5,4,9,0,1,1,3,7,8,4,6,6,7,0,3]},{"g":"C1","s":["id"],"o":8,"p":[2,6,3,4,1,8,4,6,8,9,0,3,1,7,5,7,0,2,5,9]},{"g":"C1","s":["id"],"o":8,"p":[2,6,7,9,0,6,2,4,1,7,8,9,3,5,0,8,1,4,3,5]},{"g":"C1","s":["id"],"o":8,"p":[2,9,1,4,3,7,4,7,8,9,1,2,0,8,5,6,0,3,5,6]},{"g":"C1","s":["id"],"o":8,"p":[2,9,4,5,2,7,1,4,7,9,0,6,1,8,3,6,0,8,3,5]},{"g":"C1","s":["id"],"o":8,"p":[2,9,4,6,1,8,4,7,8,9,0,3,0,2,5,7,1,3,5,6]},{"g":"C1","s":["id"],"o":8,"p":[2,9,4,7,1,2,4,7,8,9,0,3,0,8,5,6,1,3,5,6]},{"g":"C1","s":["id"],"o":8,"p":[3,4,3,7,1,8,4,8,1,9,0,2,6,7,5,9,0,6,2,5]},{"g":"C1","s":["id"],"o":8,"p":[3,4,5,7,0,9,1,4,7,9,0,2,6,8,6,8,1,2,3,5]},{"g":"C1","s":["id"],"o":8,"p":[3,4,5,7,2,8,0,2,4,6,0,1,3,9,8,9,1,6,5,7]},{"g":"C1","s":["id"],"o":8,"p":[3,5,0,4,2,8,7,8,0,4,6,9,1,3,1,2,7,9,5,6]},{"g":"C1","s":["id"],"o":8,"p":[3,5,0,8,3,7,0,4,7,8,1,2,4,6,1,9,2,6,5,9]},{"g":"C1","s":["id"],"o":8,"p":[3,5,0,8,5,9,3,4,0,9,1,7,6,8,1,2,2,6,4,7]},{"g":"C1","s":["id"],"o":8,"p":[3,5,2,8,5,9,3,4,0,9,1,7,6,8,1,2,0,6,4,7]},{"g":"C1","s":["id"],"o":8,"p":[3,5,3,6,2,5,0,9,4,8,1,9,4,7,6,8,1,7,0,2]},{"g":"C1","s":["id"],"o":8,"p":[3,5,3,8,2,5,0,9,4,8,0,1,4,7,6,9,1,7,2,6]},{"g":"C1","s":["id"],"o":8,"p":[3,5,4,6,6,8,1,9,0,4,1,9,5,7,0,8,2,7,2,3]},{"g":"C1","s":["id"],"o":8,"p":[3,5,6,9,1,3,4,6,0,2,7,9,0,8,1,2,5,8,4,7]},{"g":"C1","s":["id"],"o":8,"p":[3,5,6,9,1,3,4,6,0,8,7,9,0,2,1,2,5,8,4,7]},{"g":"C1","s":["id"],"o":8,"p":[3,5,6,9,1,3,4,7,0,2,7,9,6,8,1,2,5,8,0,4]},{"g":"C1","s":["id"],"o":8,"p":[3,5,6,9,2,5,0,9,0,4,1,3,7,8,4,8,6,7,1,2]},{"g":"C1","s":["id"],"o":8,"p":[3,6,0,8,3,7,2,8,4,7,1,2,4,6,5,9,0,9,1,5]},{"g":"C1","s":["id"],"o":8,"p":[3,6,2,6,0,8,4,5,1,9,1,7,3,9,2,7,0,8,4,5]},{"g":"C1","s":["id"],"o":8,"p":[3,6,3,5,1,8,4,8,1,9,0,2,6,7,7,9,0,4,2,5]},{"g":"C1","s":["id"],"o":8,"p":[3,6,3,9,6,8,0,1,1,4,0,9,5,7,2,8,4,7,2,5]},{"g":"C1","s":["id"],"o":8,"p":[3,6,4,6,7,8,1,3,0,1,7,9,2,8,0,5,5,9,2,4]},{"g":"C1","s":["id"],"o":8,"p":[3,6,5,6,2,8,1,2,4,9,0,4,7,9,0,8,1,3,5,7]},{"g":"C1","s":["id"],"o":8,"p":[3,7,3,4,7,8,0,1,1,4,6,9,2,5,6,9,2,8,0,5]},{"g":"C1","s":["id"],"o":8,"p":[3,9,2,5,6,9,2,4,0,1,1,8,6,8,5,7,0,3,4,7]},{"g":"C1","s":["id"],"o":8,"p":[3,9,3,5,6,9,0,1,4,7,0,2,1,7,6,8,2,4,5,8]},{"g":"C1","s":["id"],"o":8,"p":[4,5,0,2,8,9,4,6,1,2,3,7,6,9,1,3,7,8,0,5]},{"g":"C1","s":["id"],"o":8,"p":[4,5,1,2,1,6,8,9,0,4,6,8,0,3,2,9,5,7,3,7]},{"g":"C1","s":["id"],"o":8,"p":[4,5,1,2,8,9,4,5,8,9,0,1,0,2,6,7,3,7,3,6]},{"g":"C1","s":["id"],"o":8,"p":[4,5,1,7,1,8,0,4,2,9,6,8,0,2,5,9,3,7,3,6]},{"g":"C1","s":["id"],"o":8,"p":[4,5,1,8,1,5,0,4,8,9,3,6,0,2,7,9,2,3,6,7]},{"g":"C1","s":["id"],"o":8,"p":[4,5,5,8,0,8,2,4,7,9,1,2,7,9,1,3,0,6,3,6]},{"g":"C1","s":["id"],"o":8,"p":[4,5,7,8,1,3,1,3,7,9,2,8,0,6,0,9,4,6,2,5]},{"g":"C1","s":["id"],"o":8,"p":[4,5,7,9,1,3,1,3,7,9,2,8,0,6,0,8,4,6,2,5]},{"g":"C1","s":["id"],"o":8,"p":[4,5,8,9,1,4,1,3,7,9,0,2,6,7,0,8,2,6,3,5]},{"g":"C1","s":["id"],"o":8,"p":[4,6,0,2,6,8,0,4,1,7,3,7,1,9,5,9,2,3,5,8]},{"g":"C1","s":["id"],"o":8,"p":[4,6,0,2,6,8,0,4,7,9,1,3,1,9,5,7,2,3,5,8]},{"g":"C1","s":["id"],"o":8,"p":[4,6,0,3,1,6,3,8,7,9,0,2,1,7,5,8,2,4,5,9]},{"g":"C1","s":["id"],"o":8,"p":[4,6,0,3,6,8,3,8,1,9,0,2,1,9,5,7,2,4,5,7]},{"g":"C1","s":["id"],"o":8,"p":[4,6,0,3,6,8,3,8,1,9,0,2,1,9,5,7,4,7,2,5]},{"g":"C1","s":["id"],"o":8,"p":[4,6,0,3,6,8,4,8,1,7,1,2,7,9,5,9,0,2,3,5]},{"g":"C1","s":["id"],"o":8,"p":[4,6,0,3,6,9,3,8,1,9,0,2,1,7,5,8,2,4,5,7]},{"g":"C1","s":["id"],"o":8,"p":[4,6,1,3,6,8,0,3,7,9,0,2,1,9,5,8,2,4,5,7]},{"g":"C1","s":["id"],"o":8,"p":[4,6,1,3,6,8,3,8,1,7,0,2,7,9,5,9,0,2,4,5]},{"g":"C1","s":["id"],"o":8,"p":[4,6,1,3,6,8,3,8,1,9,0,2,7,9,0,5,2,4,5,7]},{"g":"C1","s":["id"],"o":8,"p":[4,6,1,3,6,8,3,8,1,9,0,2,7,9,0,5,4,7,2,5]},{"g":"C1","s":["id"],"o":8,"p":[4,6,1,3,6,8,3,8,1,9,0,2,7,9,2,5,0,4,5,7]},{"g":"C1","s":["id"],"o":8,"p":[4,6,1,3,6,9,3,8,1,9,0,2,7,8,2,5,0,4,5,7]},{"g":"C1","s":["id"],"o":8,"p":[4,6,2,3,6,7,0,4,7,9,3,8,0,1,5,9,1,2,5,8]},{"g":"C1","s":["id"],"o":8,"p":[4,6,2,3,6,8,0,4,1,9,7,8,0,1,5,7,2,3,5,9]},{"g":"C1","s":["id"],"o":8,"p":[4,6,2,3,6,9,0,4,1,9,7,8,0,1,5,7,2,3,5,8]},{"g":"C1","s":["id"],"o":8,"p":[4,6,2,7,1,9,4,7,1,9,0,8,0,3,2,5,6,8,3,5]},{"g":"C1","s":["id"],"o":8,"p":[4,6,3,5,1,8,4,8,1,9,0,2,6,7,7,9,0,2,3,5]},{"g":"C1","s":["id"],"o":8,"p":[4,6,3,5,7,9,2,4,7,9,0,2,6,8,1,8,0,1,3,5]},{"g":"C1","s":["id"],"o":8,"p":[4,6,3,5,8,9,2,4,7,9,0,2,7,8,1,5,0,1,3,6]},{"g":"C1","s":["id"],"o":8,"p":[4,6,5,7,0,2,4,8,1,9,0,6,1,9,3,5,2,7,3,8]},{"g":"C1","s":["id"],"o":8,"p":[4,6,7,8,1,3,0,4,3,9,7,9,0,6,1,2,5,8,2,5]},{"g":"C1","s":["id"],"o":8,"p":[4,7,0,3,7,9,3,4,8,9,0,1,6,8,1,2,2,5,5,6]},{"g":"C1","s":["id"],"o":8,"p":[4,7,1,3,0,6,3,4,1,9,6,8,0,9,2,5,2,7,5,8]},{"g":"C1","s":["id"],"o":8,"p":[4,7,1,3,1,7,4,6,8,9,0,8,0,2,5,9,2,3,5,6]},{"g":"C1","s":["id"],"o":8,"p":[4,7,3,6,1,7,0,9,1,4,0,6,2,5,8,9,2,8,3,5]},{"g":"C1","s":["id"],"o":8,"p":[4,7,3,9,1,7,0,4,2,8,6,8,0,2,5,9,1,3,5,6]},{"g":"C1","s":["id"],"o":8,"p":[4,7,5,7,1,8,0,2,4,6,0,1,3,9,8,9,3,6,2,5]},{"g":"C1","s":["id"],"o":8,"p":[4,7,5,8,1,2,0,2,4,6,0,1,3,9,8,9,3,6,5,7]},{"g":"C1","s":["id"],"o":8,"p":[4,8,1,3,4,6,3,8,1,9,0,2,7,9,0,5,6,7,2,5]},{"g":"C1","s":["id"],"o":8,"p":[4,9,1,5,5,7,2,4,7,9,0,1,2,8,6,8,0,3,3,6]},{"g":"C1","s":["id"],"o":8,"p":[5,6,1,3,4,6,4,8,0,1,8,9,7,9,0,2,2,7,3,5]},{"g":"C1","s":["id"],"o":8,"p":[5,6,2,3,4,8,0,1,4,9,3,9,1,7,0,2,7,8,5,6]},{"g":"C1","s":["id"],"o":8,"p":[5,6,2,3,6,8,1,4,1,9,7,8,0,9,2,4,0,7,3,5]},{"g":"C1","s":["id"],"o":8,"p":[5,6,2,3,8,9,0,4,1,3,7,9,0,6,1,2,7,8,4,5]},{"g":"C1","s":["id"],"o":8,"p":[5,6,2,9,1,5,4,6,0,1,7,9,0,8,2,3,7,8,3,4]},{"g":"C1","s":["id"],"o":8,"p":[5,6,2,9,3,6,1,7,4,9,4,8,0,1,0,2,7,8,3,5]},{"g":"C1","s":["id"],"o":8,"p":[5,6,3,9,4,6,1,8,1,4,2,9,5,7,0,2,7,8,0,3]},{"g":"C1","s":["id"],"o":8,"p":[5,6,7,9,1,2,2,4,0,8,7,9,0,8,1,3,3,5,4,6]},{"g":"C1","s":["id"],"o":8,"p":[5,7,0,3,7,9,3,4,0,8,1,9,6,8,1,2,2,5,4,6]},{"g":"C1","s":["id"],"o":8,"p":[5,7,1,4,0,9,4,7,0,2,8,9,6,8,1,2,3,5,3,6]},{"g":"C1","s":["id"],"o":8,"p":[5,7,2,5,0,2,6,8,0,4,8,9,1,3,1,9,4,7,3,6]},{"g":"C1","s":["id"],"o":8,"p":[5,7,2,8,3,5,0,3,0,8,1,9,6,9,1,4,6,7,2,4]},{"g":"C1","s":["id"],"o":8,"p":[5,7,3,8,0,3,8,9,0,4,1,9,4,6,1,2,5,7,2,6]},{"g":"C1","s":["id"],"o":8,"p":[5,7,3,9,0,4,7,8,0,4,8,9,1,6,1,2,5,6,2,3]},{"g":"C1","s":["id"],"o":8,"p":[5,7,3,9,0,6,1,8,1,4,4,8,0,6,2,9,5,7,2,3]},{"g":"C1","s":["id"],"o":8,"p":[5,8,1,3,7,9,4,6,0,2,1,2,8,9,5,7,0,3,4,6]},{"g":"C1","s":["id"],"o":8,"p":[5,8,1,5,1,7,4,6,0,2,6,9,2,8,0,9,3,7,3,4]},{"g":"C1","s":["id"],"o":8,"p":[5,8,2,3,5,7,0,4,7,8,0,1,4,6,1,9,2,3,6,9]},{"g":"C1","s":["id"],"o":8,"p":[5,9,1,4,1,7,0,4,0,2,6,8,2,8,5,9,3,7,3,6]},{"g":"C1","s":["id"],"o":8,"p":[5,9,1,4,2,7,4,7,0,2,3,9,0,8,1,6,3,5,6,8]},{"g":"C1","s":["id"],"o":8,"p":[5,9,4,7,1,7,0,4,2,8,8,9,0,1,3,6,2,3,5,6]},{"g":"C1","s":["id"],"o":8,"p":[6,7,1,2,4,6,1,9,0,4,8,9,5,8,0,3,5,7,2,3]},{"g":"C1","s":["id"],"o":8,"p":[6,7,2,4,7,9,1,2,0,4,3,9,0,5,3,8,5,8,1,6]},{"g":"C1","s":["id"],"o":8,"p":[7,8,0,3,1,4,1,4,8,9,0,6,2,9,5,7,2,3,5,6]},{"g":"C1","s":["id"],"o":8,"p":[7,8,3,4,3,5,8,9,0,4,1,9,0,6,2,6,5,7,1,2]},{"g":"C1","s":["id"],"o":8,"p":[7,9,1,4,2,3,4,7,0,8,1,3,0,9,5,6,2,5,6,8]},{"g":"C1","s":["id"],"o":8,"p":[7,9,2,5,0,2,4,5,1,7,0,1,8,9,3,6,6,8,3,4]},{"g":"C1","s":["id"],"o":8,"p":[8,9,1,4,1,9,3,4,0,6,0,6,2,8,2,5,5,7,3,7]},{"g":"C1","s":["id"],"o":8,"p":[8,9,1,5,0,4,0,4,7,9,6,8,1,2,3,5,2,7,3,6]}]}};
 
-const SYMMETRY_META = {
-  "D4": { short: "D₄", name: "Полная симметрия квадрата", aut: 8, orbit: 1, desc: "Все 8 поворотов и отражений оставляют кристалл на месте (орбита ×1)." },
-  "C4": { short: "C₄", name: "Поворотная 90°", aut: 4, orbit: 2, desc: "Не меняется при поворотах на 90°, 180° и 270°, но меняется при отражении (орбита ×2)." },
-  "D2-axis": { short: "D₂-оси", name: "Осевые отражения + 180°", aut: 4, orbit: 2, desc: "Симметричен относительно вертикальной и горизонтальной осей и поворота на 180° (орбита ×2)." },
-  "D2-diag": { short: "D₂-диаг", name: "Обе диагонали + 180°", aut: 4, orbit: 2, desc: "Симметричен относительно обеих главных диагоналей и поворота на 180° (орбита ×2)." },
-  "C2": { short: "C₂", name: "Центральная 180°", aut: 2, orbit: 4, desc: "Совпадает с собой при повороте на 180° вокруг центра доски (орбита ×4)." },
-  "D1-axis": { short: "D₁-ось", name: "Осевое отражение", aut: 2, orbit: 4, desc: "Имеет одну ось симметрии — вертикальную или горизонтальную (орбита ×4)." },
-  "D1-diag": { short: "D₁-диаг", name: "Диагональное отражение", aut: 2, orbit: 4, desc: "Имеет одну ось симметрии вдоль диагонали квадрата (орбита ×4)." },
-  "C1": { short: "C₁", name: "Асимметричный", aut: 1, orbit: 8, desc: "Нет нетривиальных симметрий — все 8 поворотов и отражений дают разные картинки (орбита ×8)." }
+// ==================== MODULE 1B: I18N (EN DEFAULT / RU) & GLOSSARY ====================
+const I18N = (() => {
+  const LANG_KEY = "pure_crystals_lang_v1";
+  let lang = "en";
+  try {
+    const saved = localStorage.getItem(LANG_KEY);
+    if (saved === "ru" || saved === "en") lang = saved;
+  } catch (_) {}
+
+  const STRINGS = {
+    en: {
+      pageTitle: "Pure Crystals · No-Three-in-Line Problem (Henry Dudeney's Puzzle)",
+      brandTitle: "Pure Crystals",
+      brandSub: "No-Three-in-Line Problem (Henry Dudeney's Puzzle) · n = 3..10",
+      modeTabsAria: "App modes",
+      langSwitchAria: "Language",
+      tabGame: "Play: Build a Crystal",
+      tabMap: "Flammenkamp's Map",
+      panelGameAria: "Play: Build a Crystal",
+      panelMapAria: "Flammenkamp's Map",
+      gameTitle: "Build a Pure Crystal",
+      gameDesc: "<strong>No-Three-in-Line Problem (Henry Dudeney's Puzzle):</strong> place exactly <strong>2n</strong> points (crystals) on an <em>n × n</em> board so that no three lie on the same straight line — not horizontally, not vertically, and not along any tilted diagonal. As soon as you place a pair of points, all other cells on their line are blocked.",
+      dudeneySummary: "📜 Where did Henry Dudeney's puzzle come from?",
+      dudeneyP1: "In 1917, English mathematician and puzzle creator <strong>Henry Ernest Dudeney</strong> published Puzzle #317 in <em>Amusements in Mathematics</em>: place 16 pawns on an 8×8 chessboard so that no three lie on the same straight line — horizontally, vertically, or diagonally.",
+      dudeneyP2: "Over time, that chessboard puzzle grew into a famous open problem in combinatorial geometry: for which grid sizes <em>n × n</em> can you place the maximum <strong>2n</strong> points without a single collinear triple?",
+      glossarySummary: "📖 Math Glossary — simple guide to terms, symmetries & orbits",
+      glossaryIntro: "Plain-language explanations of the math words used in this app (written for school students):",
+      glossarySymTitle: "Symmetry classes on a square board (from most symmetric to none):",
+      levelLabel: "Level n:",
+      sizeLabel: "Size n:",
+      submodeAria: "Game mode",
+      submodeClassic: "🎯 Classic play",
+      submodeAll: "🏆 Find all solutions",
+      hudGoal: "Goal",
+      hudPlaced: "Placed",
+      hudLeft: "Left",
+      hudLeftSub: "to a pure crystal",
+      hudAvail: "Available cells",
+      deadendTitle: "⚠️ No free cells left — try another configuration",
+      btnUndo: "↩️ Undo",
+      btnStartOver: "🧹 Start over",
+      btnClear: "🧹 Clear",
+      btnRotate90: "↻ Rotate 90°",
+      victoryTitle: "🎉 You found a solution!",
+      btnPlayAnother: "✨ Find another",
+      btnExportPng: "🖼️ Save PNG",
+      btnExportSvg: "📐 Save SVG",
+      btnExportTxt: "📄 Save .txt",
+      btnNextLevel: "➡️ Next n",
+      toggleAllLines: "Show all lines between points",
+      advancedPanelAria: "Advanced mode: Find all solutions",
+      advancedDesc: "Collect all unique pure crystals for the chosen <em>n</em> (up to rotations and reflections D₄). Your progress is saved in the browser; click a ★ to load a solution you already found.",
+      howToPlayTitle: "How to play:",
+      howToPlayList: "<li>Click an open cell to place a crystal point.</li><li>Click a placed point again to remove it.</li><li>Blocked cells are marked with an × — hover over any of them to see which pair of points blocks it (including tilted 1:2, 1:3, and 2:3 diagonals!).</li>",
+      mapTitle: "Flammenkamp's Map of Pure Crystals",
+      mapDesc: "A <strong>pure crystal</strong> on an <em>n × n</em> board is a set of exactly <strong>2n</strong> points with no three on the same straight line (not horizontally, not vertically, and not along any tilted diagonal). Every crystal below is mathematically verified (T = 0) and grouped up to symmetries of the square.",
+      closeAria: "Close",
+      inspTryD4: "Try rotating and flipping (D₄):",
+      inspFlipX: "↔ Flip",
+      inspFlipY: "↕ Flip",
+      inspReset: "↺ Reset",
+      inspCoordsLabel: "Point coordinates (column, row from 1 to n):",
+      footerText: "Pure Crystals · Solutions data: Achim Flammenkamp's archive (n = 3..10, 307 unique crystals, 2,110 total solutions, verified T = 0) · Works completely offline"
+    },
+    ru: {
+      pageTitle: "Чистые кристаллы · Задача об отсутствии трёх точек на одной прямой (задача Генри Дьюдени)",
+      brandTitle: "Чистые кристаллы",
+      brandSub: "Задача об отсутствии трёх точек на одной прямой (задача Генри Дьюдени) · n = 3..10",
+      modeTabsAria: "Режимы приложения",
+      langSwitchAria: "Язык",
+      tabGame: "Игра «Собери кристалл»",
+      tabMap: "Карта Фламменкампа",
+      panelGameAria: "Игра Собери кристалл",
+      panelMapAria: "Карта Фламменкампа",
+      gameTitle: "Собери чистый кристалл",
+      gameDesc: "<strong>Задача об отсутствии трёх точек на одной прямой (задача Генри Дьюдени):</strong> расставь на доске <em>n × n</em> ровно <strong>2n</strong> точек (кристаллов) так, чтобы никакие три не оказались на одной прямой — ни по горизонтали, ни по вертикали, ни по любой наклонной. Как только ты ставишь пару точек, все остальные клетки на их прямой сразу закрываются.",
+      dudeneySummary: "📜 Откуда взялась задача Генри Дьюдени?",
+      dudeneyP1: "В 1917 году английский математик и автор головоломок <strong>Генри Эрнест Дьюдени</strong> опубликовал в сборнике <em>Amusements in Mathematics</em> (головоломка № 317) задачу о расстановке 16 пешек на шахматной доске 8×8 так, чтобы никакие три не лежали на одной прямой — ни по горизонтали, ни по вертикали, ни по диагонали.",
+      dudeneyP2: "Со временем эта шахматная головоломка выросла в знаменитую открытую проблему комбинаторной геометрии: для каких размеров сетки <em>n × n</em> можно расставить максимальные <strong>2n</strong> точек без единой коллинеарной тройки.",
+      glossarySummary: "📖 Глоссарий — основные термины, симметрии и орбиты простым языком",
+      glossaryIntro: "Короткие и понятные объяснения математических слов, которые встречаются в игре и на карте (для школьников и всех любопытных):",
+      glossarySymTitle: "Виды симметрий на квадратной доске (от самой симметричной до асимметричной):",
+      levelLabel: "Уровень n:",
+      sizeLabel: "Размер n:",
+      submodeAria: "Режим игры",
+      submodeClassic: "🎯 Обычная игра",
+      submodeAll: "🏆 Найти все решения",
+      hudGoal: "Цель",
+      hudPlaced: "Поставлено",
+      hudLeft: "Осталось",
+      hudLeftSub: "до чистого кристалла",
+      hudAvail: "Доступно клеток",
+      deadendTitle: "⚠️ Свободных клеток нет, попробуйте другую конфигурацию",
+      btnUndo: "↩️ Отменить ход",
+      btnStartOver: "🧹 Начать заново",
+      btnClear: "🧹 Очистить",
+      btnRotate90: "↻ Повернуть 90°",
+      victoryTitle: "🎉 Вы нашли решение!",
+      btnPlayAnother: "✨ Найти другое",
+      btnExportPng: "🖼️ Скачать PNG",
+      btnExportSvg: "📐 Скачать SVG",
+      btnExportTxt: "📄 Скачать .txt",
+      btnNextLevel: "➡️ Перейти к следующему n",
+      toggleAllLines: "Показать все прямые между точками",
+      advancedPanelAria: "Продвинутый режим Найти все решения",
+      advancedDesc: "Собирай все уникальные чистые кристаллы для выбранного <em>n</em> (с точностью до поворотов и отражений D₄). Прогресс сохраняется в браузере; нажми на ★, чтобы загрузить уже найденное решение.",
+      howToPlayTitle: "Как играть:",
+      howToPlayList: "<li>Кликни по свободной клетке, чтобы поставить точку кристалла.</li><li>Кликни по поставленной точке ещё раз, чтобы снять её.</li><li>Закрытые клетки отмечены крестиком — наведи на любую из них, чтобы увидеть, какая пара точек её перекрывает (включая косые диагонали 1:2, 1:3, 2:3!).</li>",
+      mapTitle: "Карта чистых кристаллов Фламменкампа",
+      mapDesc: "<strong>Чистый кристалл</strong> на доске <em>n × n</em> — это ровно <strong>2n</strong> точек, среди которых никакие три не лежат на одной прямой (ни по горизонтали, ни по вертикали, ни по любой наклонной диагонали). Все кристаллы ниже проверены математически (T = 0) и сгруппированы с учётом симметрий квадрата.",
+      closeAria: "Закрыть",
+      inspTryD4: "Попробуй покрутить и отзеркалить (D₄):",
+      inspFlipX: "↔ Отразить",
+      inspFlipY: "↕ Отразить",
+      inspReset: "↺ Сбросить",
+      inspCoordsLabel: "Координаты точек (столбец, строка от 1 до n):",
+      footerText: "Чистые кристаллы · Данные решений: архив Ахима Фламменкампа (n = 3..10, 307 уникальных кристаллов, 2 110 полных решений, проверено T = 0) · Работает полностью офлайн"
+    }
+  };
+
+  const GLOSSARY_TERMS = {
+    en: [
+      { icon: "♟️", term: "Grid (n × n)", def: "A square board with n columns and n rows — n² cells in total. For example, a chessboard is an 8×8 grid (64 cells), and a 5×5 grid has 25 cells." },
+      { icon: "📏", term: "Collinear points (Three in a line)", def: "Three or more points you can connect with a single straight ruler. This includes rows, columns, 45° diagonals, and tilted “knight-move” lines — for example, (1,1), (3,2), and (5,3) lie on one line!" },
+      { icon: "🧭", term: "Slope (Direction)", def: "The repeating step (Δx, Δy) from one point to the next along a line. Step (2, 1) means “2 right, 1 down”. If two segments have the same step ratio from a shared point, all three points are collinear." },
+      { icon: "🔷", term: "Crystal", def: "Any arrangement of points placed on an n × n grid. A general crystal may still have forbidden triples on a line (say T = 2 or T = 10) while you are searching for a clean solution." },
+      { icon: "💎", term: "Pure crystal (T = 0)", def: "A configuration with zero collinear triples (T = 0) — no three points lie on any straight line. Your goal here is a pure crystal of maximum size 2n (like 10 points on 5×5)." },
+      { icon: "🐦", term: "The 2n limit (Pigeonhole Principle)", def: "Why can't you place more than 2n points? Each of the n rows can hold at most 2 points (a 3rd would make three in a horizontal line). So the total is at most 2 × n — just like fitting at most 2 pigeons in each of n boxes!" },
+      { icon: "🔄", term: "Symmetry (D₄: rotations & flips)", def: "A square board has 8 ways to turn or mirror it (rotations by 0°, 90°, 180°, 270°, plus 4 mirror flips). This group of 8 moves is called D₄. Turning or flipping a pure crystal gives the “same” unique solution from another angle." },
+      { icon: "🪐", term: "Orbit (×1 to ×8)", def: "How many different-looking boards you get by rotating and flipping one crystal. A snowflake-like crystal with full symmetry (D₄) looks identical under all 8 moves, so its orbit is ×1. An asymmetric crystal (C₁) gives 8 different pictures (orbit ×8). Formula: orbit = 8 / |Aut|." },
+      { icon: "🚧", term: "Saturated / Dead-end configuration", def: "A pure crystal (T = 0) where every empty cell is already blocked, so you cannot add another point without creating three in a line — even with fewer than 2n points placed. Just undo a couple of moves and try a new path!" },
+      { icon: "📜", term: "Dudeney's 1917 Puzzle", def: "Published by Henry Ernest Dudeney in 1917 (Amusements in Mathematics, #317) as placing 16 pawns on an 8×8 chessboard with no three in a line. Whether 2n points always fit for every n × n grid is still an open math problem!" }
+    ],
+    ru: [
+      { icon: "♟️", term: "Решётка (n × n)", def: "Квадратная доска из n столбцов и n строк — всего n² клеток. Например, шахматная доска — это решётка 8×8 (64 клетки), а доска 5×5 состоит из 25 клеток." },
+      { icon: "📏", term: "Коллинеарные точки (три на одной прямой)", def: "Три или больше точек, которые можно соединить одной линейкой. Сюда входят строки, столбцы, обычные диагонали под 45° и косые прямые вроде «хода коня» — например, клетки (1,1), (3,2) и (5,3) лежат на одной прямой!" },
+      { icon: "🧭", term: "Наклон (направление прямой)", def: "Повторяющийся шаг (Δx, Δy) от одной точки к следующей вдоль прямой. Шаг (2, 1) означает «2 вправо, 1 вниз». Если от первой точки ко второй и от второй к третьей одинаковый наклон, они лежат на одной прямой." },
+      { icon: "🔷", term: "Кристалл", def: "Любая расстановка точек на решётке n × n. У обычного кристалла ещё могут оставаться запрещённые тройки точек на одной прямой (например, T = 2 или T = 10) — с такими конфигурациями работают во время поиска." },
+      { icon: "💎", term: "Чистый кристалл (T = 0)", def: "Конфигурация совсем без троек на одной прямой (T = 0). Цель игры — собрать чистый кристалл максимального размера из 2n точек (например, 10 точек на доске 5×5)." },
+      { icon: "🐦", term: "Предел 2n (принцип Дирихле)", def: "Почему нельзя поставить больше 2n точек? В каждой из n строк поместится не больше 2 точек (третья сразу даст три на одной горизонтали). Значит, всего точек не больше 2 × n — это знаменитый принцип Дирихле!" },
+      { icon: "🔄", term: "Симметрия (D₄: повороты и отражения)", def: "Квадратную доску можно повернуть (0°, 90°, 180°, 270°) или отзеркалить 4 способами — всего 8 движений (группа D₄). Если повернуть или отразить чистый кристалл, получится «тот же самый» уникальный кристалл, просто с другого ракурса." },
+      { icon: "🪐", term: "Орбита (×1 … ×8)", def: "Сколько разных картинок на доске получается, если крутить и отражать один кристалл. Идеально симметричный кристалл (как снежинка, D₄) при всех 8 движениях остаётся собой — орбита ×1. А несимметричный (C₁) даёт 8 разных положений — орбита ×8. Формула: орбита = 8 / |Aut|." },
+      { icon: "🚧", term: "Насыщенная конфигурация (тупик)", def: "Чистый кристалл (T = 0), к которому уже нельзя добавить ни одной точки без образования тройки на одной прямой — даже если поставлено меньше 2n точек. В игре это сигнал отменить пару ходов и пойти другим путём." },
+      { icon: "📜", term: "Задача Дьюдени (1917)", def: "Опубликована Генри Эрнестом Дьюдени в 1917 году (Amusements in Mathematics, № 317) как задача о расстановке 16 пешек на шахматной доске 8×8 без трёх на одной прямой. Можно ли всегда поставить 2n точек на доске n × n — до сих пор открытая задача!" }
+    ]
+  };
+
+  function getLang() { return lang; }
+  function t(key) { return (STRINGS[lang] && STRINGS[lang][key] !== undefined) ? STRINGS[lang][key] : (STRINGS.en[key] || key); }
+  function getGlossaryTerms() { return GLOSSARY_TERMS[lang] || GLOSSARY_TERMS.en; }
+
+  const listeners = [];
+  function onChange(fn) { listeners.push(fn); }
+
+  function renderGlossary() {
+    const terms = getGlossaryTerms();
+    const order = ["D4", "C4", "D2-axis", "D2-diag", "C2", "D1-axis", "D1-diag", "C1"];
+    const symItems = order.map(code => {
+      const m = getSymMeta(code);
+      return "<div class=\"sym-legend-item\"><span class=\"sym-badge sym-" + code + "\">" + m.label + "</span><span>" + m.desc + "</span></div>";
+    }).join("");
+    const cardsHtml = terms.map(item =>
+      "<div class=\"glossary-item\"><div class=\"glossary-term\"><span>" + item.icon + "</span><span>" + item.term + "</span></div><p class=\"glossary-def\">" + item.def + "</p></div>"
+    ).join("");
+    const bodyHtml =
+      "<p class=\"glossary-intro\">" + t("glossaryIntro") + "</p>" +
+      "<div class=\"glossary-grid\">" + cardsHtml + "</div>" +
+      "<div class=\"glossary-sym-wrap\"><div class=\"glossary-sym-title\">" + t("glossarySymTitle") + "</div><div class=\"sym-legend\">" + symItems + "</div></div>";
+    document.querySelectorAll("[data-glossary-body]").forEach(el => { el.innerHTML = bodyHtml; });
+  }
+
+  function applyStatic() {
+    document.documentElement.lang = lang;
+    document.title = t("pageTitle");
+    document.querySelectorAll(".lang-btn").forEach(btn => {
+      const active = btn.dataset.lang === lang;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-pressed", String(active));
+    });
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      el.textContent = t(el.dataset.i18n);
+    });
+    document.querySelectorAll("[data-i18n-html]").forEach(el => {
+      el.innerHTML = t(el.dataset.i18nHtml);
+    });
+    document.querySelectorAll("[data-i18n-aria]").forEach(el => {
+      el.setAttribute("aria-label", t(el.dataset.i18nAria));
+    });
+    renderGlossary();
+  }
+
+  function setLang(newLang, persist) {
+    if (newLang !== "en" && newLang !== "ru") return;
+    lang = newLang;
+    if (persist) {
+      try { localStorage.setItem(LANG_KEY, lang); } catch (_) {}
+    }
+    applyStatic();
+    listeners.forEach(fn => fn(lang));
+  }
+
+  return { getLang, t, setLang, applyStatic, onChange };
+})();
+
+const SYMMETRY_META_I18N = {
+  en: {
+    "D4":      { short: "D₄", label: "Full symmetry (D₄)",      name: "Full square symmetry",       aut: 8, orbit: 1, desc: "All 8 rotations and flips leave the crystal unchanged (orbit ×1)." },
+    "C4":      { short: "C₄", label: "90° rotation (C₄)",       name: "90° rotational symmetry",    aut: 4, orbit: 2, desc: "Unchanged by 90°, 180°, and 270° turns, but changes when mirrored (orbit ×2)." },
+    "D2-axis": { short: "D₂", label: "2 axes + 180° (D₂)",      name: "Horizontal & vertical axes", aut: 4, orbit: 2, desc: "Symmetric across vertical and horizontal mirrors plus a 180° turn (orbit ×2)." },
+    "D2-diag": { short: "D₂", label: "2 diagonals + 180° (D₂)", name: "Both diagonals + 180°",      aut: 4, orbit: 2, desc: "Symmetric across both main diagonals plus a 180° turn (orbit ×2)." },
+    "C2":      { short: "C₂", label: "180° rotation (C₂)",      name: "180° central symmetry",      aut: 2, orbit: 4, desc: "Matches itself when rotated 180° around the center of the board (orbit ×4)." },
+    "D1-axis": { short: "D₁", label: "1 mirror axis (D₁)",      name: "Single axis reflection",     aut: 2, orbit: 4, desc: "Has one mirror line — either vertical or horizontal (orbit ×4)." },
+    "D1-diag": { short: "D₁", label: "1 diagonal mirror (D₁)",  name: "Single diagonal reflection", aut: 2, orbit: 4, desc: "Has one mirror line along a diagonal of the square (orbit ×4)." },
+    "C1":      { short: "C₁", label: "No symmetry (C₁)",        name: "Asymmetric",                 aut: 1, orbit: 8, desc: "No rotations or flips repeat it — all 8 positions look different (orbit ×8)." }
+  },
+  ru: {
+    "D4":      { short: "D₄", label: "Полная симметрия (D₄)",   name: "Полная симметрия квадрата",  aut: 8, orbit: 1, desc: "Все 8 поворотов и отражений оставляют кристалл на месте (орбита ×1)." },
+    "C4":      { short: "C₄", label: "Поворот 90° (C₄)",        name: "Поворотная 90°",             aut: 4, orbit: 2, desc: "Не меняется при поворотах на 90°, 180° и 270°, но меняется при отражении (орбита ×2)." },
+    "D2-axis": { short: "D₂", label: "2 оси + 180° (D₂)",       name: "Осевые отражения + 180°",    aut: 4, orbit: 2, desc: "Симметричен относительно вертикальной и горизонтальной осей и поворота на 180° (орбита ×2)." },
+    "D2-diag": { short: "D₂", label: "2 диагонали + 180° (D₂)", name: "Обе диагонали + 180°",       aut: 4, orbit: 2, desc: "Симметричен относительно обеих главных диагоналей и поворота на 180° (орбита ×2)." },
+    "C2":      { short: "C₂", label: "Поворот 180° (C₂)",       name: "Центральная 180°",           aut: 2, orbit: 4, desc: "Совпадает с собой при повороте на 180° вокруг центра доски (орбита ×4)." },
+    "D1-axis": { short: "D₁", label: "1 ось зеркала (D₁)",      name: "Осевое отражение",           aut: 2, orbit: 4, desc: "Имеет одну ось симметрии — вертикальную или горизонтальную (орбита ×4)." },
+    "D1-diag": { short: "D₁", label: "1 диагональ (D₁)",        name: "Диагональное отражение",     aut: 2, orbit: 4, desc: "Имеет одну ось симметрии вдоль диагонали квадрата (орбита ×4)." },
+    "C1":      { short: "C₁", label: "Без симметрии (C₁)",      name: "Асимметричный",              aut: 1, orbit: 8, desc: "Нет нетривиальных симметрий — все 8 поворотов и отражений дают разные картинки (орбита ×8)." }
+  }
 };
 
-const D4_OP_NAMES = {
-  id: "Тождественное (исходное)",
-  rot90: "Поворот на 90°",
-  rot180: "Поворот на 180°",
-  rot270: "Поворот на 270°",
-  flipX: "Отражение по вертикали (↔)",
-  flipY: "Отражение по горизонтали (↕)",
-  diag: "Отражение по главной диагонали (↘)",
-  anti: "Отражение по побочной диагонали (↗)"
+function getSymMeta(code) {
+  const dict = SYMMETRY_META_I18N[I18N.getLang()] || SYMMETRY_META_I18N.en;
+  return dict[code] || dict.C1;
+}
+
+const D4_OP_NAMES_I18N = {
+  en: {
+    id: "Identity (original)",
+    rot90: "Rotation by 90°",
+    rot180: "Rotation by 180°",
+    rot270: "Rotation by 270°",
+    flipX: "Vertical mirror flip (↔)",
+    flipY: "Horizontal mirror flip (↕)",
+    diag: "Main diagonal flip (↘)",
+    anti: "Anti-diagonal flip (↗)"
+  },
+  ru: {
+    id: "Тождественное (исходное)",
+    rot90: "Поворот на 90°",
+    rot180: "Поворот на 180°",
+    rot270: "Поворот на 270°",
+    flipX: "Отражение по вертикали (↔)",
+    flipY: "Отражение по горизонтали (↕)",
+    diag: "Отражение по главной диагонали (↘)",
+    anti: "Отражение по побочной диагонали (↗)"
+  }
+};
+
+function getD4OpName(op) {
+  const dict = D4_OP_NAMES_I18N[I18N.getLang()] || D4_OP_NAMES_I18N.en;
+  return dict[op] || op;
+}
+
+const SYM_DETAIL_I18N = {
+  en: {
+    C1: "Asymmetric crystal (no non-trivial rotations or reflections)",
+    D4: "Full square symmetry: 90°, 180°, 270° turns and 4 mirror axes (vertical, horizontal, both diagonals)",
+    C4: "Rotational symmetry: 90°, 180°, 270° turns, no mirror axes",
+    "D2-axis": "180° turn and 2 mirror axes (vertical ↔ and horizontal ↕)",
+    "D2-diag": "180° turn and 2 mirror axes (main ↘ and anti-diagonal ↗)",
+    C2: "Central symmetry: 180° turn around the center of the board",
+    "D1-flipX": "Mirror symmetry: 1 mirror axis (vertical ↔)",
+    "D1-flipY": "Mirror symmetry: 1 mirror axis (horizontal ↕)",
+    "D1-diag": "Mirror symmetry: 1 mirror axis (main diagonal ↘)",
+    "D1-anti": "Mirror symmetry: 1 mirror axis (anti-diagonal ↗)"
+  },
+  ru: {
+    C1: "Асимметричный кристалл (нет нетривиальных поворотов и отражений)",
+    D4: "Полная симметрия квадрата: повороты на 90°, 180°, 270° и 4 оси отражения (вертикальная, горизонтальная, обе диагонали)",
+    C4: "Поворотная симметрия: повороты на 90°, 180°, 270°, без осей отражения",
+    "D2-axis": "Поворот на 180° и 2 оси отражения (вертикальная ↔ и горизонтальная ↕)",
+    "D2-diag": "Поворот на 180° и 2 оси отражения (главная ↘ и побочная ↗ диагонали)",
+    C2: "Центральная симметрия: поворот на 180° вокруг центра доски",
+    "D1-flipX": "Зеркальная симметрия: 1 ось отражения (вертикальная ↔)",
+    "D1-flipY": "Зеркальная симметрия: 1 ось отражения (горизонтальная ↕)",
+    "D1-diag": "Зеркальная симметрия: 1 ось отражения (главная диагональ ↘)",
+    "D1-anti": "Зеркальная симметрия: 1 ось отражения (побочная диагональ ↗)"
+  }
 };
 
 function pluralRu(num, one, few, many) {
@@ -1253,58 +1610,41 @@ const GeometryEngine = (() => {
     return best;
   }
   function analyzeSymmetry(pts, n) {
-    const baseKey = sortKey(pts);
+    const base = sortKey(pts);
     const stab = [];
-    for (const op of ALL_OPS) {
-      if (sortKey(applyD4(pts, n, op)) === baseKey) stab.push(op);
+    for (const op of D4_OPS) {
+      if (sortKey(applyD4(pts, n, op)) === base) stab.push(op);
     }
-    const has = op => stab.includes(op);
+    const has = op => stab.indexOf(op) !== -1;
     let code = "C1";
     let label = "C₁";
-    let detail = "Асимметричный кристалл (нет нетривиальных поворотов и отражений)";
+    let detailKey = "C1";
     if (stab.length === 8) {
-      code = "D4";
-      label = "D₄";
-      detail = "Полная симметрия квадрата: повороты на 90°, 180°, 270° и 4 оси отражения (вертикальная, горизонтальная, обе диагонали)";
-    } else if (stab.length === 4 && has("rot90") && has("rot180") && has("rot270")) {
-      code = "C4";
-      label = "C₄";
-      detail = "Поворотная симметрия: повороты на 90°, 180°, 270°, без осей отражения";
-    } else if (stab.length === 4 && has("rot180") && has("flipX") && has("flipY")) {
-      code = "D2-axis";
-      label = "D₂";
-      detail = "Поворот на 180° и 2 оси отражения (вертикальная ↔ и горизонтальная ↕)";
-    } else if (stab.length === 4 && has("rot180") && has("diag") && has("anti")) {
-      code = "D2-diag";
-      label = "D₂";
-      detail = "Поворот на 180° и 2 оси отражения (главная ↘ и побочная ↗ диагонали)";
+      code = "D4"; label = "D₄"; detailKey = "D4";
+    } else if (stab.length === 4 && has("rot90")) {
+      code = "C4"; label = "C₄"; detailKey = "C4";
+    } else if (stab.length === 4 && has("flipX") && has("flipY")) {
+      code = "D2-axis"; label = "D₂"; detailKey = "D2-axis";
+    } else if (stab.length === 4 && has("diag") && has("anti")) {
+      code = "D2-diag"; label = "D₂"; detailKey = "D2-diag";
     } else if (stab.length === 2 && has("rot180")) {
-      code = "C2";
-      label = "C₂";
-      detail = "Центральная симметрия: поворот на 180° вокруг центра доски";
+      code = "C2"; label = "C₂"; detailKey = "C2";
     } else if (stab.length === 2 && has("flipX")) {
-      code = "D1-axis";
-      label = "D₁";
-      detail = "Зеркальная симметрия: 1 ось отражения (вертикальная ↔)";
+      code = "D1-axis"; label = "D₁"; detailKey = "D1-flipX";
     } else if (stab.length === 2 && has("flipY")) {
-      code = "D1-axis";
-      label = "D₁";
-      detail = "Зеркальная симметрия: 1 ось отражения (горизонтальная ↕)";
+      code = "D1-axis"; label = "D₁"; detailKey = "D1-flipY";
     } else if (stab.length === 2 && has("diag")) {
-      code = "D1-diag";
-      label = "D₁";
-      detail = "Зеркальная симметрия: 1 ось отражения (главная диагональ ↘)";
+      code = "D1-diag"; label = "D₁"; detailKey = "D1-diag";
     } else if (stab.length === 2 && has("anti")) {
-      code = "D1-diag";
-      label = "D₁";
-      detail = "Зеркальная симметрия: 1 ось отражения (побочная диагональ ↗)";
+      code = "D1-diag"; label = "D₁"; detailKey = "D1-anti";
     }
+    const detailDict = SYM_DETAIL_I18N[I18N.getLang()] || SYM_DETAIL_I18N.en;
     const rotations = stab.filter(op => op === "rot90" || op === "rot180" || op === "rot270");
     const reflections = stab.filter(op => op === "flipX" || op === "flipY" || op === "diag" || op === "anti");
     return {
       code: code,
       label: label,
-      detail: detail,
+      detail: detailDict[detailKey] || detailDict.C1,
       aut: stab.length,
       orbit: 8 / stab.length,
       stabilizer: stab,
@@ -1313,6 +1653,7 @@ const GeometryEngine = (() => {
       isSymmetric: stab.length > 1
     };
   }
+
   const canonicalIndex = {};
   for (let n = 3; n <= 10; n++) {
     const map = new Map();
@@ -1429,8 +1770,9 @@ const ExportEngine = (() => {
     const height = headerH + gridSize + pad * 2;
     const r = cell * 0.34;
     const triples = GeometryEngine.countCollinearTriples(pts);
-    const title = "Чистый кристалл " + n + "×" + n + " · " + pts.length + " точек · T = " + triples;
-    const subtitle = "Симметрия: " + sym.label + " (" + sym.detail + ")";
+    const isRu = I18N.getLang() === "ru";
+    const title = (isRu ? "Чистый кристалл " : "Pure crystal ") + n + "×" + n + " · " + pts.length + (isRu ? " точек · T = " : " points · T = ") + triples;
+    const subtitle = (isRu ? "Симметрия: " : "Symmetry: ") + getSymMeta(sym.code).label + " (" + sym.detail + ")";
     const out = [];
     out.push("<?xml version=\"1.0\" encoding=\"UTF-8\"?>");
     out.push("<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 " + width + " " + height + "\" width=\"" + width + "\" height=\"" + height + "\">");
@@ -1493,11 +1835,12 @@ const ExportEngine = (() => {
     ctx.fillStyle = "#1f2937";
     ctx.font = "800 22px -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Arial, sans-serif";
     ctx.textAlign = "center";
-    ctx.fillText("Чистый кристалл " + n + "×" + n + " · " + pts.length + " точек · T = " + triples, width / 2, 34);
+    const isRu = I18N.getLang() === "ru";
+    ctx.fillText((isRu ? "Чистый кристалл " : "Pure crystal ") + n + "×" + n + " · " + pts.length + (isRu ? " точек · T = " : " points · T = ") + triples, width / 2, 34);
 
     ctx.fillStyle = "#475569";
     ctx.font = "600 13px -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Arial, sans-serif";
-    const subText = "Симметрия: " + sym.label + " — " + (SYMMETRY_META[sym.code] ? SYMMETRY_META[sym.code].name : sym.detail);
+    const subText = (isRu ? "Симметрия: " : "Symmetry: ") + getSymMeta(sym.code).label + " — " + getSymMeta(sym.code).name;
     ctx.fillText(subText, width / 2, 56);
 
     const gx = pad, gy = headerH + pad - 12;
@@ -1623,18 +1966,18 @@ const DiscoveryStore = (() => {
   return { getFound, getTotalFound, isSolved, record };
 })();
 
-// ==================== MODULE 3: MODE 1 — FLAMMENKAMP MAP ====================
+// ==================== MODULE 3: MODE 2 — FLAMMENKAMP MAP ====================
 const MapMode = (() => {
   let currentN = 5;
   let currentFilter = "ALL";
   let inspN = 5;
+  let inspIdx = 0;
   let inspOriginalPts = [];
   let inspCurrentPts = [];
   let inspRotDeg = 0;
 
   const nSelectorEl = document.getElementById("map-n-selector");
   const statsEl = document.getElementById("map-stats");
-  const legendEl = document.getElementById("map-sym-legend");
   const filterEl = document.getElementById("map-filter-bar");
   const galleryEl = document.getElementById("map-gallery");
   const modalEl = document.getElementById("inspector-modal");
@@ -1645,16 +1988,8 @@ const MapMode = (() => {
   const inspSymInfo = document.getElementById("inspector-symmetry-info");
   const inspCoords = document.getElementById("inspector-coords");
 
-  function renderLegend() {
-    const order = ["D4", "C4", "D2-axis", "D2-diag", "C2", "D1-axis", "D1-diag", "C1"];
-    legendEl.innerHTML = order.map(code => {
-      const m = SYMMETRY_META[code];
-      return "<div class=\"sym-legend-item\"><span class=\"sym-badge sym-" + code + "\">" + m.short + "</span><span><strong>" + m.name + "</strong>: " + m.desc + "</span></div>";
-    }).join("");
-  }
-
   function renderNSelector() {
-    let html = "<span class=\"n-label\">Размер n:</span>";
+    let html = "<span class=\"n-label\">" + I18N.t("sizeLabel") + "</span>";
     for (let n = 3; n <= 10; n++) {
       html += "<button class=\"n-btn " + (n === currentN ? "active" : "") + "\" data-n=\"" + n + "\">" + n + "</button>";
     }
@@ -1665,25 +2000,27 @@ const MapMode = (() => {
   }
 
   function renderStats() {
+    const isRu = I18N.getLang() === "ru";
     const entry = FLAMMENKAMP_DATA[String(currentN)];
     const foundCount = DiscoveryStore.getFound(currentN).length;
     statsEl.innerHTML =
-      "<div class=\"stat-box\"><div class=\"stat-label\">Доска и цель</div><div class=\"stat-value\">" + currentN + " × " + currentN + " → " + (2 * currentN) + "</div><div class=\"stat-sub\">ровно 2n точек, T = 0</div></div>" +
-      "<div class=\"stat-box\"><div class=\"stat-label\">Уникальных кристаллов</div><div class=\"stat-value\">" + entry.unique + "</div><div class=\"stat-sub\">с точностью до симметрий D₄</div></div>" +
-      "<div class=\"stat-box\"><div class=\"stat-label\">Всего полных решений</div><div class=\"stat-value\">" + entry.total.toLocaleString("ru-RU") + "</div><div class=\"stat-sub\">сумма орбит ∑ 8/|Aut|</div></div>" +
-      "<div class=\"stat-box\"><div class=\"stat-label\">Открыто в игре</div><div class=\"stat-value\">" + foundCount + " / " + entry.unique + "</div><div class=\"stat-sub\">" + (foundCount === entry.unique ? "Вся коллекция собрана!" : "собираются в игре") + "</div></div>";
+      "<div class=\"stat-box\"><div class=\"stat-label\">" + (isRu ? "Доска и цель" : "Board & goal") + "</div><div class=\"stat-value\">" + currentN + " × " + currentN + " → " + (2 * currentN) + "</div><div class=\"stat-sub\">" + (isRu ? "ровно 2n точек, T = 0" : "exactly 2n points, T = 0") + "</div></div>" +
+      "<div class=\"stat-box\"><div class=\"stat-label\">" + (isRu ? "Уникальных кристаллов" : "Unique crystals") + "</div><div class=\"stat-value\">" + entry.unique + "</div><div class=\"stat-sub\">" + (isRu ? "с точностью до симметрий D₄" : "up to D₄ symmetries") + "</div></div>" +
+      "<div class=\"stat-box\"><div class=\"stat-label\">" + (isRu ? "Всего полных решений" : "Total solutions") + "</div><div class=\"stat-value\">" + entry.total.toLocaleString(isRu ? "ru-RU" : "en-US") + "</div><div class=\"stat-sub\">" + (isRu ? "сумма орбит ∑ 8/|Aut|" : "sum of orbits ∑ 8/|Aut|") + "</div></div>" +
+      "<div class=\"stat-box\"><div class=\"stat-label\">" + (isRu ? "Открыто в игре" : "Discovered in game") + "</div><div class=\"stat-value\">" + foundCount + " / " + entry.unique + "</div><div class=\"stat-sub\">" + (foundCount === entry.unique ? (isRu ? "Вся коллекция собрана!" : "Full collection found!") : (isRu ? "собираются в игре" : "collect while playing")) + "</div></div>";
   }
 
   function renderFilters() {
+    const isRu = I18N.getLang() === "ru";
     const list = FLAMMENKAMP_DATA[String(currentN)].crystals;
     const counts = {};
     list.forEach(c => { counts[c.g] = (counts[c.g] || 0) + 1; });
     const order = ["D4", "C4", "D2-axis", "D2-diag", "C2", "D1-axis", "D1-diag", "C1"];
-    let html = "<button class=\"filter-pill " + (currentFilter === "ALL" ? "active" : "") + "\" data-filter=\"ALL\">Все <span class=\"pill-count\">" + list.length + "</span></button>";
+    let html = "<button class=\"filter-pill " + (currentFilter === "ALL" ? "active" : "") + "\" data-filter=\"ALL\">" + (isRu ? "Все" : "All") + " <span class=\"pill-count\">" + list.length + "</span></button>";
     for (const g of order) {
       if (!counts[g]) continue;
-      const meta = SYMMETRY_META[g];
-      html += "<button class=\"filter-pill " + (currentFilter === g ? "active" : "") + "\" data-filter=\"" + g + "\">" + meta.short + " <span class=\"pill-count\">" + counts[g] + "</span></button>";
+      const meta = getSymMeta(g);
+      html += "<button class=\"filter-pill " + (currentFilter === g ? "active" : "") + "\" data-filter=\"" + g + "\">" + meta.label + " <span class=\"pill-count\">" + counts[g] + "</span></button>";
     }
     filterEl.innerHTML = html;
     filterEl.querySelectorAll(".filter-pill").forEach(btn => {
@@ -1692,19 +2029,20 @@ const MapMode = (() => {
   }
 
   function renderGallery() {
+    const isRu = I18N.getLang() === "ru";
     const list = FLAMMENKAMP_DATA[String(currentN)].crystals;
     const foundSet = new Set(DiscoveryStore.getFound(currentN));
     const cards = [];
     list.forEach((c, idx) => {
       if (currentFilter !== "ALL" && c.g !== currentFilter) return;
       const pts = GeometryEngine.decodePoints(c.p, currentN);
-      const meta = SYMMETRY_META[c.g];
+      const meta = getSymMeta(c.g);
       const isFound = foundSet.has(idx);
       cards.push(
-        "<article class=\"crystal-card " + (isFound ? "discovered" : "") + "\" data-idx=\"" + idx + "\" tabindex=\"0\" role=\"button\" aria-label=\"Кристалл #" + (idx + 1) + ", группа " + meta.short + "\">" +
-          "<div class=\"crystal-card-head\"><span class=\"crystal-num\">#" + (idx + 1) + (isFound ? " ✓" : "") + "</span><span class=\"crystal-orbit\" title=\"Число различных положений на доске\">×" + c.o + "</span></div>" +
+        "<article class=\"crystal-card " + (isFound ? "discovered" : "") + "\" data-idx=\"" + idx + "\" tabindex=\"0\" role=\"button\" aria-label=\"" + (isRu ? "Кристалл #" : "Crystal #") + (idx + 1) + ", " + meta.label + "\">" +
+          "<div class=\"crystal-card-head\"><span class=\"crystal-num\">#" + (idx + 1) + (isFound ? " ✓" : "") + "</span><span class=\"crystal-orbit\" title=\"" + (isRu ? "Орбита: число разных положений на доске" : "Orbit: number of different board positions") + "\">×" + c.o + "</span></div>" +
           "<div class=\"crystal-svg-wrap\">" + GeometryEngine.renderCrystalSVG(pts, currentN) + "</div>" +
-          "<div class=\"crystal-card-foot\"><span class=\"sym-badge sym-" + c.g + "\">" + meta.short + "</span><span style=\"font-size:0.74rem;color:var(--muted);\">|Aut|=" + meta.aut + "</span></div>" +
+          "<div class=\"crystal-card-foot\"><span class=\"sym-badge sym-" + c.g + "\">" + meta.label + "</span><span style=\"font-size:0.74rem;color:var(--muted);\">|Aut|=" + meta.aut + "</span></div>" +
         "</article>"
       );
     });
@@ -1716,29 +2054,43 @@ const MapMode = (() => {
     });
   }
 
+  function renderInspectorMeta() {
+    const isRu = I18N.getLang() === "ru";
+    const c = FLAMMENKAMP_DATA[String(inspN)].crystals[inspIdx];
+    const meta = getSymMeta(c.g);
+    inspTitleEl.textContent = isRu
+      ? "Чистый кристалл #" + (inspIdx + 1) + " (доска " + inspN + "×" + inspN + ", " + (2 * inspN) + " точек)"
+      : "Pure crystal #" + (inspIdx + 1) + " (" + inspN + "×" + inspN + " board, " + (2 * inspN) + " points)";
+    inspSubEl.innerHTML = "<span class=\"sym-badge sym-" + c.g + "\">" + meta.label + "</span> · " + (isRu ? "Орбита: ×" : "Orbit: ×") + c.o;
+    const stabList = c.s.map(op => "<li>" + getD4OpName(op) + "</li>").join("");
+    inspSymInfo.innerHTML = "<p style=\"margin:0 0 8px;\">" + meta.desc + "</p><div style=\"font-weight:700;margin-bottom:4px;\">" +
+      (isRu
+        ? "Стабилизатор (движения, оставляющие кристалл на месте, " + c.s.length + " из 8):"
+        : "Stabilizer (moves that leave this crystal unchanged, " + c.s.length + " of 8):") +
+      "</div><ul style=\"margin:0;padding-left:18px;\">" + stabList + "</ul>";
+  }
+
   function openInspector(n, idx) {
     const c = FLAMMENKAMP_DATA[String(n)].crystals[idx];
-    const meta = SYMMETRY_META[c.g];
     inspN = n;
+    inspIdx = idx;
     inspOriginalPts = GeometryEngine.decodePoints(c.p, n);
     inspCurrentPts = inspOriginalPts.map(p => [p[0], p[1]]);
     inspRotDeg = 0;
-    inspTitleEl.textContent = "Чистый кристалл #" + (idx + 1) + " (доска " + n + "×" + n + ", " + (2 * n) + " точек)";
-    inspSubEl.innerHTML = "<span class=\"sym-badge sym-" + c.g + "\">" + meta.short + " — " + meta.name + "</span> · Орбита: ×" + c.o;
-    const stabList = c.s.map(op => "<li>" + (D4_OP_NAMES[op] || op) + "</li>").join("");
-    inspSymInfo.innerHTML = "<p style=\"margin:0 0 8px;\">" + meta.desc + "</p><div style=\"font-weight:700;margin-bottom:4px;\">Стабилизатор (симметрии, оставляющие кристалл неизменным, " + c.s.length + " из 8):</div><ul style=\"margin:0;padding-left:18px;\">" + stabList + "</ul>";
+    renderInspectorMeta();
     updateInspectorView();
     modalEl.classList.add("open");
   }
 
   function updateInspectorView() {
+    const isRu = I18N.getLang() === "ru";
     const badge = document.getElementById("insp-rot-badge");
     if (badge) badge.textContent = inspRotDeg + "°";
     inspSvgWrap.innerHTML = GeometryEngine.renderCrystalSVG(inspCurrentPts, inspN, { showAxes: true });
     const same = GeometryEngine.sortKey(inspCurrentPts) === GeometryEngine.sortKey(inspOriginalPts);
     inspMatchWrap.innerHTML = same
-      ? "<span class=\"match-pill same\">✓ Совпадает с исходным положением!</span>"
-      : "<span class=\"match-pill diff\">↻ Другое положение из той же D₄-орбиты</span>";
+      ? "<span class=\"match-pill same\">" + (isRu ? "✓ Совпадает с исходным положением!" : "✓ Matches the original position!") + "</span>"
+      : "<span class=\"match-pill diff\">" + (isRu ? "↻ Другое положение из той же D₄-орбиты" : "↻ Another position in the same D₄ orbit") + "</span>";
     const sorted = inspCurrentPts.slice().sort((a, b) => (a[0] - b[0]) || (a[1] - b[1]));
     inspCoords.textContent = sorted.map(p => "(" + (p[0] + 1) + ", " + (p[1] + 1) + ")").join("  ");
   }
@@ -1753,8 +2105,14 @@ const MapMode = (() => {
   document.getElementById("insp-reset").addEventListener("click", () => { inspCurrentPts = inspOriginalPts.map(p => [p[0], p[1]]); inspRotDeg = 0; updateInspectorView(); });
 
   function render() { renderNSelector(); renderStats(); renderFilters(); renderGallery(); }
-  renderLegend();
-  return { render };
+  function onLanguageChange() {
+    render();
+    if (modalEl.classList.contains("open")) {
+      renderInspectorMeta();
+      updateInspectorView();
+    }
+  }
+  return { render, onLanguageChange };
 })();
 
 // ==================== CONFETTI ENGINE (PURE JS) ====================
@@ -1806,6 +2164,7 @@ const GameMode = (() => {
   let advancedMode = false;
   let rotationDeg = 0;
   let victoryBaseKey = null;
+  let lastVictoryMeta = null;
   let builtBoardN = null;
   let currentBlocked = new Map();
   let currentAvailCount = 25;
@@ -1870,9 +2229,10 @@ const GameMode = (() => {
     }
     const curKey = GeometryEngine.sortKey(placed);
     const sameAsStart = victoryBaseKey && curKey === victoryBaseKey;
+    const isRu = I18N.getLang() === "ru";
     victoryRotNoteEl.textContent = sameAsStart
-      ? "↻ Поворот " + rotationDeg + "° — кристалл совпал сам с собой (инвариантен относительно поворота на " + rotationDeg + "°)!"
-      : "↻ Поворот " + rotationDeg + "° — другое положение той же уникальной конфигурации (с точностью до симметрий D₄, T = 0).";
+      ? (isRu ? "↻ Поворот " + rotationDeg + "° — кристалл совпал сам с собой (инвариантен относительно поворота на " + rotationDeg + "°)!" : "↻ Rotated " + rotationDeg + "° — the crystal matches itself (invariant under a " + rotationDeg + "° turn)!")
+      : (isRu ? "↻ Поворот " + rotationDeg + "° — другое положение той же уникальной конфигурации (с точностью до симметрий D₄, T = 0)." : "↻ Rotated " + rotationDeg + "° — another position of the same unique crystal (up to D₄ symmetries, T = 0).");
     victoryRotNoteEl.classList.add("show");
   }
 
@@ -1896,10 +2256,11 @@ const GameMode = (() => {
   }
 
   function renderNSelector() {
-    let html = "<span class=\"n-label\">Уровень n:</span>";
+    const isRu = I18N.getLang() === "ru";
+    let html = "<span class=\"n-label\">" + I18N.t("levelLabel") + "</span>";
     for (let k = 3; k <= 10; k++) {
       const solved = DiscoveryStore.isSolved(k);
-      html += "<button class=\"n-btn " + (k === n ? "active" : "") + "\" data-n=\"" + k + "\">" + k + (solved ? "<span class=\"n-check\" title=\"Уровень пройден!\">✓</span>" : "") + "</button>";
+      html += "<button class=\"n-btn " + (k === n ? "active" : "") + "\" data-n=\"" + k + "\">" + k + (solved ? "<span class=\"n-check\" title=\"" + (isRu ? "Уровень пройден!" : "Level solved!") + "\">✓</span>" : "") + "</button>";
     }
     nSelectorEl.innerHTML = html;
     nSelectorEl.querySelectorAll(".n-btn").forEach(btn => {
@@ -1913,8 +2274,11 @@ const GameMode = (() => {
     const totalUnique = FLAMMENKAMP_DATA[String(n)].unique;
     const found = DiscoveryStore.getFound(n);
     const foundSet = new Set(found);
-    collectionTitle.textContent = "Найдено " + found.length + " из " + totalUnique + " " + pluralRu(totalUnique, "уникального решения", "уникальных решений", "уникальных решений") + " (n = " + n + ")";
-    collectionTotal.textContent = "Всего открыто: " + DiscoveryStore.getTotalFound() + " / 307";
+    const isRu = I18N.getLang() === "ru";
+    collectionTitle.textContent = isRu
+      ? "Найдено " + found.length + " из " + totalUnique + " " + pluralRu(totalUnique, "уникального решения", "уникальных решений", "уникальных решений") + " (n = " + n + ")"
+      : "Found " + found.length + " of " + totalUnique + " unique " + (totalUnique === 1 ? "solution" : "solutions") + " (n = " + n + ")";
+    collectionTotal.textContent = (isRu ? "Всего открыто: " : "Total discovered: ") + DiscoveryStore.getTotalFound() + " / 307";
     collectionFill.style.width = Math.min(100, (found.length / totalUnique) * 100) + "%";
 
     const maxShow = Math.min(totalUnique, 36);
@@ -1922,14 +2286,14 @@ const GameMode = (() => {
     for (let i = 0; i < maxShow; i++) {
       const isF = foundSet.has(i);
       if (isF) {
-        html += "<button type=\"button\" class=\"sticker found clickable\" data-cidx=\"" + i + "\" title=\"Кристалл #" + (i + 1) + " открыт — нажми, чтобы загрузить на доску\">★</button>";
+        html += "<button type=\"button\" class=\"sticker found clickable\" data-cidx=\"" + i + "\" title=\"" + (isRu ? "Кристалл #" + (i + 1) + " открыт — нажми, чтобы загрузить на доску" : "Crystal #" + (i + 1) + " discovered — click to load on the board") + "\">★</button>";
       } else {
-        html += "<span class=\"sticker\" title=\"Кристалл #" + (i + 1) + " ещё не найден\">?</span>";
+        html += "<span class=\"sticker\" title=\"" + (isRu ? "Кристалл #" + (i + 1) + " ещё не найден" : "Crystal #" + (i + 1) + " not found yet") + "\">?</span>";
       }
     }
     if (totalUnique > maxShow) {
       const extraFound = found.filter(i => i >= maxShow).length;
-      html += "<span style=\"font-size:0.78rem;color:var(--muted);align-self:center;margin-left:4px;\">+ ещё " + (totalUnique - maxShow) + " (найдено: " + extraFound + ")</span>";
+      html += "<span style=\"font-size:0.78rem;color:var(--muted);align-self:center;margin-left:4px;\">" + (isRu ? "+ ещё " + (totalUnique - maxShow) + " (найдено: " + extraFound + ")" : "+ " + (totalUnique - maxShow) + " more (found: " + extraFound + ")") + "</span>";
     }
     collectionStickers.innerHTML = html;
     collectionStickers.querySelectorAll("button.sticker.clickable").forEach(btn => {
@@ -1999,12 +2363,45 @@ const GameMode = (() => {
   }
 
   function renderSymmetryHtml(sym) {
+    const isRu = I18N.getLang() === "ru";
+    const meta = getSymMeta(sym.code);
     if (sym.isSymmetric) {
-      const opsList = sym.stabilizer.filter(op => op !== "id").map(op => D4_OP_NAMES[op] || op).join("; ");
-      return "<div><strong>Симметрия кристалла:</strong> <span class=\"sym-badge sym-" + sym.code + "\">" + sym.label + "</span> — " + sym.detail + "</div>" +
-             "<div style=\"font-size:0.82rem;color:var(--muted);margin-top:4px;\">Нетривиальные преобразования (" + (sym.aut - 1) + "): " + opsList + " · орбита ×" + sym.orbit + "</div>";
+      const opsList = sym.stabilizer.filter(op => op !== "id").map(op => getD4OpName(op)).join("; ");
+      return "<div><strong>" + (isRu ? "Симметрия кристалла:" : "Crystal symmetry:") + "</strong> <span class=\"sym-badge sym-" + sym.code + "\">" + meta.label + "</span> — " + sym.detail + "</div>" +
+             "<div style=\"font-size:0.82rem;color:var(--muted);margin-top:4px;\">" + (isRu ? "Нетривиальные преобразования" : "Non-trivial symmetries") + " (" + (sym.aut - 1) + "): " + opsList + " · " + (isRu ? "орбита ×" : "orbit ×") + sym.orbit + "</div>";
     }
-    return "<div><strong>Симметрия кристалла:</strong> <span class=\"sym-badge sym-C1\">C₁</span> — асимметричный кристалл (нет нетривиальных поворотов и отражений, орбита ×8).</div>";
+    return "<div><strong>" + (isRu ? "Симметрия кристалла:" : "Crystal symmetry:") + "</strong> <span class=\"sym-badge sym-C1\">" + meta.label + "</span> — " + (isRu ? "асимметричный кристалл (нет нетривиальных поворотов и отражений, орбита ×8)." : "asymmetric crystal (no non-trivial rotations or flips, orbit ×8).") + "</div>";
+  }
+
+  function renderVictoryContent() {
+    if (!wonCurrentBoard || !lastVictoryMeta) return;
+    const isRu = I18N.getLang() === "ru";
+    const sym = GeometryEngine.analyzeSymmetry(placed, n);
+    const { totalUnique, matchNumber, isNew, fromReplay, foundNow } = lastVictoryMeta;
+    let msg = isRu
+      ? "Чистый кристалл на сетке <strong>" + n + "×" + n + "</strong>: поставлено <strong>" + (2 * n) + "</strong> точек, коллинеарных троек <strong>T = 0</strong>."
+      : "Pure crystal on an <strong>" + n + "×" + n + "</strong> grid: <strong>" + (2 * n) + "</strong> points placed, collinear triples <strong>T = 0</strong>.";
+    if (totalUnique !== null) {
+      msg += isRu
+        ? "<br>Для сетки " + n + "×" + n + " существует <strong>" + totalUnique + "</strong> " + pluralRu(totalUnique, "уникальное решение", "уникальных решения", "уникальных решений") + " (с точностью до симметрий D₄)."
+        : "<br>For an " + n + "×" + n + " grid, there " + (totalUnique === 1 ? "is" : "are") + " <strong>" + totalUnique + "</strong> unique " + (totalUnique === 1 ? "solution" : "solutions") + " (up to D₄ symmetries).";
+    }
+    if (matchNumber !== null) {
+      msg += isRu ? " Это кристалл <strong>#" + matchNumber + "</strong>." : " This is crystal <strong>#" + matchNumber + "</strong>.";
+      if (!fromReplay) {
+        if (advancedMode) {
+          msg += "<br>" + (isNew
+            ? (isRu ? "🌟 Новое уникальное решение добавлено в коллекцию!" : "🌟 New unique solution added to your collection!")
+            : (isRu ? "✨ Это решение уже было найдено ранее (возможно, в другом повороте или отражении)." : "✨ You already found this solution earlier (perhaps rotated or flipped).")) +
+            (isRu ? " Прогресс для n = " + n + ": <strong>" + foundNow + " из " + totalUnique + "</strong>." : " Progress for n = " + n + ": <strong>" + foundNow + " of " + totalUnique + "</strong>.");
+        } else if (isNew) {
+          msg += "<br>" + (isRu ? "🌟 Новое уникальное решение сохранено!" : "🌟 New unique solution saved!");
+        }
+      }
+    }
+    victoryText.innerHTML = msg;
+    victorySymEl.innerHTML = renderSymmetryHtml(sym);
+    updateVictoryRotationNote();
   }
 
   function onVictory(fromReplay) {
@@ -2012,32 +2409,20 @@ const GameMode = (() => {
     victoryBaseKey = GeometryEngine.sortKey(placed);
     rotationDeg = 0;
     syncRotationBadges();
-    updateVictoryRotationNote();
 
-    const sym = GeometryEngine.analyzeSymmetry(placed, n);
     const match = GeometryEngine.identifyCrystal(placed, n);
     const entry = FLAMMENKAMP_DATA[String(n)];
     const totalUnique = entry ? entry.unique : null;
-
-    let msg = "Чистый кристалл на сетке <strong>" + n + "×" + n + "</strong>: поставлено <strong>" + (2 * n) + "</strong> точек, коллинеарных троек <strong>T = 0</strong>.";
-    if (totalUnique !== null) {
-      msg += "<br>Для сетки " + n + "×" + n + " существует <strong>" + totalUnique + "</strong> " + pluralRu(totalUnique, "уникальное решение", "уникальных решения", "уникальных решений") + " (с точностью до симметрий D₄).";
-    }
+    let isNew = false;
+    let matchNumber = null;
+    let foundNow = DiscoveryStore.getFound(n).length;
     if (match) {
-      const isNew = DiscoveryStore.record(n, match.index);
-      msg += " Это кристалл <strong>#" + match.number + "</strong>.";
-      if (!fromReplay) {
-        if (advancedMode) {
-          const foundNow = DiscoveryStore.getFound(n).length;
-          msg += "<br>" + (isNew ? "🌟 Новое уникальное решение добавлено в коллекцию!" : "✨ Это решение уже было найдено ранее (возможно, в другом повороте или отражении).") +
-                 " Прогресс для n = " + n + ": <strong>" + foundNow + " из " + totalUnique + "</strong>.";
-        } else if (isNew) {
-          msg += "<br>🌟 Новое уникальное решение сохранено!";
-        }
-      }
+      isNew = DiscoveryStore.record(n, match.index);
+      matchNumber = match.number;
+      foundNow = DiscoveryStore.getFound(n).length;
     }
-    victoryText.innerHTML = msg;
-    victorySymEl.innerHTML = renderSymmetryHtml(sym);
+    lastVictoryMeta = { totalUnique, matchNumber, isNew, fromReplay: Boolean(fromReplay), foundNow };
+    renderVictoryContent();
     btnNextLevel.style.display = n < 10 ? "inline-flex" : "none";
     victoryEl.classList.add("show");
     renderNSelector();
@@ -2049,17 +2434,25 @@ const GameMode = (() => {
     if (hoveredBlocked) {
       const x = hoveredBlocked.x, y = hoveredBlocked.y, reasons = hoveredBlocked.reasons;
       const r0 = reasons[0];
-      const extra = reasons.length > 1 ? " (и ещё " + (reasons.length - 1) + ")" : "";
+      const isRu = I18N.getLang() === "ru";
+      const extra = reasons.length > 1 ? (isRu ? " (и ещё " + (reasons.length - 1) + ")" : " (and " + (reasons.length - 1) + " more)") : "";
       hoverInfoEl.classList.add("blocked-msg");
-      hoverInfoEl.textContent = "⛔ Клетка (" + (x + 1) + ", " + (y + 1) + ") закрыта: на одной прямой с (" + (r0.p1[0] + 1) + ", " + (r0.p1[1] + 1) + ") и (" + (r0.p2[0] + 1) + ", " + (r0.p2[1] + 1) + ")" + extra;
+      hoverInfoEl.textContent = isRu
+        ? "⛔ Клетка (" + (x + 1) + ", " + (y + 1) + ") закрыта: на одной прямой с (" + (r0.p1[0] + 1) + ", " + (r0.p1[1] + 1) + ") и (" + (r0.p2[0] + 1) + ", " + (r0.p2[1] + 1) + ")" + extra
+        : "⛔ Cell (" + (x + 1) + ", " + (y + 1) + ") is blocked: in a line with (" + (r0.p1[0] + 1) + ", " + (r0.p1[1] + 1) + ") and (" + (r0.p2[0] + 1) + ", " + (r0.p2[1] + 1) + ")" + extra;
       return;
     }
+    const isRu = I18N.getLang() === "ru";
     if (placed.length < 2 * n && availCount === 0) {
       hoverInfoEl.classList.add("deadend-msg");
-      hoverInfoEl.textContent = "⚠️ Свободных клеток нет, попробуйте другую конфигурацию (поставлено " + placed.length + " из " + (2 * n) + ").";
+      hoverInfoEl.textContent = isRu
+        ? "⚠️ Свободных клеток нет, попробуйте другую конфигурацию (поставлено " + placed.length + " из " + (2 * n) + ")."
+        : "⚠️ No free cells left — try another configuration (" + placed.length + " of " + (2 * n) + " placed).";
       return;
     }
-    hoverInfoEl.textContent = "Нажми на свободную клетку, чтобы поставить точку, или на точку, чтобы убрать её.";
+    hoverInfoEl.textContent = isRu
+      ? "Нажми на свободную клетку, чтобы поставить точку, или на точку, чтобы убрать её."
+      : "Click an open cell to place a point, or click a placed point to remove it.";
   }
 
   function drawHoverReasons(x, y, reasons) {
@@ -2158,20 +2551,21 @@ const GameMode = (() => {
     const isDeadEnd = placed.length < target && availCount === 0;
     const isSolvedNow = placed.length === target && GeometryEngine.countCollinearTriples(placed) === 0;
 
-    goalLabelEl.textContent = "Надо поставить 2n = " + target + " точек";
+    const isRu = I18N.getLang() === "ru";
+    goalLabelEl.textContent = isRu ? "Надо поставить 2n = " + target + " точек" : "Place 2n = " + target + " points";
     placedValEl.textContent = String(placed.length);
     leftValEl.textContent = String(remaining);
     availValEl.textContent = String(availCount);
-    counterLabelEl.textContent = "Поставлено: " + placed.length + ", осталось: " + remaining;
-    availLabelEl.textContent = "Доступно клеток: " + availCount;
+    counterLabelEl.textContent = isRu ? "Поставлено: " + placed.length + ", осталось: " + remaining : "Placed: " + placed.length + ", left: " + remaining;
+    availLabelEl.textContent = (isRu ? "Доступно клеток: " : "Available cells: ") + availCount;
 
     hudPlacedPill.classList.toggle("done", isSolvedNow);
     hudLeftPill.classList.toggle("done", isSolvedNow);
     hudAvailPill.classList.toggle("warn", isDeadEnd);
     hudAvailPill.classList.toggle("done", isSolvedNow);
 
-    progressLabel.textContent = "Поставлено: " + placed.length + ", осталось: " + remaining;
-    freeLabel.textContent = "Доступно клеток: " + availCount;
+    progressLabel.textContent = isRu ? "Поставлено: " + placed.length + ", осталось: " + remaining : "Placed: " + placed.length + ", left: " + remaining;
+    freeLabel.textContent = (isRu ? "Доступно клеток: " : "Available cells: ") + availCount;
     progressFill.style.width = Math.min(100, (placed.length / target) * 100) + "%";
     btnUndo.disabled = history.length === 0;
     btnRotate90.disabled = placed.length === 0;
@@ -2179,7 +2573,9 @@ const GameMode = (() => {
 
     deadendEl.classList.toggle("show", isDeadEnd);
     if (isDeadEnd) {
-      deadendSubEl.textContent = "Поставлено " + placed.length + " из " + target + " точек, но каждая пустая клетка образует тройку на одной прямой. Отмени ход или начни заново.";
+      deadendSubEl.textContent = isRu
+        ? "Поставлено " + placed.length + " из " + target + " точек, но каждая пустая клетка образует тройку на одной прямой. Отмени ход или начни заново."
+        : placed.length + " of " + target + " points placed, but every empty cell creates three in a line. Undo a move or start over.";
       btnDeadendUndo.disabled = history.length === 0;
     }
 
@@ -2296,7 +2692,11 @@ const GameMode = (() => {
   submodeClassicBtn.addEventListener("click", () => setSubmode(false));
   submodeAllBtn.addEventListener("click", () => setSubmode(true));
 
-  return { renderAll };
+  function onLanguageChange() {
+    renderAll();
+    if (wonCurrentBoard) renderVictoryContent();
+  }
+  return { renderAll, onLanguageChange };
 })();
 
 // ==================== MODULE 5: APP SHELL & NAVIGATION ====================
@@ -2304,17 +2704,21 @@ const GameMode = (() => {
   const tabs = document.querySelectorAll(".mode-tab");
   const panelMap = document.getElementById("panel-map");
   const panelGame = document.getElementById("panel-game");
+  let activeMode = window.location.hash === "#map" ? "map" : "game";
+
   function switchMode(mode) {
-    const isMap = mode === "map";
+    activeMode = mode === "map" ? "map" : "game";
+    const isMap = activeMode === "map";
     panelMap.classList.toggle("active", isMap);
     panelGame.classList.toggle("active", !isMap);
     tabs.forEach(t => {
-      const active = t.dataset.mode === mode;
+      const active = t.dataset.mode === activeMode;
       t.classList.toggle("active", active);
       t.setAttribute("aria-selected", String(active));
     });
     if (isMap) MapMode.render(); else GameMode.renderAll();
   }
+
   tabs.forEach(t => {
     t.addEventListener("click", () => {
       const mode = t.dataset.mode;
@@ -2322,8 +2726,22 @@ const GameMode = (() => {
       switchMode(mode);
     });
   });
-  switchMode(window.location.hash === "#map" ? "map" : "game");
+
+  I18N.onChange(() => {
+    GameMode.onLanguageChange();
+    MapMode.onLanguageChange();
+  });
+
+  document.querySelectorAll(".lang-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      I18N.setLang(btn.dataset.lang, true);
+    });
+  });
+
+  I18N.applyStatic();
+  switchMode(activeMode);
 })();
+
 </script>
 </body>
 </html>
