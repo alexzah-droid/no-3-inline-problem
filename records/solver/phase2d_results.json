@@ -1,0 +1,83 @@
+[
+  {
+    "label": "n108_from107",
+    "n": 108,
+    "k_cat": 194,
+    "best_clean_k": 196,
+    "delta": 2,
+    "cur_k": 197,
+    "best_T": 1
+  },
+  {
+    "label": "n108_from109",
+    "n": 108,
+    "k_cat": 194,
+    "best_clean_k": 195,
+    "delta": 1,
+    "cur_k": 196,
+    "best_T": 1
+  },
+  {
+    "label": "n143_from142",
+    "n": 143,
+    "k_cat": 256,
+    "best_clean_k": 257,
+    "delta": 1,
+    "cur_k": 258,
+    "best_T": 1
+  },
+  {
+    "label": "n184_from181",
+    "n": 184,
+    "k_cat": 328,
+    "best_clean_k": 328,
+    "delta": 0,
+    "cur_k": 329,
+    "best_T": 1
+  },
+  {
+    "label": "n187_from186",
+    "n": 187,
+    "k_cat": 334,
+    "best_clean_k": 334,
+    "delta": 0,
+    "cur_k": 335,
+    "best_T": 1
+  },
+  {
+    "label": "n196_from195",
+    "n": 196,
+    "k_cat": 352,
+    "best_clean_k": 352,
+    "delta": 0,
+    "cur_k": 353,
+    "best_T": 1
+  },
+  {
+    "label": "n152_from151",
+    "n": 152,
+    "k_cat": 272,
+    "best_clean_k": 269,
+    "delta": -3,
+    "cur_k": 270,
+    "best_T": 1
+  },
+  {
+    "label": "n140_from139",
+    "n": 140,
+    "k_cat": 252,
+    "best_clean_k": 249,
+    "delta": -3,
+    "cur_k": 250,
+    "best_T": 1
+  },
+  {
+    "label": "n155_from154",
+    "n": 155,
+    "k_cat": 276,
+    "best_clean_k": 276,
+    "delta": 0,
+    "cur_k": 277,
+    "best_T": 1
+  }
+]
