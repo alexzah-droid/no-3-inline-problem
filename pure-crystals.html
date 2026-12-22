@@ -248,7 +248,7 @@
   }
   .sym-legend {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
     gap: 8px;
     margin-top: 10px;
   }
@@ -257,10 +257,16 @@
     border-radius: 9px;
     padding: 7px 10px;
     font-size: 0.82rem;
+    line-height: 1.4;
     display: flex;
+    flex-direction: column;
     align-items: flex-start;
-    gap: 8px;
+    gap: 6px;
+    min-width: 0;
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
   }
+  .sym-legend-item > span { max-width: 100%; min-width: 0; }
   .filter-bar {
     display: flex;
     flex-wrap: wrap;
@@ -304,7 +310,10 @@
     border-radius: 999px;
     font-size: 0.74rem;
     font-weight: 800;
-    white-space: nowrap;
+    white-space: normal;
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
   }
   .sym-D4 { background: #fef3c7; color: #92400e; }
   .sym-C4 { background: #dbeafe; color: #1e40af; }
