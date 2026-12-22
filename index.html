@@ -1,0 +1,1370 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Чистые кристаллы — Карта Фламменкампа и игра</title>
+<style>
+  :root {
+    --bg: #fdfaf5;
+    --bg-accent: #f5efe4;
+    --card: #ffffff;
+    --border: #e6dfd3;
+    --border-strong: #d4c9b8;
+    --text: #1f2937;
+    --muted: #64748b;
+    --primary: #4f46e5;
+    --primary-hover: #4338ca;
+    --primary-soft: #eef2ff;
+    --teal: #0ea5e9;
+    --teal-soft: #e0f2fe;
+    --emerald: #10b981;
+    --emerald-soft: #d1fae5;
+    --amber: #f59e0b;
+    --amber-soft: #fef3c7;
+    --rose: #e11d48;
+    --rose-soft: #ffe4e6;
+    --shadow-sm: 0 2px 6px rgba(31, 41, 55, 0.05);
+    --shadow-md: 0 8px 24px rgba(31, 41, 55, 0.08);
+    --shadow-lg: 0 18px 48px rgba(31, 41, 55, 0.16);
+    --radius: 16px;
+    --radius-sm: 10px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: radial-gradient(circle at 12% 0%, #eef2ff 0%, transparent 40%),
+                radial-gradient(circle at 88% 8%, #fef3c7 0%, transparent 38%),
+                var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.5;
+  }
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+  }
+  .topbar-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 12px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    font-size: 1.15rem;
+    color: var(--text);
+    letter-spacing: -0.01em;
+  }
+  .brand-gem {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #6366f1, #0ea5e9);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.28);
+    flex-shrink: 0;
+  }
+  .brand-sub {
+    display: block;
+    font-size: 0.74rem;
+    font-weight: 500;
+    color: var(--muted);
+    margin-top: -2px;
+  }
+  .mode-tabs {
+    display: flex;
+    gap: 6px;
+    background: var(--bg-accent);
+    padding: 4px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+  }
+  .mode-tab {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-weight: 700;
+    font-size: 0.92rem;
+    padding: 9px 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .mode-tab:hover { color: var(--text); }
+  .mode-tab.active {
+    background: var(--card);
+    color: var(--primary);
+    box-shadow: 0 2px 8px rgba(31, 41, 55, 0.08);
+  }
+  .container {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 20px 18px 48px;
+  }
+  .mode-panel { display: none; }
+  .mode-panel.active { display: block; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    padding: 18px 20px;
+    margin-bottom: 18px;
+  }
+  .section-title {
+    margin: 0 0 6px;
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  .section-desc {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+  .n-selector {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .n-label {
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin-right: 4px;
+  }
+  .n-btn {
+    position: relative;
+    border: 1.5px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    font-weight: 700;
+    font-size: 0.95rem;
+    min-width: 48px;
+    height: 40px;
+    padding: 0 12px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+  }
+  .n-btn:hover {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+  }
+  .n-btn.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+  }
+  .n-check {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--emerald);
+    color: #fff;
+    font-size: 0.68rem;
+    font-weight: 900;
+  }
+  .n-btn.active .n-check {
+    background: #fff;
+    color: var(--emerald);
+  }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .stat-box {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+  .stat-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--muted);
+  }
+  .stat-value {
+    font-size: 1.55rem;
+    font-weight: 800;
+    color: var(--text);
+    margin-top: 2px;
+  }
+  .stat-sub {
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  details.explainer {
+    margin-top: 14px;
+    background: var(--primary-soft);
+    border: 1px solid #c7d2fe;
+    border-radius: 12px;
+    padding: 10px 14px;
+  }
+  details.explainer summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: #3730a3;
+    font-size: 0.92rem;
+    user-select: none;
+  }
+  details.explainer p {
+    margin: 8px 0;
+    font-size: 0.9rem;
+    color: #312e81;
+  }
+  .sym-legend {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .sym-legend-item {
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 9px;
+    padding: 7px 10px;
+    font-size: 0.82rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 16px;
+    align-items: center;
+  }
+  .filter-pill {
+    border: 1.5px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.14s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .filter-pill:hover { border-color: var(--primary); }
+  .filter-pill.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+  }
+  .pill-count {
+    background: rgba(0, 0, 0, 0.08);
+    padding: 1px 7px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+  }
+  .filter-pill.active .pill-count {
+    background: rgba(255, 255, 255, 0.25);
+  }
+  .sym-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  .sym-D4 { background: #fef3c7; color: #92400e; }
+  .sym-C4 { background: #dbeafe; color: #1e40af; }
+  .sym-D2-axis, .sym-D2-diag { background: #d1fae5; color: #065f46; }
+  .sym-C2 { background: #ede9fe; color: #5b21b6; }
+  .sym-D1-axis, .sym-D1-diag { background: #fce7f3; color: #9d174d; }
+  .sym-C1 { background: #f1f5f9; color: #475569; }
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(176px, 1fr));
+    gap: 14px;
+  }
+  .crystal-card {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 11px;
+    cursor: pointer;
+    transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .crystal-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--primary);
+    box-shadow: var(--shadow-md);
+  }
+  .crystal-card.discovered {
+    border-color: #6ee7b7;
+    background: linear-gradient(180deg, #ffffff 0%, #f0fdf4 100%);
+  }
+  .crystal-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+  }
+  .crystal-num { font-weight: 800; font-size: 0.88rem; color: var(--text); }
+  .crystal-orbit { font-size: 0.76rem; font-weight: 700; color: var(--muted); }
+  .crystal-svg-wrap {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .crystal-card-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+  }
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(4px);
+    z-index: 100;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: var(--card);
+    border-radius: 20px;
+    max-width: 720px;
+    width: 100%;
+    max-height: 92vh;
+    overflow-y: auto;
+    box-shadow: var(--shadow-lg);
+    padding: 22px 24px;
+    position: relative;
+  }
+  .modal-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text);
+  }
+  .modal-close:hover { background: var(--bg-accent); }
+  .inspector-grid {
+    display: grid;
+    grid-template-columns: minmax(240px, 320px) 1fr;
+    gap: 20px;
+    align-items: start;
+    margin-top: 12px;
+  }
+  @media (max-width: 680px) { .inspector-grid { grid-template-columns: 1fr; } }
+  .btn {
+    border: 1.5px solid var(--border-strong);
+    background: var(--card);
+    color: var(--text);
+    font-weight: 700;
+    font-size: 0.88rem;
+    padding: 9px 14px;
+    border-radius: 11px;
+    cursor: pointer;
+    transition: all 0.14s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .btn:hover:not(:disabled) {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+    color: var(--primary);
+  }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-primary {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: var(--primary-hover);
+    border-color: var(--primary-hover);
+    color: #fff;
+  }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .match-pill {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-top: 8px;
+  }
+  .match-pill.same { background: var(--emerald-soft); color: #065f46; }
+  .match-pill.diff { background: var(--amber-soft); color: #92400e; }
+  .coords-box {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.8rem;
+    color: var(--text);
+    margin-top: 10px;
+    word-break: break-word;
+  }
+  .game-layout {
+    display: grid;
+    grid-template-columns: minmax(300px, 560px) 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+  @media (max-width: 880px) { .game-layout { grid-template-columns: 1fr; } }
+  .board-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-md);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .board-svg-wrap {
+    width: 100%;
+    max-width: 520px;
+    aspect-ratio: 1 / 1;
+    user-select: none;
+    touch-action: manipulation;
+  }
+  .hover-info {
+    width: 100%;
+    min-height: 44px;
+    margin-top: 12px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    font-size: 0.88rem;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .hover-info.blocked-msg {
+    background: var(--rose-soft);
+    border-color: #fecdd3;
+    color: #9f1239;
+    font-weight: 600;
+  }
+  .hover-info.deadend-msg {
+    background: var(--amber-soft);
+    border-color: #fde68a;
+    color: #92400e;
+    font-weight: 600;
+  }
+  .progress-wrap { margin: 12px 0 14px; }
+  .progress-head {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 700;
+    font-size: 0.92rem;
+    margin-bottom: 6px;
+  }
+  .progress-track {
+    width: 100%;
+    height: 14px;
+    background: var(--bg-accent);
+    border-radius: 999px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #6366f1, #0ea5e9, #10b981);
+    border-radius: 999px;
+    transition: width 0.22s ease;
+  }
+  .toggle-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.9rem;
+    user-select: none;
+    padding: 8px 12px;
+    border-radius: 10px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+  }
+  .toggle-label input {
+    width: 17px;
+    height: 17px;
+    accent-color: var(--primary);
+    cursor: pointer;
+  }
+  .victory-banner {
+    display: none;
+    background: linear-gradient(135deg, #ecfdf5 0%, #eff6ff 100%);
+    border: 2px solid #34d399;
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    margin-bottom: 16px;
+    box-shadow: 0 8px 24px rgba(16, 185, 129, 0.14);
+  }
+  .victory-banner.show { display: block; animation: popIn 0.28s ease; }
+  @keyframes popIn {
+    from { opacity: 0; transform: scale(0.96); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  .victory-title { margin: 0 0 6px; font-size: 1.25rem; font-weight: 800; color: #065f46; }
+  .victory-text { margin: 0 0 12px; font-size: 0.94rem; color: #064e3b; }
+  .collection-box {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-top: 14px;
+  }
+  .collection-stickers { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+  .sticker {
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    border: 1px dashed var(--border-strong);
+    background: var(--card);
+    color: var(--muted);
+    font-size: 0.68rem;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .sticker.found {
+    border-style: solid;
+    border-color: #10b981;
+    background: #d1fae5;
+    color: #065f46;
+  }
+  #confetti-canvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 200;
+  }
+  footer {
+    text-align: center;
+    padding: 20px 16px 36px;
+    color: var(--muted);
+    font-size: 0.84rem;
+  }
+</style>
+</head>
+<body>
+
+<canvas id="confetti-canvas"></canvas>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-gem" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <polygon points="12,2 21,9 12,22 3,9" fill="#ffffff" fill-opacity="0.95"/>
+          <polygon points="12,2 21,9 12,11" fill="#bae6fd" fill-opacity="0.9"/>
+        </svg>
+      </span>
+      <div>
+        Чистые кристаллы
+        <span class="brand-sub">Задача «нет трёх на одной прямой» · n = 3..10</span>
+      </div>
+    </div>
+    <nav class="mode-tabs" role="tablist" aria-label="Режимы приложения">
+      <button class="mode-tab" id="tab-map" data-mode="map" role="tab" aria-selected="false">
+        <span>🗺️</span> Карта Фламменкампа
+      </button>
+      <button class="mode-tab active" id="tab-game" data-mode="game" role="tab" aria-selected="true">
+        <span>💎</span> Игра «Собери кристалл»
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <!-- ==================== MODE 1: FLAMMENKAMP MAP ==================== -->
+  <section id="panel-map" class="mode-panel" aria-label="Карта Фламменкампа">
+    <div class="card">
+      <h1 class="section-title">Карта чистых кристаллов Фламменкампа</h1>
+      <p class="section-desc">
+        <strong>Чистый кристалл</strong> на доске <em>n × n</em> — это ровно <strong>2n</strong> точек, среди которых никакие три не лежат на одной прямой (ни по горизонтали, ни по вертикали, ни по любой наклонной диагонали). Все кристаллы ниже проверены математически и сгруппированы с учётом симметрий квадрата.
+      </p>
+      <div class="n-selector" id="map-n-selector"><span class="n-label">Размер n:</span></div>
+      <div class="stats-grid" id="map-stats"></div>
+      <details class="explainer">
+        <summary>💡 Что такое группа симметрий D4 и почему уникальных кристаллов меньше, чем всех решений?</summary>
+        <p>Если повернуть квадратную доску на 90°, 180°, 270° или отзеркалить её по вертикали, горизонтали или диагонали, чистый кристалл останется чистым кристаллом. Всего у квадрата <strong>8 симметрий</strong> — в математике эта группа называется <strong>D4</strong>.</p>
+        <p>Если кристалл сам по себе несимметричен (группа <strong>C1</strong>), он даёт <strong>8 разных положений</strong> на доске (орбита ×8). А если он идеально симметричен, как снежинка (<strong>D4</strong>), все 8 поворотов и отражений переводят его в самого себя — это всего <strong>1 положение</strong> (орбита ×1). В общем случае размер орбиты равен <code>8 / |Aut|</code>.</p>
+        <div class="sym-legend" id="map-sym-legend"></div>
+      </details>
+    </div>
+    <div class="filter-bar" id="map-filter-bar"></div>
+    <div class="gallery" id="map-gallery"></div>
+  </section>
+
+  <!-- ==================== MODE 2: PURE CRYSTAL GAME (SPOILER-FREE) ==================== -->
+  <section id="panel-game" class="mode-panel active" aria-label="Игра Собери кристалл">
+    <div class="card">
+      <h1 class="section-title">Игра «Собери чистый кристалл»</h1>
+      <p class="section-desc">
+        Поставь на доску <em>n × n</em> ровно <strong>2n</strong> кристаллов так, чтобы никакие три не оказались на одной прямой. Как только ты ставишь пару кристаллов, все остальные клетки на их прямой мгновенно закрываются!
+      </p>
+      <div class="n-selector" id="game-n-selector"><span class="n-label">Уровень n:</span></div>
+    </div>
+    <div id="game-victory" class="victory-banner" role="status" aria-live="polite">
+      <h2 class="victory-title">🎉 Ура! Чистый кристалл собран!</h2>
+      <p class="victory-text" id="game-victory-text"></p>
+      <div class="btn-row">
+        <button class="btn btn-primary" id="btn-play-another">✨ Собрать другой кристалл</button>
+        <button class="btn" id="btn-next-level">➡️ Перейти к следующему n</button>
+      </div>
+    </div>
+    <div class="game-layout">
+      <div class="board-card">
+        <div class="board-svg-wrap" id="game-board-wrap"></div>
+        <div class="hover-info" id="game-hover-info">Нажми на свободную клетку, чтобы поставить кристалл, или на кристалл, чтобы убрать его.</div>
+      </div>
+      <div class="card" style="margin-bottom: 0;">
+        <div class="progress-wrap">
+          <div class="progress-head">
+            <span id="game-progress-label">Поставлено: 0 / 10</span>
+            <span id="game-free-label" style="color: var(--muted);">Свободных клеток: 25</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="game-progress-fill"></div></div>
+        </div>
+        <div class="btn-row" style="margin-bottom: 14px;">
+          <button class="btn" id="btn-undo" disabled>↩️ Отменить ход</button>
+          <button class="btn" id="btn-reset" disabled>🧹 Очистить</button>
+        </div>
+        <label class="toggle-label">
+          <input type="checkbox" id="toggle-all-lines">
+          <span>Показать все прямые между кристаллами</span>
+        </label>
+        <div class="collection-box">
+          <div style="font-weight: 800; font-size: 0.92rem;" id="game-collection-title">Открыто кристаллов для n = 5: 0 из 5</div>
+          <div style="font-size: 0.82rem; color: var(--muted); margin-top: 2px;">Собирай разные чистые кристаллы (без учёта поворотов и отражений) — каждый новый кристалл добавляется в коллекцию!</div>
+          <div class="collection-stickers" id="game-collection-stickers"></div>
+        </div>
+        <div style="margin-top: 14px; font-size: 0.85rem; color: var(--muted); line-height: 1.55;">
+          <strong>Как играть:</strong>
+          <ul style="margin: 6px 0 0; padding-left: 18px;">
+            <li>Кликни по пустой клетке, чтобы поставить кристалл.</li>
+            <li>Кликни по кристаллу ещё раз, чтобы снять его.</li>
+            <li>Закрытые клетки отмечены крестиком — наведи на любую из них, чтобы увидеть, какая пара кристаллов её перекрывает (включая косые диагонали 1:2, 1:3, 2:3!).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="modal-backdrop" id="inspector-modal" role="dialog" aria-modal="true" aria-labelledby="inspector-title">
+  <div class="modal">
+    <button class="modal-close" id="inspector-close" aria-label="Закрыть">&times;</button>
+    <h2 id="inspector-title" style="margin: 0 36px 4px 0; font-size: 1.25rem; font-weight: 800;"></h2>
+    <div id="inspector-subtitle" style="font-size: 0.9rem; color: var(--muted);"></div>
+    <div class="inspector-grid">
+      <div>
+        <div id="inspector-svg-wrap" style="width: 100%; aspect-ratio: 1 / 1;"></div>
+        <div id="inspector-match-wrap" style="text-align: center;"></div>
+      </div>
+      <div>
+        <div style="font-weight: 700; font-size: 0.88rem; margin-bottom: 8px;">Попробуй покрутить и отзеркалить (D4):</div>
+        <div class="btn-row" style="margin-bottom: 12px;">
+          <button class="btn" id="insp-rot90">↻ Повернуть 90°</button>
+          <button class="btn" id="insp-flipx">↔ Отразить</button>
+          <button class="btn" id="insp-flipy">↕ Отразить</button>
+          <button class="btn" id="insp-reset">↺ Сбросить</button>
+        </div>
+        <div id="inspector-symmetry-info" style="font-size: 0.88rem; color: var(--text); line-height: 1.55;"></div>
+        <div style="font-weight: 700; font-size: 0.82rem; color: var(--muted); margin-top: 12px;">Координаты точек (столбец, строка от 1 до n):</div>
+        <div class="coords-box" id="inspector-coords"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>Чистые кристаллы · Данные решений: архив Ахима Фламменкампа (n = 3..10, 307 уникальных кристаллов, 2 110 полных решений, проверено T = 0) · Работает полностью офлайн</footer>
+
+<script>
+"use strict";
+
+// ==================== MODULE 1: DATA (FLAMMENKAMP PURE CRYSTALS n=3..10) ====================
+const FLAMMENKAMP_DATA = {"3":{"n":3,"unique":1,"total":2,"crystals":[{"g":"D2-diag","s":["anti","diag","id","rot180"],"o":2,"p":[0,1,0,2,1,2]}]},"4":{"n":4,"unique":4,"total":11,"crystals":[{"g":"D4","s":["anti","diag","flipX","flipY","id","rot180","rot270","rot90"],"o":1,"p":[1,2,0,3,0,3,1,2]},{"g":"D2-diag","s":["anti","diag","id","rot180"],"o":2,"p":[1,3,0,1,2,3,0,2]},{"g":"C2","s":["id","rot180"],"o":4,"p":[1,3,1,3,0,2,0,2]},{"g":"D1-axis","s":["flipX","id"],"o":4,"p":[0,2,1,3,1,3,0,2]}]},"5":{"n":5,"unique":5,"total":32,"crystals":[{"g":"D1-diag","s":["diag","id"],"o":4,"p":[0,2,2,4,0,1,3,4,1,3]},{"g":"D1-diag","s":["anti","id"],"o":4,"p":[2,4,1,2,3,4,0,3,0,1]},{"g":"C1","s":["id"],"o":8,"p":[1,2,0,2,0,4,1,3,3,4]},{"g":"C1","s":["id"],"o":8,"p":[1,2,2,4,0,4,1,3,0,3]},{"g":"C1","s":["id"],"o":8,"p":[2,3,0,2,0,4,1,4,1,3]}]},"6":{"n":6,"unique":11,"total":50,"crystals":[{"g":"C4","s":["id","rot180","rot270","rot90"],"o":2,"p":[1,2,2,5,4,5,0,1,0,3,3,4]},{"g":"C4","s":["id","rot180","rot270","rot90"],"o":2,"p":[1,3,2,5,0,4,1,5,0,3,2,4]},{"g":"C4","s":["id","rot180","rot270","rot90"],"o":2,"p":[2,4,0,2,4,5,0,1,3,5,1,3]},{"g":"D2-diag","s":["anti","diag","id","rot180"],"o":2,"p":[0,2,2,4,0,1,4,5,1,3,3,5]},{"g":"D2-diag","s":["anti","diag","id","rot180"],"o":2,"p":[1,2,0,4,0,2,3,5,1,5,3,4]},{"g":"C2","s":["id","rot180"],"o":4,"p":[1,2,2,4,0,5,0,5,1,3,3,4]},{"g":"C2","s":["id","rot180"],"o":4,"p":[1,2,4,5,0,2,3,5,0,1,3,4]},{"g":"C1","s":["id"],"o":8,"p":[1,4,1,2,4,5,0,5,2,3,0,3]},{"g":"C1","s":["id"],"o":8,"p":[2,3,4,5,0,2,1,4,3,5,0,1]},{"g":"C1","s":["id"],"o":8,"p":[3,4,1,5,0,2,2,4,3,5,0,1]},{"g":"C1","s":["id"],"o":8,"p":[3,5,1,2,0,4,4,5,0,1,2,3]}]},"7":{"n":7,"unique":22,"total":132,"crystals":[{"g":"C2","s":["id","rot180"],"o":4,"p":[1,5,0,3,2,4,0,6,2,4,3,6,1,5]},{"g":"C2","s":["id","rot180"],"o":4,"p":[1,5,2,3,0,2,0,6,4,6,3,4,1,5]},{"g":"C2","s":["id","rot180"],"o":4,"p":[2,4,0,3,1,5,0,6,1,5,3,6,2,4]},{"g":"C2","s":["id","rot180"],"o":4,"p":[2,5,0,3,2,5,0,6,1,4,3,6,1,4]},{"g":"C2","s":["id","rot180"],"o":4,"p":[2,5,1,2,3,6,0,6,0,3,4,5,1,4]},{"g":"C2","s":["id","rot180"],"o":4,"p":[2,5,2,3,5,6,0,6,0,1,3,4,1,4]},{"g":"C2","s":["id","rot180"],"o":4,"p":[2,5,2,5,0,3,0,6,3,6,1,4,1,4]},{"g":"C2","s":["id","rot180"],"o":4,"p":[2,5,2,5,3,6,0,6,0,3,1,4,1,4]},{"g":"C2","s":["id","rot180"],"o":4,"p":[2,6,1,2,3,5,0,6,1,3,4,5,0,4]},{"g":"C2","s":["id","rot180"],"o":4,"p":[4,6,1,2,3,5,0,6,1,3,4,5,0,2]},{"g":"D1-diag","s":["diag","id"],"o":4,"p":[1,3,0,5,3,5,0,2,4,6,1,2,4,6]},{"g":"C1","s":["id"],"o":8,"p":[1,3,0,4,3,6,0,5,2,6,1,2,4,5]},{"g":"C1","s":["id"],"o":8,"p":[2,3,0,2,3,6,1,5,0,1,4,5,4,6]},{"g":"C1","s":["id"],"o":8,"p":[2,3,1,5,3,6,0,6,0,1,4,5,2,4]},{"g":"C1","s":["id"],"o":8,"p":[2,3,2,5,0,3,5,6,0,1,1,4,4,6]},{"g":"C1","s":["id"],"o":8,"p":[2,4,1,5,1,3,0,6,5,6,0,3,2,4]},{"g":"C1","s":["id"],"o":8,"p":[2,4,2,6,3,5,5,6,0,1,1,3,0,4]},{"g":"C1","s":["id"],"o":8,"p":[2,5,1,2,3,5,0,6,0,6,3,4,1,4]},{"g":"C1","s":["id"],"o":8,"p":[2,5,1,2,3,5,0,6,3,6,1,4,0,4]},{"g":"C1","s":["id"],"o":8,"p":[2,5,1,5,2,3,0,6,0,6,3,4,1,4]},{"g":"C1","s":["id"],"o":8,"p":[3,4,1,5,2,3,0,6,5,6,0,1,2,4]},{"g":"C1","s":["id"],"o":8,"p":[4,5,1,3,0,3,0,6,5,6,1,2,2,4]}]},"8":{"n":8,"unique":57,"total":380,"crystals":[{"g":"C4","s":["id","rot180","rot270","rot90"],"o":2,"p":[2,3,2,3,6,7,6,7,0,1,0,1,4,5,4,5]},{"g":"C4","s":["id","rot180","rot270","rot90"],"o":2,"p":[2,4,2,3,6,7,0,6,1,7,0,1,4,5,3,5]},{"g":"C4","s":["id","rot180","rot270","rot90"],"o":2,"p":[2,4,3,5,1,7,0,6,1,7,0,6,2,4,3,5]},{"g":"C4","s":["id","rot180","rot270","rot90"],"o":2,"p":[3,5,2,3,0,6,6,7,0,1,1,7,4,5,2,4]},{"g":"C2","s":["id","rot180"],"o":4,"p":[0,2,3,5,1,3,0,6,1,7,4,6,2,4,5,7]},{"g":"C2","s":["id","rot180"],"o":4,"p":[2,4,5,7,1,3,0,6,1,7,4,6,0,2,3,5]},{"g":"C2","s":["id","rot180"],"o":4,"p":[3,5,1,2,0,3,1,7,0,6,4,7,5,6,2,4]},{"g":"C2","s":["id","rot180"],"o":4,"p":[3,5,1,7,3,5,1,7,0,6,2,4,0,6,2,4]},{"g":"C2","s":["id","rot180"],"o":4,"p":[3,5,2,6,0,3,1,7,0,6,4,7,1,5,2,4]},{"g":"C2","s":["id","rot180"],"o":4,"p":[3,5,2,7,3,6,1,7,0,6,1,4,0,5,2,4]},{"g":"C2","s":["id","rot180"],"o":4,"p":[5,6,3,7,3,5,0,1,6,7,2,4,0,4,1,2]},{"g":"D1-axis","s":["flipX","id"],"o":4,"p":[4,6,0,2,3,5,1,7,1,7,3,5,0,2,4,6]},{"g":"D1-diag","s":["diag","id"],"o":4,"p":[0,6,3,7,3,5,1,2,5,7,2,4,0,6,1,4]},{"g":"D1-diag","s":["diag","id"],"o":4,"p":[1,3,0,5,3,6,0,2,6,7,1,7,2,4,4,5]},{"g":"D1-diag","s":["diag","id"],"o":4,"p":[1,5,0,2,1,7,3,5,6,7,0,3,4,6,2,4]},{"g":"D1-diag","s":["anti","id"],"o":4,"p":[1,5,3,5,6,7,1,3,4,6,0,2,4,7,0,2]},{"g":"D1-diag","s":["diag","id"],"o":4,"p":[2,4,4,6,0,7,3,5,0,1,3,5,1,7,2,6]},{"g":"C1","s":["id"],"o":8,"p":[0,2,3,5,0,3,6,7,5,7,1,2,4,6,1,4]},{"g":"C1","s":["id"],"o":8,"p":[0,2,3,5,1,3,6,7,1,7,2,4,4,6,0,5]},{"g":"C1","s":["id"],"o":8,"p":[0,2,3,5,1,3,6,7,5,7,0,2,4,6,1,4]},{"g":"C1","s":["id"],"o":8,"p":[0,2,5,6,1,3,6,7,1,7,3,4,0,2,4,5]},{"g":"C1","s":["id"],"o":8,"p":[0,4,3,6,1,3,6,7,5,7,0,2,2,4,1,5]},{"g":"C1","s":["id"],"o":8,"p":[1,3,1,4,3,6,0,7,0,2,5,7,2,5,4,6]},{"g":"C1","s":["id"],"o":8,"p":[1,3,4,6,3,6,1,7,0,2,5,7,0,5,2,4]},{"g":"C1","s":["id"],"o":8,"p":[1,3,4,7,2,3,5,7,0,6,1,2,5,6,0,4]},{"g":"C1","s":["id"],"o":8,"p":[1,4,3,5,1,7,0,3,6,7,0,2,4,6,2,5]},{"g":"C1","s":["id"],"o":8,"p":[1,4,3,5,3,7,0,6,6,7,0,2,2,4,1,5]},{"g":"C1","s":["id"],"o":8,"p":[1,5,0,2,1,7,3,5,6,7,2,3,4,6,0,4]},{"g":"C1","s":["id"],"o":8,"p":[1,5,0,6,3,5,1,3,0,7,4,7,2,6,2,4]},{"g":"C1","s":["id"],"o":8,"p":[1,7,1,4,3,4,0,6,0,2,5,7,2,3,5,6]},{"g":"C1","s":["id"],"o":8,"p":[2,3,1,5,2,3,6,7,0,6,0,4,1,7,4,5]},{"g":"C1","s":["id"],"o":8,"p":[2,4,0,3,0,6,3,6,5,7,1,2,1,7,4,5]},{"g":"C1","s":["id"],"o":8,"p":[2,4,3,5,1,3,0,6,1,7,4,6,0,2,5,7]},{"g":"C1","s":["id"],"o":8,"p":[2,4,3,5,1,3,0,6,1,7,5,6,2,4,0,7]},{"g":"C1","s":["id"],"o":8,"p":[2,4,3,7,1,3,0,6,5,7,0,1,2,4,5,6]},{"g":"C1","s":["id"],"o":8,"p":[2,4,3,7,1,3,0,6,5,7,0,2,4,6,1,5]},{"g":"C1","s":["id"],"o":8,"p":[2,5,0,4,1,7,0,3,6,7,1,3,2,6,4,5]},{"g":"C1","s":["id"],"o":8,"p":[2,5,0,6,3,5,1,3,0,7,1,4,6,7,2,4]},{"g":"C1","s":["id"],"o":8,"p":[2,5,0,6,3,5,1,3,0,7,4,7,2,6,1,4]},{"g":"C1","s":["id"],"o":8,"p":[2,6,2,4,0,7,3,5,0,1,3,5,1,7,4,6]},{"g":"C1","s":["id"],"o":8,"p":[2,6,4,6,0,7,3,5,0,1,3,5,1,7,2,4]},{"g":"C1","s":["id"],"o":8,"p":[3,4,1,7,3,4,0,6,0,1,6,7,2,5,2,5]},{"g":"C1","s":["id"],"o":8,"p":[3,5,1,2,0,3,6,7,0,6,2,4,1,5,4,7]},{"g":"C1","s":["id"],"o":8,"p":[3,5,1,2,3,6,1,7,0,6,4,7,0,5,2,4]},{"g":"C1","s":["id"],"o":8,"p":[3,5,1,2,3,6,6,7,0,2,1,7,4,5,0,4]},{"g":"C1","s":["id"],"o":8,"p":[3,5,1,6,0,3,1,7,0,6,2,4,5,7,2,4]},{"g":"C1","s":["id"],"o":8,"p":[3,5,1,6,1,3,6,7,0,2,4,7,0,2,4,5]},{"g":"C1","s":["id"],"o":8,"p":[3,5,1,6,2,3,6,7,0,2,1,7,4,5,0,4]},{"g":"C1","s":["id"],"o":8,"p":[3,5,1,6,3,5,1,7,0,2,4,7,0,2,4,6]},{"g":"C1","s":["id"],"o":8,"p":[3,5,1,6,3,6,1,7,0,2,4,7,0,5,2,4]},{"g":"C1","s":["id"],"o":8,"p":[3,5,1,7,0,3,1,7,0,6,2,4,5,6,2,4]},{"g":"C1","s":["id"],"o":8,"p":[3,5,1,7,3,5,1,7,0,2,4,6,0,2,4,6]},{"g":"C1","s":["id"],"o":8,"p":[3,5,1,7,3,6,1,7,0,6,2,4,0,5,2,4]},{"g":"C1","s":["id"],"o":8,"p":[3,5,5,6,0,1,1,3,0,7,2,4,6,7,2,4]},{"g":"C1","s":["id"],"o":8,"p":[4,5,2,7,1,3,3,7,0,6,1,2,5,6,0,4]},{"g":"C1","s":["id"],"o":8,"p":[4,5,2,7,1,7,3,6,0,2,0,6,4,5,1,3]},{"g":"C1","s":["id"],"o":8,"p":[4,5,2,7,2,3,0,6,6,7,1,4,0,5,1,3]}]},"9":{"n":9,"unique":51,"total":368,"crystals":[{"g":"C2","s":["id","rot180"],"o":4,"p":[2,3,2,4,0,7,3,7,0,8,1,5,1,8,4,6,5,6]},{"g":"C2","s":["id","rot180"],"o":4,"p":[2,3,4,6,0,7,3,7,0,8,1,5,1,8,2,4,5,6]},{"g":"C2","s":["id","rot180"],"o":4,"p":[2,7,2,4,7,8,3,5,0,8,3,5,0,1,4,6,1,6]},{"g":"C2","s":["id","rot180"],"o":4,"p":[3,4,1,6,1,3,6,8,0,8,0,2,5,7,2,7,4,5]},{"g":"C2","s":["id","rot180"],"o":4,"p":[3,6,5,7,1,2,4,8,0,8,0,4,6,7,1,3,2,5]},{"g":"C2","s":["id","rot180"],"o":4,"p":[4,6,6,8,0,3,1,3,1,7,5,7,5,8,0,2,2,4]},{"g":"C2","s":["id","rot180"],"o":4,"p":[5,6,5,7,1,2,4,8,0,8,0,4,6,7,1,3,2,3]},{"g":"D1-diag","s":["anti","id"],"o":4,"p":[1,5,5,7,2,4,7,8,0,6,0,2,3,6,1,8,3,4]},{"g":"D1-diag","s":["diag","id"],"o":4,"p":[4,5,1,2,1,7,4,7,0,3,0,8,6,8,2,3,5,6]},{"g":"D1-diag","s":["diag","id"],"o":4,"p":[4,5,2,7,1,7,3,4,0,3,0,8,6,8,1,2,5,6]},{"g":"C1","s":["id"],"o":8,"p":[0,4,3,5,4,8,0,2,1,7,6,8,1,2,3,5,6,7]},{"g":"C1","s":["id"],"o":8,"p":[0,5,3,5,3,4,7,8,0,7,2,8,1,6,1,2,4,6]},{"g":"C1","s":["id"],"o":8,"p":[1,3,5,6,2,8,0,4,4,7,0,7,2,8,5,6,1,3]},{"g":"C1","s":["id"],"o":8,"p":[1,3,6,7,2,4,0,7,4,8,0,2,5,8,5,6,1,3]},{"g":"C1","s":["id"],"o":8,"p":[1,4,0,6,3,5,1,3,7,8,5,7,0,8,2,4,2,6]},{"g":"C1","s":["id"],"o":8,"p":[1,4,4,6,0,3,1,3,7,8,5,7,0,8,2,6,2,5]},{"g":"C1","s":["id"],"o":8,"p":[1,5,4,5,0,8,1,3,0,8,6,7,2,3,4,6,2,7]},{"g":"C1","s":["id"],"o":8,"p":[2,3,4,7,2,4,3,7,0,8,0,6,1,5,6,8,1,5]},{"g":"C1","s":["id"],"o":8,"p":[2,4,0,6,3,7,1,4,7,8,0,1,2,8,5,6,3,5]},{"g":"C1","s":["id"],"o":8,"p":[2,4,2,4,7,8,3,5,0,1,3,5,0,1,6,8,6,7]},{"g":"C1","s":["id"],"o":8,"p":[2,5,1,4,2,7,4,6,0,8,3,6,0,8,1,5,3,7]},{"g":"C1","s":["id"],"o":8,"p":[2,5,3,5,2,7,4,6,7,8,0,6,0,1,1,3,4,8]},{"g":"C1","s":["id"],"o":8,"p":[2,5,5,6,2,4,0,1,7,8,0,8,1,3,3,7,4,6]},{"g":"C1","s":["id"],"o":8,"p":[2,7,1,4,2,7,4,6,0,8,1,3,0,8,5,6,3,5]},{"g":"C1","s":["id"],"o":8,"p":[2,7,1,7,2,4,4,8,0,8,3,6,0,3,5,6,1,5]},{"g":"C1","s":["id"],"o":8,"p":[2,7,2,4,7,8,3,5,0,1,3,5,0,1,6,8,4,6]},{"g":"C1","s":["id"],"o":8,"p":[2,7,4,5,0,2,3,7,0,1,6,8,3,5,6,8,1,4]},{"g":"C1","s":["id"],"o":8,"p":[2,7,4,6,0,2,3,7,0,8,1,3,5,8,4,6,1,5]},{"g":"C1","s":["id"],"o":8,"p":[3,4,1,6,2,7,0,4,7,8,0,1,2,8,5,6,3,5]},{"g":"C1","s":["id"],"o":8,"p":[3,5,1,5,2,4,0,8,6,7,0,2,1,7,3,8,4,6]},{"g":"C1","s":["id"],"o":8,"p":[3,5,5,6,2,8,0,4,7,8,0,1,2,4,1,6,3,7]},{"g":"C1","s":["id"],"o":8,"p":[3,5,5,7,3,4,0,8,0,6,2,8,1,7,1,2,4,6]},{"g":"C1","s":["id"],"o":8,"p":[3,6,2,3,4,8,7,8,0,1,0,2,5,7,1,5,4,6]},{"g":"C1","s":["id"],"o":8,"p":[3,6,2,7,2,4,4,8,0,7,0,3,1,8,5,6,1,5]},{"g":"C1","s":["id"],"o":8,"p":[3,7,2,4,6,7,2,4,0,8,1,3,0,8,5,6,1,5]},{"g":"C1","s":["id"],"o":8,"p":[4,5,0,1,4,7,0,2,7,8,6,8,1,3,3,5,2,6]},{"g":"C1","s":["id"],"o":8,"p":[4,5,0,1,5,7,1,4,7,8,0,3,2,6,6,8,2,3]},{"g":"C1","s":["id"],"o":8,"p":[4,5,1,6,1,3,4,6,0,8,3,8,0,2,5,7,2,7]},{"g":"C1","s":["id"],"o":8,"p":[4,5,1,7,0,4,0,2,6,8,2,8,1,5,3,7,3,6]},{"g":"C1","s":["id"],"o":8,"p":[4,5,1,8,3,7,0,4,6,8,1,2,0,2,5,7,3,6]},{"g":"C1","s":["id"],"o":8,"p":[4,5,2,7,1,7,3,4,3,8,0,8,0,6,1,2,5,6]},{"g":"C1","s":["id"],"o":8,"p":[4,5,2,7,1,7,3,4,6,8,0,2,0,8,3,6,1,5]},{"g":"C1","s":["id"],"o":8,"p":[4,5,6,7,1,2,0,4,2,8,6,7,0,8,1,3,3,5]},{"g":"C1","s":["id"],"o":8,"p":[4,6,2,4,1,8,3,5,0,7,3,5,1,8,0,2,6,7]},{"g":"C1","s":["id"],"o":8,"p":[4,6,2,4,1,8,3,5,0,7,3,5,7,8,0,2,1,6]},{"g":"C1","s":["id"],"o":8,"p":[4,7,2,5,1,7,3,8,0,1,0,8,4,6,2,3,5,6]},{"g":"C1","s":["id"],"o":8,"p":[4,7,2,5,2,8,0,3,1,7,0,8,1,5,3,6,4,6]},{"g":"C1","s":["id"],"o":8,"p":[4,8,1,3,1,6,3,8,6,7,0,2,0,4,2,5,5,7]},{"g":"C1","s":["id"],"o":8,"p":[5,7,2,3,2,8,0,3,7,8,0,1,4,5,1,6,4,6]},{"g":"C1","s":["id"],"o":8,"p":[5,8,0,2,5,7,3,4,7,8,0,1,4,6,1,6,2,3]},{"g":"C1","s":["id"],"o":8,"p":[6,7,2,4,0,8,3,5,0,8,3,5,1,7,2,6,1,4]}]},"10":{"n":10,"unique":156,"total":1135,"crystals":[{"g":"D4","s":["anti","diag","flipX","flipY","id","rot180","rot270","rot90"],"o":1,"p":[4,5,2,7,1,8,3,6,0,9,0,9,3,6,1,8,2,7,4,5]},{"g":"C4","s":["id","rot180","rot270","rot90"],"o":2,"p":[0,9,3,5,3,4,7,8,1,7,2,8,1,2,5,6,4,6,0,9]},{"g":"C4","s":["id","rot180","rot270","rot90"],"o":2,"p":[3,4,3,7,1,4,8,9,7,9,0,2,0,1,5,8,2,6,5,6]},{"g":"C4","s":["id","rot180","rot270","rot90"],"o":2,"p":[3,7,3,7,0,1,8,9,4,5,4,5,0,1,8,9,2,6,2,6]},{"g":"C4","s":["id","rot180","rot270","rot90"],"o":2,"p":[4,6,2,3,4,8,0,8,7,9,0,2,1,9,1,5,6,7,3,5]},{"g":"C4","s":["id","rot180","rot270","rot90"],"o":2,"p":[4,6,3,7,1,4,0,8,7,9,0,2,1,9,5,8,2,6,3,5]},{"g":"C4","s":["id","rot180","rot270","rot90"],"o":2,"p":[5,6,2,3,4,8,0,8,0,7,2,9,1,9,1,5,6,7,3,4]},{"g":"D2-diag","s":["anti","diag","id","rot180"],"o":2,"p":[6,7,3,4,7,9,1,9,1,4,5,8,0,8,0,2,5,6,2,3]},{"g":"C2","s":["id","rot180"],"o":4,"p":[2,6,1,2,4,6,0,4,0,1,8,9,5,9,3,5,7,8,3,7]},{"g":"C2","s":["id","rot180"],"o":4,"p":[2,6,1,7,4,6,0,4,0,1,8,9,5,9,3,5,2,8,3,7]},{"g":"C2","s":["id","rot180"],"o":4,"p":[2,6,2,6,4,8,0,4,1,9,0,8,5,9,1,5,3,7,3,7]},{"g":"C2","s":["id","rot180"],"o":4,"p":[2,6,6,7,1,4,0,4,1,9,0,8,5,9,5,8,2,3,3,7]},{"g":"C2","s":["id","rot180"],"o":4,"p":[3,4,4,7,7,9,1,3,8,9,0,1,6,8,0,2,2,5,5,6]},{"g":"C2","s":["id","rot180"],"o":4,"p":[3,4,5,7,1,9,1,3,7,9,0,2,6,8,0,8,2,4,5,6]},{"g":"C2","s":["id","rot180"],"o":4,"p":[3,9,4,6,2,4,1,7,8,9,0,1,2,8,5,7,3,5,0,6]},{"g":"C2","s":["id","rot180"],"o":4,"p":[4,6,2,7,4,6,0,8,1,9,0,8,1,9,3,5,2,7,3,5]},{"g":"C2","s":["id","rot180"],"o":4,"p":[4,7,2,8,3,5,0,3,8,9,0,1,6,9,4,6,1,7,2,5]},{"g":"C2","s":["id","rot180"],"o":4,"p":[5,7,2,8,3,5,0,3,0,8,1,9,6,9,4,6,1,7,2,4]},{"g":"C2","s":["id","rot180"],"o":4,"p":[6,7,2,3,8,9,0,1,4,5,4,5,8,9,0,1,6,7,2,3]},{"g":"C2","s":["id","rot180"],"o":4,"p":[6,7,2,4,0,6,1,4,0,1,8,9,5,8,3,9,5,7,2,3]},{"g":"C2","s":["id","rot180"],"o":4,"p":[6,7,4,7,0,6,1,4,0,1,8,9,5,8,3,9,2,5,2,3]},{"g":"D1-diag","s":["diag","id"],"o":4,"p":[0,1,0,5,6,8,4,8,3,9,1,7,2,9,5,7,2,3,4,6]},{"g":"D1-diag","s":["anti","id"],"o":4,"p":[2,5,4,7,1,8,0,4,2,9,6,8,0,1,5,9,3,7,3,6]},{"g":"D1-diag","s":["anti","id"],"o":4,"p":[3,6,2,8,0,6,7,9,0,4,2,5,1,9,4,8,1,3,5,7]},{"g":"C1","s":["id"],"o":8,"p":[0,4,1,3,7,9,4,6,7,9,1,3,0,2,5,8,2,5,6,8]},{"g":"C1","s":["id"],"o":8,"p":[0,4,3,7,1,8,4,8,1,9,0,2,6,9,3,5,6,7,2,5]},{"g":"C1","s":["id"],"o":8,"p":[0,4,5,7,0,8,2,4,1,9,2,8,6,9,1,3,6,7,3,5]},{"g":"C1","s":["id"],"o":8,"p":[0,5,3,6,2,8,2,4,7,8,6,9,0,9,1,3,1,7,4,5]},{"g":"C1","s":["id"],"o":8,"p":[0,6,1,3,4,8,4,8,1,9,0,2,7,9,3,5,6,7,2,5]},{"g":"C1","s":["id"],"o":8,"p":[0,6,3,7,1,4,4,8,1,9,0,2,7,9,2,5,6,8,3,5]},{"g":"C1","s":["id"],"o":8,"p":[0,6,3,7,1,4,4,8,1,9,0,2,7,9,3,5,6,8,2,5]},{"g":"C1","s":["id"],"o":8,"p":[1,2,3,6,6,9,0,4,7,8,1,3,0,9,5,7,2,8,4,5]},{"g":"C1","s":["id"],"o":8,"p":[1,2,6,7,1,2,4,6,8,9,0,3,0,9,3,5,7,8,4,5]},{"g":"C1","s":["id"],"o":8,"p":[1,4,0,5,7,8,2,4,7,9,0,2,8,9,1,5,3,6,3,6]},{"g":"C1","s":["id"],"o":8,"p":[1,4,5,7,1,7,2,4,0,9,2,8,8,9,3,5,0,6,3,6]},{"g":"C1","s":["id"],"o":8,"p":[1,4,5,7,2,8,0,3,7,9,0,2,1,9,6,8,4,6,3,5]},{"g":"C1","s":["id"],"o":8,"p":[1,4,6,7,0,2,4,6,1,7,0,9,3,5,3,9,2,8,5,8]},{"g":"C1","s":["id"],"o":8,"p":[1,4,6,7,1,2,4,6,8,9,0,3,0,9,5,7,2,3,5,8]},{"g":"C1","s":["id"],"o":8,"p":[1,5,6,8,3,5,1,3,0,8,7,9,0,2,4,6,2,7,4,9]},{"g":"C1","s":["id"],"o":8,"p":[1,7,2,5,1,4,7,9,4,6,0,8,3,9,0,2,6,8,3,5]},{"g":"C1","s":["id"],"o":8,"p":[1,7,3,6,4,7,1,9,2,4,0,8,5,9,6,8,0,2,3,5]},{"g":"C1","s":["id"],"o":8,"p":[2,3,0,6,1,4,4,7,8,9,0,1,3,9,2,8,5,6,5,7]},{"g":"C1","s":["id"],"o":8,"p":[2,3,0,6,4,8,4,7,8,9,0,1,3,9,1,2,5,6,5,7]},{"g":"C1","s":["id"],"o":8,"p":[2,4,0,3,7,8,2,4,7,9,0,6,1,9,1,5,6,8,3,5]},{"g":"C1","s":["id"],"o":8,"p":[2,4,6,7,1,7,2,9,4,6,0,8,3,9,0,8,3,5,1,5]},{"g":"C1","s":["id"],"o":8,"p":[2,4,6,8,3,9,4,6,0,1,3,7,0,9,1,5,7,8,2,5]},{"g":"C1","s":["id"],"o":8,"p":[2,5,4,5,7,9,0,4,0,2,6,9,1,8,1,3,7,8,3,6]},{"g":"C1","s":["id"],"o":8,"p":[2,5,4,6,1,8,0,4,2,8,1,3,7,9,7,9,0,3,5,6]},{"g":"C1","s":["id"],"o":8,"p":[2,5,4,6,8,9,0,4,2,7,3,9,0,7,1,3,1,8,5,6]},{"g":"C1","s":["id"],"o":8,"p":[2,5,4,7,1,2,4,6,8,9,3,9,0,1,3,5,7,8,0,6]},{"g":"C1","s":["id"],"o":8,"p":[2,5,4,7,1,5,0,4,2,9,6,9,0,8,1,3,3,8,6,7]},{"g":"C1","s":["id"],"o":8,"p":[2,5,4,8,2,9,4,6,0,9,1,3,0,8,1,7,3,5,6,7]},{"g":"C1","s":["id"],"o":8,"p":[2,5,4,9,7,9,0,4,2,8,3,6,0,8,1,3,1,7,5,6]},{"g":"C1","s":["id"],"o":8,"p":[2,5,6,7,0,4,6,9,2,4,0,9,1,3,3,8,7,8,1,5]},{"g":"C1","s":["id"],"o":8,"p":[2,5,6,7,1,2,6,9,4,8,0,9,3,8,0,3,5,7,1,4]},{"g":"C1","s":["id"],"o":8,"p":[2,5,6,7,2,3,4,6,0,8,7,9,0,9,1,3,5,8,1,4]},{"g":"C1","s":["id"],"o":8,"p":[2,5,6,8,2,3,4,6,0,8,7,9,0,9,1,3,5,7,1,4]},{"g":"C1","s":["id"],"o":8,"p":[2,5,8,9,2,5,4,9,0,1,1,3,7,8,4,6,6,7,0,3]},{"g":"C1","s":["id"],"o":8,"p":[2,6,3,4,1,8,4,6,8,9,0,3,1,7,5,7,0,2,5,9]},{"g":"C1","s":["id"],"o":8,"p":[2,6,7,9,0,6,2,4,1,7,8,9,3,5,0,8,1,4,3,5]},{"g":"C1","s":["id"],"o":8,"p":[2,9,1,4,3,7,4,7,8,9,1,2,0,8,5,6,0,3,5,6]},{"g":"C1","s":["id"],"o":8,"p":[2,9,4,5,2,7,1,4,7,9,0,6,1,8,3,6,0,8,3,5]},{"g":"C1","s":["id"],"o":8,"p":[2,9,4,6,1,8,4,7,8,9,0,3,0,2,5,7,1,3,5,6]},{"g":"C1","s":["id"],"o":8,"p":[2,9,4,7,1,2,4,7,8,9,0,3,0,8,5,6,1,3,5,6]},{"g":"C1","s":["id"],"o":8,"p":[3,4,3,7,1,8,4,8,1,9,0,2,6,7,5,9,0,6,2,5]},{"g":"C1","s":["id"],"o":8,"p":[3,4,5,7,0,9,1,4,7,9,0,2,6,8,6,8,1,2,3,5]},{"g":"C1","s":["id"],"o":8,"p":[3,4,5,7,2,8,0,2,4,6,0,1,3,9,8,9,1,6,5,7]},{"g":"C1","s":["id"],"o":8,"p":[3,5,0,4,2,8,7,8,0,4,6,9,1,3,1,2,7,9,5,6]},{"g":"C1","s":["id"],"o":8,"p":[3,5,0,8,3,7,0,4,7,8,1,2,4,6,1,9,2,6,5,9]},{"g":"C1","s":["id"],"o":8,"p":[3,5,0,8,5,9,3,4,0,9,1,7,6,8,1,2,2,6,4,7]},{"g":"C1","s":["id"],"o":8,"p":[3,5,2,8,5,9,3,4,0,9,1,7,6,8,1,2,0,6,4,7]},{"g":"C1","s":["id"],"o":8,"p":[3,5,3,6,2,5,0,9,4,8,1,9,4,7,6,8,1,7,0,2]},{"g":"C1","s":["id"],"o":8,"p":[3,5,3,8,2,5,0,9,4,8,0,1,4,7,6,9,1,7,2,6]},{"g":"C1","s":["id"],"o":8,"p":[3,5,4,6,6,8,1,9,0,4,1,9,5,7,0,8,2,7,2,3]},{"g":"C1","s":["id"],"o":8,"p":[3,5,6,9,1,3,4,6,0,2,7,9,0,8,1,2,5,8,4,7]},{"g":"C1","s":["id"],"o":8,"p":[3,5,6,9,1,3,4,6,0,8,7,9,0,2,1,2,5,8,4,7]},{"g":"C1","s":["id"],"o":8,"p":[3,5,6,9,1,3,4,7,0,2,7,9,6,8,1,2,5,8,0,4]},{"g":"C1","s":["id"],"o":8,"p":[3,5,6,9,2,5,0,9,0,4,1,3,7,8,4,8,6,7,1,2]},{"g":"C1","s":["id"],"o":8,"p":[3,6,0,8,3,7,2,8,4,7,1,2,4,6,5,9,0,9,1,5]},{"g":"C1","s":["id"],"o":8,"p":[3,6,2,6,0,8,4,5,1,9,1,7,3,9,2,7,0,8,4,5]},{"g":"C1","s":["id"],"o":8,"p":[3,6,3,5,1,8,4,8,1,9,0,2,6,7,7,9,0,4,2,5]},{"g":"C1","s":["id"],"o":8,"p":[3,6,3,9,6,8,0,1,1,4,0,9,5,7,2,8,4,7,2,5]},{"g":"C1","s":["id"],"o":8,"p":[3,6,4,6,7,8,1,3,0,1,7,9,2,8,0,5,5,9,2,4]},{"g":"C1","s":["id"],"o":8,"p":[3,6,5,6,2,8,1,2,4,9,0,4,7,9,0,8,1,3,5,7]},{"g":"C1","s":["id"],"o":8,"p":[3,7,3,4,7,8,0,1,1,4,6,9,2,5,6,9,2,8,0,5]},{"g":"C1","s":["id"],"o":8,"p":[3,9,2,5,6,9,2,4,0,1,1,8,6,8,5,7,0,3,4,7]},{"g":"C1","s":["id"],"o":8,"p":[3,9,3,5,6,9,0,1,4,7,0,2,1,7,6,8,2,4,5,8]},{"g":"C1","s":["id"],"o":8,"p":[4,5,0,2,8,9,4,6,1,2,3,7,6,9,1,3,7,8,0,5]},{"g":"C1","s":["id"],"o":8,"p":[4,5,1,2,1,6,8,9,0,4,6,8,0,3,2,9,5,7,3,7]},{"g":"C1","s":["id"],"o":8,"p":[4,5,1,2,8,9,4,5,8,9,0,1,0,2,6,7,3,7,3,6]},{"g":"C1","s":["id"],"o":8,"p":[4,5,1,7,1,8,0,4,2,9,6,8,0,2,5,9,3,7,3,6]},{"g":"C1","s":["id"],"o":8,"p":[4,5,1,8,1,5,0,4,8,9,3,6,0,2,7,9,2,3,6,7]},{"g":"C1","s":["id"],"o":8,"p":[4,5,5,8,0,8,2,4,7,9,1,2,7,9,1,3,0,6,3,6]},{"g":"C1","s":["id"],"o":8,"p":[4,5,7,8,1,3,1,3,7,9,2,8,0,6,0,9,4,6,2,5]},{"g":"C1","s":["id"],"o":8,"p":[4,5,7,9,1,3,1,3,7,9,2,8,0,6,0,8,4,6,2,5]},{"g":"C1","s":["id"],"o":8,"p":[4,5,8,9,1,4,1,3,7,9,0,2,6,7,0,8,2,6,3,5]},{"g":"C1","s":["id"],"o":8,"p":[4,6,0,2,6,8,0,4,1,7,3,7,1,9,5,9,2,3,5,8]},{"g":"C1","s":["id"],"o":8,"p":[4,6,0,2,6,8,0,4,7,9,1,3,1,9,5,7,2,3,5,8]},{"g":"C1","s":["id"],"o":8,"p":[4,6,0,3,1,6,3,8,7,9,0,2,1,7,5,8,2,4,5,9]},{"g":"C1","s":["id"],"o":8,"p":[4,6,0,3,6,8,3,8,1,9,0,2,1,9,5,7,2,4,5,7]},{"g":"C1","s":["id"],"o":8,"p":[4,6,0,3,6,8,3,8,1,9,0,2,1,9,5,7,4,7,2,5]},{"g":"C1","s":["id"],"o":8,"p":[4,6,0,3,6,8,4,8,1,7,1,2,7,9,5,9,0,2,3,5]},{"g":"C1","s":["id"],"o":8,"p":[4,6,0,3,6,9,3,8,1,9,0,2,1,7,5,8,2,4,5,7]},{"g":"C1","s":["id"],"o":8,"p":[4,6,1,3,6,8,0,3,7,9,0,2,1,9,5,8,2,4,5,7]},{"g":"C1","s":["id"],"o":8,"p":[4,6,1,3,6,8,3,8,1,7,0,2,7,9,5,9,0,2,4,5]},{"g":"C1","s":["id"],"o":8,"p":[4,6,1,3,6,8,3,8,1,9,0,2,7,9,0,5,2,4,5,7]},{"g":"C1","s":["id"],"o":8,"p":[4,6,1,3,6,8,3,8,1,9,0,2,7,9,0,5,4,7,2,5]},{"g":"C1","s":["id"],"o":8,"p":[4,6,1,3,6,8,3,8,1,9,0,2,7,9,2,5,0,4,5,7]},{"g":"C1","s":["id"],"o":8,"p":[4,6,1,3,6,9,3,8,1,9,0,2,7,8,2,5,0,4,5,7]},{"g":"C1","s":["id"],"o":8,"p":[4,6,2,3,6,7,0,4,7,9,3,8,0,1,5,9,1,2,5,8]},{"g":"C1","s":["id"],"o":8,"p":[4,6,2,3,6,8,0,4,1,9,7,8,0,1,5,7,2,3,5,9]},{"g":"C1","s":["id"],"o":8,"p":[4,6,2,3,6,9,0,4,1,9,7,8,0,1,5,7,2,3,5,8]},{"g":"C1","s":["id"],"o":8,"p":[4,6,2,7,1,9,4,7,1,9,0,8,0,3,2,5,6,8,3,5]},{"g":"C1","s":["id"],"o":8,"p":[4,6,3,5,1,8,4,8,1,9,0,2,6,7,7,9,0,2,3,5]},{"g":"C1","s":["id"],"o":8,"p":[4,6,3,5,7,9,2,4,7,9,0,2,6,8,1,8,0,1,3,5]},{"g":"C1","s":["id"],"o":8,"p":[4,6,3,5,8,9,2,4,7,9,0,2,7,8,1,5,0,1,3,6]},{"g":"C1","s":["id"],"o":8,"p":[4,6,5,7,0,2,4,8,1,9,0,6,1,9,3,5,2,7,3,8]},{"g":"C1","s":["id"],"o":8,"p":[4,6,7,8,1,3,0,4,3,9,7,9,0,6,1,2,5,8,2,5]},{"g":"C1","s":["id"],"o":8,"p":[4,7,0,3,7,9,3,4,8,9,0,1,6,8,1,2,2,5,5,6]},{"g":"C1","s":["id"],"o":8,"p":[4,7,1,3,0,6,3,4,1,9,6,8,0,9,2,5,2,7,5,8]},{"g":"C1","s":["id"],"o":8,"p":[4,7,1,3,1,7,4,6,8,9,0,8,0,2,5,9,2,3,5,6]},{"g":"C1","s":["id"],"o":8,"p":[4,7,3,6,1,7,0,9,1,4,0,6,2,5,8,9,2,8,3,5]},{"g":"C1","s":["id"],"o":8,"p":[4,7,3,9,1,7,0,4,2,8,6,8,0,2,5,9,1,3,5,6]},{"g":"C1","s":["id"],"o":8,"p":[4,7,5,7,1,8,0,2,4,6,0,1,3,9,8,9,3,6,2,5]},{"g":"C1","s":["id"],"o":8,"p":[4,7,5,8,1,2,0,2,4,6,0,1,3,9,8,9,3,6,5,7]},{"g":"C1","s":["id"],"o":8,"p":[4,8,1,3,4,6,3,8,1,9,0,2,7,9,0,5,6,7,2,5]},{"g":"C1","s":["id"],"o":8,"p":[4,9,1,5,5,7,2,4,7,9,0,1,2,8,6,8,0,3,3,6]},{"g":"C1","s":["id"],"o":8,"p":[5,6,1,3,4,6,4,8,0,1,8,9,7,9,0,2,2,7,3,5]},{"g":"C1","s":["id"],"o":8,"p":[5,6,2,3,4,8,0,1,4,9,3,9,1,7,0,2,7,8,5,6]},{"g":"C1","s":["id"],"o":8,"p":[5,6,2,3,6,8,1,4,1,9,7,8,0,9,2,4,0,7,3,5]},{"g":"C1","s":["id"],"o":8,"p":[5,6,2,3,8,9,0,4,1,3,7,9,0,6,1,2,7,8,4,5]},{"g":"C1","s":["id"],"o":8,"p":[5,6,2,9,1,5,4,6,0,1,7,9,0,8,2,3,7,8,3,4]},{"g":"C1","s":["id"],"o":8,"p":[5,6,2,9,3,6,1,7,4,9,4,8,0,1,0,2,7,8,3,5]},{"g":"C1","s":["id"],"o":8,"p":[5,6,3,9,4,6,1,8,1,4,2,9,5,7,0,2,7,8,0,3]},{"g":"C1","s":["id"],"o":8,"p":[5,6,7,9,1,2,2,4,0,8,7,9,0,8,1,3,3,5,4,6]},{"g":"C1","s":["id"],"o":8,"p":[5,7,0,3,7,9,3,4,0,8,1,9,6,8,1,2,2,5,4,6]},{"g":"C1","s":["id"],"o":8,"p":[5,7,1,4,0,9,4,7,0,2,8,9,6,8,1,2,3,5,3,6]},{"g":"C1","s":["id"],"o":8,"p":[5,7,2,5,0,2,6,8,0,4,8,9,1,3,1,9,4,7,3,6]},{"g":"C1","s":["id"],"o":8,"p":[5,7,2,8,3,5,0,3,0,8,1,9,6,9,1,4,6,7,2,4]},{"g":"C1","s":["id"],"o":8,"p":[5,7,3,8,0,3,8,9,0,4,1,9,4,6,1,2,5,7,2,6]},{"g":"C1","s":["id"],"o":8,"p":[5,7,3,9,0,4,7,8,0,4,8,9,1,6,1,2,5,6,2,3]},{"g":"C1","s":["id"],"o":8,"p":[5,7,3,9,0,6,1,8,1,4,4,8,0,6,2,9,5,7,2,3]},{"g":"C1","s":["id"],"o":8,"p":[5,8,1,3,7,9,4,6,0,2,1,2,8,9,5,7,0,3,4,6]},{"g":"C1","s":["id"],"o":8,"p":[5,8,1,5,1,7,4,6,0,2,6,9,2,8,0,9,3,7,3,4]},{"g":"C1","s":["id"],"o":8,"p":[5,8,2,3,5,7,0,4,7,8,0,1,4,6,1,9,2,3,6,9]},{"g":"C1","s":["id"],"o":8,"p":[5,9,1,4,1,7,0,4,0,2,6,8,2,8,5,9,3,7,3,6]},{"g":"C1","s":["id"],"o":8,"p":[5,9,1,4,2,7,4,7,0,2,3,9,0,8,1,6,3,5,6,8]},{"g":"C1","s":["id"],"o":8,"p":[5,9,4,7,1,7,0,4,2,8,8,9,0,1,3,6,2,3,5,6]},{"g":"C1","s":["id"],"o":8,"p":[6,7,1,2,4,6,1,9,0,4,8,9,5,8,0,3,5,7,2,3]},{"g":"C1","s":["id"],"o":8,"p":[6,7,2,4,7,9,1,2,0,4,3,9,0,5,3,8,5,8,1,6]},{"g":"C1","s":["id"],"o":8,"p":[7,8,0,3,1,4,1,4,8,9,0,6,2,9,5,7,2,3,5,6]},{"g":"C1","s":["id"],"o":8,"p":[7,8,3,4,3,5,8,9,0,4,1,9,0,6,2,6,5,7,1,2]},{"g":"C1","s":["id"],"o":8,"p":[7,9,1,4,2,3,4,7,0,8,1,3,0,9,5,6,2,5,6,8]},{"g":"C1","s":["id"],"o":8,"p":[7,9,2,5,0,2,4,5,1,7,0,1,8,9,3,6,6,8,3,4]},{"g":"C1","s":["id"],"o":8,"p":[8,9,1,4,1,9,3,4,0,6,0,6,2,8,2,5,5,7,3,7]},{"g":"C1","s":["id"],"o":8,"p":[8,9,1,5,0,4,0,4,7,9,6,8,1,2,3,5,2,7,3,6]}]}};
+
+const SYMMETRY_META = {
+  "D4": { short: "D4", name: "Полная симметрия квадрата", aut: 8, orbit: 1, desc: "Все 8 поворотов и отражений оставляют кристалл на месте (орбита ×1)." },
+  "C4": { short: "C4", name: "Поворотная 90°", aut: 4, orbit: 2, desc: "Не меняется при поворотах на 90°, 180° и 270°, но меняется при отражении (орбита ×2)." },
+  "D2-axis": { short: "D2-оси", name: "Осевые отражения + 180°", aut: 4, orbit: 2, desc: "Симметричен относительно вертикальной и горизонтальной осей и поворота на 180° (орбита ×2)." },
+  "D2-diag": { short: "D2-диаг", name: "Обе диагонали + 180°", aut: 4, orbit: 2, desc: "Симметричен относительно обеих главных диагоналей и поворота на 180° (орбита ×2)." },
+  "C2": { short: "C2", name: "Центральная 180°", aut: 2, orbit: 4, desc: "Совпадает с собой при повороте на 180° вокруг центра доски (орбита ×4)." },
+  "D1-axis": { short: "D1-ось", name: "Осевое отражение", aut: 2, orbit: 4, desc: "Имеет одну ось симметрии — вертикальную или горизонтальную (орбита ×4)." },
+  "D1-diag": { short: "D1-диаг", name: "Диагональное отражение", aut: 2, orbit: 4, desc: "Имеет одну ось симметрии вдоль диагонали квадрата (орбита ×4)." },
+  "C1": { short: "C1", name: "Асимметричный", aut: 1, orbit: 8, desc: "Нет нетривиальных симметрий — все 8 поворотов и отражений дают разные картинки (орбита ×8)." }
+};
+
+const D4_OP_NAMES = {
+  id: "Тождественное (исходное)",
+  rot90: "Поворот на 90°",
+  rot180: "Поворот на 180°",
+  rot270: "Поворот на 270°",
+  flipX: "Отражение по вертикали (↔)",
+  flipY: "Отражение по горизонтали (↕)",
+  diag: "Отражение по главной диагонали (↘)",
+  anti: "Отражение по побочной диагонали (↗)"
+};
+
+// ==================== MODULE 2: GEOMETRY & SYMMETRY ENGINE ====================
+const GeometryEngine = (() => {
+  function gcd(a, b) {
+    a = Math.abs(a); b = Math.abs(b);
+    while (b !== 0) { const t = a % b; a = b; b = t; }
+    return a;
+  }
+  function decodePoints(flat, n) {
+    const pts = [];
+    for (let x = 0; x < n; x++) {
+      pts.push([x, flat[2 * x]]);
+      pts.push([x, flat[2 * x + 1]]);
+    }
+    return pts;
+  }
+  function transformPoint(x, y, n, op) {
+    const N = n - 1;
+    switch (op) {
+      case "id": return [x, y];
+      case "rot90": return [N - y, x];
+      case "rot180": return [N - x, N - y];
+      case "rot270": return [y, N - x];
+      case "flipX": return [N - x, y];
+      case "flipY": return [x, N - y];
+      case "diag": return [y, x];
+      case "anti": return [N - y, N - x];
+      default: return [x, y];
+    }
+  }
+  function applyD4(pts, n, op) {
+    return pts.map(p => transformPoint(p[0], p[1], n, op));
+  }
+  function sortKey(pts) {
+    return pts.slice().sort((a, b) => (a[0] - b[0]) || (a[1] - b[1])).map(p => p[0] + "," + p[1]).join(";");
+  }
+  const ALL_OPS = ["id", "rot90", "rot180", "rot270", "flipX", "flipY", "diag", "anti"];
+  function canonicalKey(pts, n) {
+    let best = null;
+    for (const op of ALL_OPS) {
+      const k = sortKey(applyD4(pts, n, op));
+      if (best === null || k < best) best = k;
+    }
+    return best;
+  }
+  const canonicalIndex = {};
+  for (let n = 3; n <= 10; n++) {
+    const map = new Map();
+    FLAMMENKAMP_DATA[String(n)].crystals.forEach((c, idx) => {
+      map.set(canonicalKey(decodePoints(c.p, n), n), idx);
+    });
+    canonicalIndex[n] = map;
+  }
+  function identifyCrystal(pts, n) {
+    if (pts.length !== 2 * n) return null;
+    const idx = canonicalIndex[n].get(canonicalKey(pts, n));
+    if (idx === undefined) return null;
+    return { index: idx, number: idx + 1, crystal: FLAMMENKAMP_DATA[String(n)].crystals[idx] };
+  }
+  function computeBlocked(pts, n) {
+    const blocked = new Map();
+    const placedSet = new Set(pts.map(p => p[0] + "," + p[1]));
+    const uniqueLines = new Map();
+    for (let i = 0; i < pts.length; i++) {
+      const x1 = pts[i][0], y1 = pts[i][1];
+      for (let j = i + 1; j < pts.length; j++) {
+        const x2 = pts[j][0], y2 = pts[j][1];
+        const dx = x2 - x1, dy = y2 - y1;
+        const g = gcd(dx, dy);
+        let sx = dx / g, sy = dy / g;
+        if (sx < 0 || (sx === 0 && sy < 0)) { sx = -sx; sy = -sy; }
+        let ax = x1, ay = y1;
+        while (ax - sx >= 0 && ax - sx < n && ay - sy >= 0 && ay - sy < n) { ax -= sx; ay -= sy; }
+        let cx = ax, cy = ay, bx = ax, by = ay;
+        const linePts = [];
+        while (cx >= 0 && cx < n && cy >= 0 && cy < n) {
+          linePts.push([cx, cy]); bx = cx; by = cy; cx += sx; cy += sy;
+        }
+        const seg = [ax, ay, bx, by];
+        const lkey = seg.join(",");
+        if (!uniqueLines.has(lkey)) uniqueLines.set(lkey, seg);
+        for (const lp of linePts) {
+          const cellKey = lp[0] + "," + lp[1];
+          if (placedSet.has(cellKey)) continue;
+          if (!blocked.has(cellKey)) blocked.set(cellKey, []);
+          blocked.get(cellKey).push({ p1: [x1, y1], p2: [x2, y2], seg: seg });
+        }
+      }
+    }
+    return { blocked: blocked, lines: Array.from(uniqueLines.values()) };
+  }
+  function renderCrystalSVG(pts, n, opts) {
+    opts = opts || {};
+    const showAxes = Boolean(opts.showAxes);
+    const pad = showAxes ? 24 : 10;
+    const cell = 32;
+    const gridSize = n * cell;
+    const total = gridSize + pad * 2;
+    const r = Math.max(7, Math.min(11.5, cell * 0.34));
+    const out = [];
+    out.push("<svg viewBox=\"0 0 " + total + " " + total + "\" width=\"100%\" height=\"100%\" xmlns=\"http://www.w3.org/2000/svg\">");
+    out.push("<rect x=\"" + pad + "\" y=\"" + pad + "\" width=\"" + gridSize + "\" height=\"" + gridSize + "\" rx=\"6\" fill=\"#fcfaf6\" stroke=\"#d4c9b8\" stroke-width=\"1.5\"/>");
+    for (let y = 0; y < n; y++) {
+      for (let x = 0; x < n; x++) {
+        if ((x + y) % 2 === 1) {
+          out.push("<rect x=\"" + (pad + x * cell) + "\" y=\"" + (pad + y * cell) + "\" width=\"" + cell + "\" height=\"" + cell + "\" fill=\"#f5f0e6\"/>");
+        }
+      }
+    }
+    for (let i = 1; i < n; i++) {
+      const pos = pad + i * cell;
+      out.push("<line x1=\"" + pos + "\" y1=\"" + pad + "\" x2=\"" + pos + "\" y2=\"" + (pad + gridSize) + "\" stroke=\"#e6dfd3\" stroke-width=\"1\"/>");
+      out.push("<line x1=\"" + pad + "\" y1=\"" + pos + "\" x2=\"" + (pad + gridSize) + "\" y2=\"" + pos + "\" stroke=\"#e6dfd3\" stroke-width=\"1\"/>");
+    }
+    if (showAxes) {
+      for (let i = 0; i < n; i++) {
+        const c = pad + i * cell + cell / 2;
+        out.push("<text x=\"" + c + "\" y=\"" + (pad - 7) + "\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#64748b\">" + (i + 1) + "</text>");
+        out.push("<text x=\"" + (pad - 9) + "\" y=\"" + (c + 4) + "\" text-anchor=\"end\" font-size=\"11\" font-weight=\"700\" fill=\"#64748b\">" + (i + 1) + "</text>");
+      }
+    }
+    for (const p of pts) {
+      const cx = pad + p[0] * cell + cell / 2;
+      const cy = pad + p[1] * cell + cell / 2;
+      const top = cx + "," + (cy - r);
+      const right = (cx + r * 0.88) + "," + cy;
+      const bottom = cx + "," + (cy + r);
+      const left = (cx - r * 0.88) + "," + cy;
+      out.push("<polygon points=\"" + top + " " + right + " " + bottom + " " + left + "\" fill=\"#4f46e5\" stroke=\"#312e81\" stroke-width=\"1.3\"/>");
+      out.push("<polygon points=\"" + top + " " + right + " " + cx + "," + (cy - r * 0.1) + "\" fill=\"#93c5fd\" fill-opacity=\"0.85\"/>");
+      out.push("<circle cx=\"" + (cx - r * 0.22) + "\" cy=\"" + (cy - r * 0.22) + "\" r=\"" + (r * 0.16) + "\" fill=\"#ffffff\" fill-opacity=\"0.9\"/>");
+    }
+    out.push("</svg>");
+    return out.join("");
+  }
+  return { gcd, decodePoints, applyD4, sortKey, canonicalKey, identifyCrystal, computeBlocked, renderCrystalSVG };
+})();
+
+// ==================== STORAGE HELPER (DISCOVERED CRYSTALS) ====================
+const DiscoveryStore = (() => {
+  const KEY = "pure_crystals_discovered_v1";
+  let state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (_) { state = {}; }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (_) {} }
+  function getFound(n) { return Array.isArray(state[String(n)]) ? state[String(n)] : []; }
+  function isSolved(n) { return getFound(n).length > 0; }
+  function record(n, crystalIndex) {
+    const key = String(n);
+    if (!Array.isArray(state[key])) state[key] = [];
+    const isNew = !state[key].includes(crystalIndex);
+    if (isNew) { state[key].push(crystalIndex); state[key].sort((a, b) => a - b); save(); }
+    return isNew;
+  }
+  return { getFound, isSolved, record };
+})();
+
+// ==================== MODULE 3: MODE 1 — FLAMMENKAMP MAP ====================
+const MapMode = (() => {
+  let currentN = 5;
+  let currentFilter = "ALL";
+  let inspN = 5;
+  let inspOriginalPts = [];
+  let inspCurrentPts = [];
+
+  const nSelectorEl = document.getElementById("map-n-selector");
+  const statsEl = document.getElementById("map-stats");
+  const legendEl = document.getElementById("map-sym-legend");
+  const filterEl = document.getElementById("map-filter-bar");
+  const galleryEl = document.getElementById("map-gallery");
+  const modalEl = document.getElementById("inspector-modal");
+  const inspTitleEl = document.getElementById("inspector-title");
+  const inspSubEl = document.getElementById("inspector-subtitle");
+  const inspSvgWrap = document.getElementById("inspector-svg-wrap");
+  const inspMatchWrap = document.getElementById("inspector-match-wrap");
+  const inspSymInfo = document.getElementById("inspector-symmetry-info");
+  const inspCoords = document.getElementById("inspector-coords");
+
+  function renderLegend() {
+    const order = ["D4", "C4", "D2-axis", "D2-diag", "C2", "D1-axis", "D1-diag", "C1"];
+    legendEl.innerHTML = order.map(code => {
+      const m = SYMMETRY_META[code];
+      return "<div class=\"sym-legend-item\"><span class=\"sym-badge sym-" + code + "\">" + m.short + "</span><span><strong>" + m.name + "</strong>: " + m.desc + "</span></div>";
+    }).join("");
+  }
+
+  function renderNSelector() {
+    let html = "<span class=\"n-label\">Размер n:</span>";
+    for (let n = 3; n <= 10; n++) {
+      html += "<button class=\"n-btn " + (n === currentN ? "active" : "") + "\" data-n=\"" + n + "\">" + n + "</button>";
+    }
+    nSelectorEl.innerHTML = html;
+    nSelectorEl.querySelectorAll(".n-btn").forEach(btn => {
+      btn.addEventListener("click", () => { currentN = Number(btn.dataset.n); currentFilter = "ALL"; render(); });
+    });
+  }
+
+  function renderStats() {
+    const entry = FLAMMENKAMP_DATA[String(currentN)];
+    const foundCount = DiscoveryStore.getFound(currentN).length;
+    statsEl.innerHTML =
+      "<div class=\"stat-box\"><div class=\"stat-label\">Доска и цель</div><div class=\"stat-value\">" + currentN + " × " + currentN + " → " + (2 * currentN) + "</div><div class=\"stat-sub\">ровно 2n точек, T = 0</div></div>" +
+      "<div class=\"stat-box\"><div class=\"stat-label\">Уникальных кристаллов</div><div class=\"stat-value\">" + entry.unique + "</div><div class=\"stat-sub\">с точностью до симметрий D4</div></div>" +
+      "<div class=\"stat-box\"><div class=\"stat-label\">Всего полных решений</div><div class=\"stat-value\">" + entry.total.toLocaleString("ru-RU") + "</div><div class=\"stat-sub\">сумма орбит ∑ 8/|Aut|</div></div>" +
+      "<div class=\"stat-box\"><div class=\"stat-label\">Открыто в игре</div><div class=\"stat-value\">" + foundCount + " / " + entry.unique + "</div><div class=\"stat-sub\">" + (foundCount === entry.unique ? "Вся коллекция собрана!" : "собираются в Режиме 2") + "</div></div>";
+  }
+
+  function renderFilters() {
+    const list = FLAMMENKAMP_DATA[String(currentN)].crystals;
+    const counts = {};
+    list.forEach(c => { counts[c.g] = (counts[c.g] || 0) + 1; });
+    const order = ["D4", "C4", "D2-axis", "D2-diag", "C2", "D1-axis", "D1-diag", "C1"];
+    let html = "<button class=\"filter-pill " + (currentFilter === "ALL" ? "active" : "") + "\" data-filter=\"ALL\">Все <span class=\"pill-count\">" + list.length + "</span></button>";
+    for (const g of order) {
+      if (!counts[g]) continue;
+      const meta = SYMMETRY_META[g];
+      html += "<button class=\"filter-pill " + (currentFilter === g ? "active" : "") + "\" data-filter=\"" + g + "\">" + meta.short + " <span class=\"pill-count\">" + counts[g] + "</span></button>";
+    }
+    filterEl.innerHTML = html;
+    filterEl.querySelectorAll(".filter-pill").forEach(btn => {
+      btn.addEventListener("click", () => { currentFilter = btn.dataset.filter; renderFilters(); renderGallery(); });
+    });
+  }
+
+  function renderGallery() {
+    const list = FLAMMENKAMP_DATA[String(currentN)].crystals;
+    const foundSet = new Set(DiscoveryStore.getFound(currentN));
+    const cards = [];
+    list.forEach((c, idx) => {
+      if (currentFilter !== "ALL" && c.g !== currentFilter) return;
+      const pts = GeometryEngine.decodePoints(c.p, currentN);
+      const meta = SYMMETRY_META[c.g];
+      const isFound = foundSet.has(idx);
+      cards.push(
+        "<article class=\"crystal-card " + (isFound ? "discovered" : "") + "\" data-idx=\"" + idx + "\" tabindex=\"0\" role=\"button\" aria-label=\"Кристалл #" + (idx + 1) + ", группа " + meta.short + "\">" +
+          "<div class=\"crystal-card-head\"><span class=\"crystal-num\">#" + (idx + 1) + (isFound ? " ✓" : "") + "</span><span class=\"crystal-orbit\" title=\"Число различных положений на доске\">×" + c.o + "</span></div>" +
+          "<div class=\"crystal-svg-wrap\">" + GeometryEngine.renderCrystalSVG(pts, currentN) + "</div>" +
+          "<div class=\"crystal-card-foot\"><span class=\"sym-badge sym-" + c.g + "\">" + meta.short + "</span><span style=\"font-size:0.74rem;color:var(--muted);\">|Aut|=" + meta.aut + "</span></div>" +
+        "</article>"
+      );
+    });
+    galleryEl.innerHTML = cards.join("");
+    galleryEl.querySelectorAll(".crystal-card").forEach(card => {
+      const open = () => openInspector(currentN, Number(card.dataset.idx));
+      card.addEventListener("click", open);
+      card.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+    });
+  }
+
+  function openInspector(n, idx) {
+    const c = FLAMMENKAMP_DATA[String(n)].crystals[idx];
+    const meta = SYMMETRY_META[c.g];
+    inspN = n;
+    inspOriginalPts = GeometryEngine.decodePoints(c.p, n);
+    inspCurrentPts = inspOriginalPts.map(p => [p[0], p[1]]);
+    inspTitleEl.textContent = "Чистый кристалл #" + (idx + 1) + " (доска " + n + "×" + n + ", " + (2 * n) + " точек)";
+    inspSubEl.innerHTML = "<span class=\"sym-badge sym-" + c.g + "\">" + meta.short + " — " + meta.name + "</span> · Орбита: ×" + c.o;
+    const stabList = c.s.map(op => "<li>" + (D4_OP_NAMES[op] || op) + "</li>").join("");
+    inspSymInfo.innerHTML = "<p style=\"margin:0 0 8px;\">" + meta.desc + "</p><div style=\"font-weight:700;margin-bottom:4px;\">Стабилизатор (симметрии, оставляющие кристалл неизменным, " + c.s.length + " из 8):</div><ul style=\"margin:0;padding-left:18px;\">" + stabList + "</ul>";
+    updateInspectorView();
+    modalEl.classList.add("open");
+  }
+
+  function updateInspectorView() {
+    inspSvgWrap.innerHTML = GeometryEngine.renderCrystalSVG(inspCurrentPts, inspN, { showAxes: true });
+    const same = GeometryEngine.sortKey(inspCurrentPts) === GeometryEngine.sortKey(inspOriginalPts);
+    inspMatchWrap.innerHTML = same
+      ? "<span class=\"match-pill same\">✓ Совпадает с исходным положением!</span>"
+      : "<span class=\"match-pill diff\">↻ Другое положение из той же D4-орбиты</span>";
+    const sorted = inspCurrentPts.slice().sort((a, b) => (a[0] - b[0]) || (a[1] - b[1]));
+    inspCoords.textContent = sorted.map(p => "(" + (p[0] + 1) + ", " + (p[1] + 1) + ")").join("  ");
+  }
+
+  function closeInspector() { modalEl.classList.remove("open"); }
+  document.getElementById("inspector-close").addEventListener("click", closeInspector);
+  modalEl.addEventListener("click", e => { if (e.target === modalEl) closeInspector(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && modalEl.classList.contains("open")) closeInspector(); });
+  document.getElementById("insp-rot90").addEventListener("click", () => { inspCurrentPts = GeometryEngine.applyD4(inspCurrentPts, inspN, "rot90"); updateInspectorView(); });
+  document.getElementById("insp-flipx").addEventListener("click", () => { inspCurrentPts = GeometryEngine.applyD4(inspCurrentPts, inspN, "flipX"); updateInspectorView(); });
+  document.getElementById("insp-flipy").addEventListener("click", () => { inspCurrentPts = GeometryEngine.applyD4(inspCurrentPts, inspN, "flipY"); updateInspectorView(); });
+  document.getElementById("insp-reset").addEventListener("click", () => { inspCurrentPts = inspOriginalPts.map(p => [p[0], p[1]]); updateInspectorView(); });
+
+  function render() { renderNSelector(); renderStats(); renderFilters(); renderGallery(); }
+  renderLegend();
+  return { render };
+})();
+
+// ==================== CONFETTI ENGINE (PURE JS) ====================
+const Confetti = (() => {
+  const canvas = document.getElementById("confetti-canvas");
+  const ctx = canvas.getContext("2d");
+  let particles = [];
+  let animId = null;
+  function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+  window.addEventListener("resize", resize);
+  resize();
+  function burst() {
+    const colors = ["#4f46e5", "#0ea5e9", "#10b981", "#f59e0b", "#ec4899", "#8b5cf6"];
+    const cx = canvas.width / 2, cy = canvas.height * 0.35;
+    for (let i = 0; i < 110; i++) {
+      const angle = Math.random() * Math.PI * 2, speed = 3 + Math.random() * 9;
+      particles.push({
+        x: cx + (Math.random() - 0.5) * 120, y: cy + (Math.random() - 0.5) * 40,
+        vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed - 4,
+        size: 5 + Math.random() * 6, color: colors[i % colors.length],
+        rot: Math.random() * Math.PI * 2, vrot: (Math.random() - 0.5) * 0.25, life: 1
+      });
+    }
+    if (!animId) loop();
+  }
+  function loop() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles = particles.filter(p => p.life > 0.02);
+    for (const p of particles) {
+      p.x += p.vx; p.y += p.vy; p.vy += 0.22; p.vx *= 0.99; p.rot += p.vrot; p.life -= 0.012;
+      ctx.save(); ctx.globalAlpha = Math.max(0, p.life); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+      ctx.fillStyle = p.color; ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65); ctx.restore();
+    }
+    if (particles.length > 0) { animId = requestAnimationFrame(loop); }
+    else { ctx.clearRect(0, 0, canvas.width, canvas.height); animId = null; }
+  }
+  return { burst };
+})();
+
+// ==================== MODULE 4: MODE 2 — PURE CRYSTAL GAME (SPOILER-FREE) ====================
+const GameMode = (() => {
+  let n = 5;
+  let placed = [];
+  let history = [];
+  let showAllLines = false;
+  let hoveredBlocked = null;
+  let wonCurrentBoard = false;
+
+  const nSelectorEl = document.getElementById("game-n-selector");
+  const boardWrap = document.getElementById("game-board-wrap");
+  const hoverInfoEl = document.getElementById("game-hover-info");
+  const progressLabel = document.getElementById("game-progress-label");
+  const freeLabel = document.getElementById("game-free-label");
+  const progressFill = document.getElementById("game-progress-fill");
+  const btnUndo = document.getElementById("btn-undo");
+  const btnReset = document.getElementById("btn-reset");
+  const toggleLines = document.getElementById("toggle-all-lines");
+  const victoryEl = document.getElementById("game-victory");
+  const victoryText = document.getElementById("game-victory-text");
+  const btnPlayAnother = document.getElementById("btn-play-another");
+  const btnNextLevel = document.getElementById("btn-next-level");
+  const collectionTitle = document.getElementById("game-collection-title");
+  const collectionStickers = document.getElementById("game-collection-stickers");
+
+  function setLevel(newN) {
+    n = newN; placed = []; history = []; hoveredBlocked = null; wonCurrentBoard = false;
+    victoryEl.classList.remove("show");
+    renderAll();
+  }
+
+  function renderNSelector() {
+    let html = "<span class=\"n-label\">Уровень n:</span>";
+    for (let k = 3; k <= 10; k++) {
+      const solved = DiscoveryStore.isSolved(k);
+      html += "<button class=\"n-btn " + (k === n ? "active" : "") + "\" data-n=\"" + k + "\">" + k + (solved ? "<span class=\"n-check\" title=\"Уровень пройден!\">✓</span>" : "") + "</button>";
+    }
+    nSelectorEl.innerHTML = html;
+    nSelectorEl.querySelectorAll(".n-btn").forEach(btn => {
+      btn.addEventListener("click", () => setLevel(Number(btn.dataset.n)));
+    });
+  }
+
+  function renderCollection() {
+    const totalUnique = FLAMMENKAMP_DATA[String(n)].unique;
+    const found = DiscoveryStore.getFound(n);
+    const foundSet = new Set(found);
+    collectionTitle.textContent = "Открыто кристаллов для n = " + n + ": " + found.length + " из " + totalUnique;
+    const maxShow = Math.min(totalUnique, 30);
+    let html = "";
+    for (let i = 0; i < maxShow; i++) {
+      const isF = foundSet.has(i);
+      html += "<span class=\"sticker " + (isF ? "found" : "") + "\" title=\"" + (isF ? "Кристалл #" + (i + 1) + " открыт" : "Кристалл #" + (i + 1) + " ещё не открыт") + "\">" + (isF ? "★" : (i + 1)) + "</span>";
+    }
+    if (totalUnique > maxShow) {
+      const extraFound = found.filter(i => i >= maxShow).length;
+      html += "<span style=\"font-size:0.78rem;color:var(--muted);align-self:center;margin-left:4px;\">+ ещё " + (totalUnique - maxShow) + " (открыто: " + extraFound + ")</span>";
+    }
+    collectionStickers.innerHTML = html;
+  }
+
+  function handleCellClick(x, y, blockedMap) {
+    const idx = placed.findIndex(p => p[0] === x && p[1] === y);
+    if (idx !== -1) {
+      history.push(placed.map(p => [p[0], p[1]]));
+      placed.splice(idx, 1);
+      wonCurrentBoard = false;
+      victoryEl.classList.remove("show");
+      hoveredBlocked = null;
+      renderBoardAndStatus();
+      return;
+    }
+    if (blockedMap.has(x + "," + y)) return;
+    history.push(placed.map(p => [p[0], p[1]]));
+    placed.push([x, y]);
+    hoveredBlocked = null;
+    renderBoardAndStatus();
+    if (placed.length === 2 * n && !wonCurrentBoard) {
+      wonCurrentBoard = true;
+      onVictory();
+    }
+  }
+
+  function onVictory() {
+    Confetti.burst();
+    const match = GeometryEngine.identifyCrystal(placed, n);
+    if (match) {
+      const isNew = DiscoveryStore.record(n, match.index);
+      const meta = SYMMETRY_META[match.crystal.g];
+      const badgeText = isNew ? "🌟 Новая находка в коллекции!" : "✨ Этот кристалл уже есть в твоей коллекции (возможно, в другом повороте).";
+      victoryText.innerHTML =
+        "Ты собрал(а) <strong>чистый кристалл #" + match.number + "</strong> для <em>n = " + n + "</em> (" + (2 * n) + " точек, 0 троек на одной прямой)!<br>" +
+        "Группа симметрий: <span class=\"sym-badge sym-" + match.crystal.g + "\">" + meta.short + " — " + meta.name + "</span> (орбита ×" + match.crystal.o + ").<br>" +
+        badgeText;
+    } else {
+      victoryText.textContent = "Ты собрал(а) чистый кристалл на " + (2 * n) + " точек для доски " + n + "×" + n + "!";
+    }
+    btnNextLevel.style.display = n < 10 ? "inline-flex" : "none";
+    victoryEl.classList.add("show");
+    renderNSelector();
+    renderCollection();
+  }
+
+  function updateHoverUI(freeCount) {
+    hoverInfoEl.className = "hover-info";
+    if (hoveredBlocked) {
+      const x = hoveredBlocked.x, y = hoveredBlocked.y, reasons = hoveredBlocked.reasons;
+      const r0 = reasons[0];
+      const extra = reasons.length > 1 ? " (и ещё " + (reasons.length - 1) + ")" : "";
+      hoverInfoEl.classList.add("blocked-msg");
+      hoverInfoEl.textContent = "⛔ Клетка (" + (x + 1) + ", " + (y + 1) + ") закрыта: на одной прямой с (" + (r0.p1[0] + 1) + ", " + (r0.p1[1] + 1) + ") и (" + (r0.p2[0] + 1) + ", " + (r0.p2[1] + 1) + ")" + extra;
+      return;
+    }
+    if (placed.length < 2 * n && freeCount === 0) {
+      hoverInfoEl.classList.add("deadend-msg");
+      hoverInfoEl.textContent = "Свободных клеток не осталось (поставлено " + placed.length + " из " + (2 * n) + "). Попробуй отменить 1–2 хода или переставить кристаллы!";
+      return;
+    }
+    hoverInfoEl.textContent = "Нажми на свободную клетку, чтобы поставить кристалл, или на кристалл, чтобы убрать его.";
+  }
+
+  function renderBoardAndStatus() {
+    const res = GeometryEngine.computeBlocked(placed, n);
+    const blocked = res.blocked, lines = res.lines;
+    const placedSet = new Set(placed.map(p => p[0] + "," + p[1]));
+    const freeCount = n * n - placed.length - blocked.size;
+
+    progressLabel.textContent = "Поставлено: " + placed.length + " / " + (2 * n);
+    freeLabel.textContent = "Свободных клеток: " + freeCount;
+    progressFill.style.width = Math.min(100, (placed.length / (2 * n)) * 100) + "%";
+    btnUndo.disabled = history.length === 0;
+    btnReset.disabled = placed.length === 0;
+
+    const pad = 28, cell = 48, gridSize = n * cell, total = gridSize + pad * 2, r = cell * 0.34;
+    const out = [];
+    out.push("<svg id=\"game-svg\" viewBox=\"0 0 " + total + " " + total + "\" width=\"100%\" height=\"100%\" xmlns=\"http://www.w3.org/2000/svg\">");
+    out.push("<defs><pattern id=\"hatch\" width=\"8\" height=\"8\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"8\" stroke=\"#e2d9cb\" stroke-width=\"2\"/></pattern></defs>");
+    out.push("<rect x=\"" + pad + "\" y=\"" + pad + "\" width=\"" + gridSize + "\" height=\"" + gridSize + "\" rx=\"8\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"2\"/>");
+    for (let i = 0; i < n; i++) {
+      const c = pad + i * cell + cell / 2;
+      out.push("<text x=\"" + c + "\" y=\"" + (pad - 9) + "\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#64748b\">" + (i + 1) + "</text>");
+      out.push("<text x=\"" + (pad - 10) + "\" y=\"" + (c + 5) + "\" text-anchor=\"end\" font-size=\"13\" font-weight=\"700\" fill=\"#64748b\">" + (i + 1) + "</text>");
+    }
+    for (let y = 0; y < n; y++) {
+      for (let x = 0; x < n; x++) {
+        const key = x + "," + y;
+        const isBlocked = blocked.has(key);
+        const rx = pad + x * cell, ry = pad + y * cell;
+        const cx = rx + cell / 2, cy = ry + cell / 2;
+        const fill = isBlocked ? "#f3efe8" : ((x + y) % 2 === 1 ? "#faf7f2" : "#ffffff");
+        out.push("<rect x=\"" + rx + "\" y=\"" + ry + "\" width=\"" + cell + "\" height=\"" + cell + "\" fill=\"" + fill + "\" stroke=\"#e5ded3\" stroke-width=\"1\"/>");
+        if (isBlocked) {
+          const d = cell * 0.16;
+          out.push("<rect x=\"" + rx + "\" y=\"" + ry + "\" width=\"" + cell + "\" height=\"" + cell + "\" fill=\"url(#hatch)\" opacity=\"0.75\"/>");
+          out.push("<line x1=\"" + (cx - d) + "\" y1=\"" + (cy - d) + "\" x2=\"" + (cx + d) + "\" y2=\"" + (cy + d) + "\" stroke=\"#cbd5e1\" stroke-width=\"2.2\" stroke-linecap=\"round\"/>");
+          out.push("<line x1=\"" + (cx + d) + "\" y1=\"" + (cy - d) + "\" x2=\"" + (cx - d) + "\" y2=\"" + (cy + d) + "\" stroke=\"#cbd5e1\" stroke-width=\"2.2\" stroke-linecap=\"round\"/>");
+        }
+      }
+    }
+    if (showAllLines) {
+      for (const seg of lines) {
+        const x1 = pad + seg[0] * cell + cell / 2, y1 = pad + seg[1] * cell + cell / 2;
+        const x2 = pad + seg[2] * cell + cell / 2, y2 = pad + seg[3] * cell + cell / 2;
+        out.push("<line x1=\"" + x1 + "\" y1=\"" + y1 + "\" x2=\"" + x2 + "\" y2=\"" + y2 + "\" stroke=\"#6366f1\" stroke-opacity=\"0.28\" stroke-width=\"2.2\" stroke-linecap=\"round\" pointer-events=\"none\"/>");
+      }
+    }
+    out.push("<g id=\"hover-line-layer\" pointer-events=\"none\"></g>");
+    for (const p of placed) {
+      const cx = pad + p[0] * cell + cell / 2, cy = pad + p[1] * cell + cell / 2;
+      const top = cx + "," + (cy - r), right = (cx + r * 0.88) + "," + cy, bottom = cx + "," + (cy + r), left = (cx - r * 0.88) + "," + cy;
+      out.push("<g pointer-events=\"none\">");
+      out.push("<circle cx=\"" + cx + "\" cy=\"" + cy + "\" r=\"" + (r * 1.15) + "\" fill=\"#6366f1\" fill-opacity=\"0.14\"/>");
+      out.push("<polygon points=\"" + top + " " + right + " " + bottom + " " + left + "\" fill=\"#4f46e5\" stroke=\"#312e81\" stroke-width=\"1.8\"/>");
+      out.push("<polygon points=\"" + top + " " + right + " " + cx + "," + (cy - r * 0.08) + "\" fill=\"#93c5fd\" fill-opacity=\"0.88\"/>");
+      out.push("<circle cx=\"" + (cx - r * 0.22) + "\" cy=\"" + (cy - r * 0.22) + "\" r=\"" + (r * 0.16) + "\" fill=\"#ffffff\" fill-opacity=\"0.92\"/>");
+      out.push("</g>");
+    }
+    for (let y = 0; y < n; y++) {
+      for (let x = 0; x < n; x++) {
+        const cursor = blocked.has(x + "," + y) ? "not-allowed" : "pointer";
+        out.push("<rect class=\"cell-hit\" data-x=\"" + x + "\" data-y=\"" + y + "\" x=\"" + (pad + x * cell) + "\" y=\"" + (pad + y * cell) + "\" width=\"" + cell + "\" height=\"" + cell + "\" fill=\"transparent\" style=\"cursor:" + cursor + ";\"/>");
+      }
+    }
+    out.push("</svg>");
+    boardWrap.innerHTML = out.join("");
+
+    const hoverLayer = document.getElementById("hover-line-layer");
+    function drawHoverReasons(x, y, reasons) {
+      if (!reasons || reasons.length === 0) { hoverLayer.innerHTML = ""; return; }
+      const r0 = reasons[0], seg = r0.seg;
+      const x1 = pad + seg[0] * cell + cell / 2, y1 = pad + seg[1] * cell + cell / 2;
+      const x2 = pad + seg[2] * cell + cell / 2, y2 = pad + seg[3] * cell + cell / 2;
+      const hx = pad + x * cell + cell / 2, hy = pad + y * cell + cell / 2;
+      const p1x = pad + r0.p1[0] * cell + cell / 2, p1y = pad + r0.p1[1] * cell + cell / 2;
+      const p2x = pad + r0.p2[0] * cell + cell / 2, p2y = pad + r0.p2[1] * cell + cell / 2;
+      hoverLayer.innerHTML =
+        "<line x1=\"" + x1 + "\" y1=\"" + y1 + "\" x2=\"" + x2 + "\" y2=\"" + y2 + "\" stroke=\"#e11d48\" stroke-width=\"3.2\" stroke-dasharray=\"7 5\" stroke-linecap=\"round\" opacity=\"0.88\"/>" +
+        "<circle cx=\"" + p1x + "\" cy=\"" + p1y + "\" r=\"" + (r * 1.25) + "\" fill=\"none\" stroke=\"#e11d48\" stroke-width=\"3\"/>" +
+        "<circle cx=\"" + p2x + "\" cy=\"" + p2y + "\" r=\"" + (r * 1.25) + "\" fill=\"none\" stroke=\"#e11d48\" stroke-width=\"3\"/>" +
+        "<circle cx=\"" + hx + "\" cy=\"" + hy + "\" r=\"" + (cell * 0.28) + "\" fill=\"#e11d48\" fill-opacity=\"0.22\" stroke=\"#e11d48\" stroke-width=\"2\"/>";
+    }
+
+    boardWrap.querySelectorAll(".cell-hit").forEach(rect => {
+      const x = Number(rect.dataset.x), y = Number(rect.dataset.y), key = x + "," + y;
+      rect.addEventListener("click", () => handleCellClick(x, y, blocked));
+      rect.addEventListener("mouseenter", () => {
+        if (blocked.has(key)) {
+          const reasons = blocked.get(key);
+          hoveredBlocked = { x: x, y: y, reasons: reasons };
+          drawHoverReasons(x, y, reasons);
+          updateHoverUI(freeCount);
+        } else if (hoveredBlocked) {
+          hoveredBlocked = null;
+          drawHoverReasons(0, 0, null);
+          updateHoverUI(freeCount);
+        }
+      });
+    });
+    boardWrap.onmouseleave = () => {
+      if (hoveredBlocked) {
+        hoveredBlocked = null;
+        drawHoverReasons(0, 0, null);
+        updateHoverUI(freeCount);
+      }
+    };
+    updateHoverUI(freeCount);
+  }
+
+  function renderAll() { renderNSelector(); renderCollection(); renderBoardAndStatus(); }
+
+  btnUndo.addEventListener("click", () => {
+    if (history.length === 0) return;
+    placed = history.pop(); wonCurrentBoard = false; victoryEl.classList.remove("show"); hoveredBlocked = null;
+    renderBoardAndStatus();
+  });
+  btnReset.addEventListener("click", () => {
+    if (placed.length === 0) return;
+    history.push(placed.map(p => [p[0], p[1]]));
+    placed = []; wonCurrentBoard = false; victoryEl.classList.remove("show"); hoveredBlocked = null;
+    renderBoardAndStatus();
+  });
+  toggleLines.addEventListener("change", () => { showAllLines = toggleLines.checked; renderBoardAndStatus(); });
+  btnPlayAnother.addEventListener("click", () => { placed = []; history = []; wonCurrentBoard = false; victoryEl.classList.remove("show"); renderBoardAndStatus(); });
+  btnNextLevel.addEventListener("click", () => { if (n < 10) setLevel(n + 1); });
+
+  return { renderAll };
+})();
+
+// ==================== MODULE 5: APP SHELL & NAVIGATION ====================
+(() => {
+  const tabs = document.querySelectorAll(".mode-tab");
+  const panelMap = document.getElementById("panel-map");
+  const panelGame = document.getElementById("panel-game");
+  function switchMode(mode) {
+    const isMap = mode === "map";
+    panelMap.classList.toggle("active", isMap);
+    panelGame.classList.toggle("active", !isMap);
+    tabs.forEach(t => {
+      const active = t.dataset.mode === mode;
+      t.classList.toggle("active", active);
+      t.setAttribute("aria-selected", String(active));
+    });
+    if (isMap) MapMode.render(); else GameMode.renderAll();
+  }
+  tabs.forEach(t => {
+    t.addEventListener("click", () => {
+      const mode = t.dataset.mode;
+      try { history.replaceState(null, "", "#" + mode); } catch (_) {}
+      switchMode(mode);
+    });
+  });
+  switchMode(window.location.hash === "#map" ? "map" : "game");
+})();
+</script>
+</body>
+</html>
