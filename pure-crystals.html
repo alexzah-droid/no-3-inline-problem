@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Pure Crystals · No-Three-in-Line Problem (Henry Dudeney's Puzzle)</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpolygon points='12,2 21,9 12,22 3,9' fill='%234f46e5' stroke='%23312e81' stroke-width='1.5'/%3E%3Cpolygon points='12,2 21,9 12,11' fill='%2393c5fd'/%3E%3C/svg%3E">
 <style>
   :root {
     --bg: #fdfaf5;
@@ -1077,7 +1078,7 @@
     <div class="card">
       <h1 class="section-title" data-i18n="gameTitle">Build a Pure Crystal</h1>
       <p class="section-desc" data-i18n-html="gameDesc">
-        <strong>No-Three-in-Line Problem (Henry Dudeney's Puzzle):</strong> place exactly <strong>2n</strong> points (crystals) on an <em>n × n</em> board so that no three lie on the same straight line — not horizontally, not vertically, and not along any tilted diagonal. As soon as you place a pair of points, all other cells on their line are blocked.
+        <strong>No-Three-in-Line Problem (Henry Dudeney's Puzzle):</strong> place exactly <strong>2n</strong> points on an <em>n × n</em> board to build a pure crystal so that no three points lie on the same straight line — not horizontally, not vertically, and not along any slanted line. As soon as you place a pair of points, all other cells on their line are blocked.
       </p>
       <details class="explainer" style="margin-top: 10px; margin-bottom: 10px;">
         <summary data-i18n="dudeneySummary">📜 Where did Henry Dudeney's puzzle come from?</summary>
@@ -1256,9 +1257,9 @@ const I18N = (() => {
       panelGameAria: "Play: Build a Crystal",
       panelMapAria: "Flammenkamp's Map",
       gameTitle: "Build a Pure Crystal",
-      gameDesc: "<strong>No-Three-in-Line Problem (Henry Dudeney's Puzzle):</strong> place exactly <strong>2n</strong> points (crystals) on an <em>n × n</em> board so that no three lie on the same straight line — not horizontally, not vertically, and not along any tilted diagonal. As soon as you place a pair of points, all other cells on their line are blocked.",
+      gameDesc: "<strong>No-Three-in-Line Problem (Henry Dudeney's Puzzle):</strong> place exactly <strong>2n</strong> points on an <em>n × n</em> board to build a pure crystal so that no three points lie on the same straight line — not horizontally, not vertically, and not along any slanted line. As soon as you place a pair of points, all other cells on their line are blocked.",
       dudeneySummary: "📜 Where did Henry Dudeney's puzzle come from?",
-      dudeneyP1: "In 1917, English mathematician and puzzle creator <strong>Henry Ernest Dudeney</strong> published Puzzle #317 in <em>Amusements in Mathematics</em>: place 16 pawns on an 8×8 chessboard so that no three lie on the same straight line — horizontally, vertically, or diagonally.",
+      dudeneyP1: "In 1917, English mathematician and puzzle creator <strong>Henry Ernest Dudeney</strong> published Puzzle #317 in <em>Amusements in Mathematics</em>: place 16 pawns on an 8×8 chessboard so that no three lie on the same straight line — horizontally, vertically, diagonally, or along any slanted line.",
       dudeneyP2: "Over time, that chessboard puzzle grew into a famous open problem in combinatorial geometry: for which grid sizes <em>n × n</em> can you place the maximum <strong>2n</strong> points without a single collinear triple?",
       glossarySummary: "📖 Math Glossary — simple guide to terms, symmetries & orbits",
       glossaryIntro: "Plain-language explanations of the math words used in this app (written for school students):",
@@ -1288,9 +1289,9 @@ const I18N = (() => {
       advancedPanelAria: "Advanced mode: Find all solutions",
       advancedDesc: "Collect all unique pure crystals for the chosen <em>n</em> (up to rotations and reflections D₄). Your progress is saved in the browser; click a ★ to load a solution you already found.",
       howToPlayTitle: "How to play:",
-      howToPlayList: "<li>Click an open cell to place a crystal point.</li><li>Click a placed point again to remove it.</li><li>Blocked cells are marked with an × — hover over any of them to see which pair of points blocks it (including tilted 1:2, 1:3, and 2:3 diagonals!).</li>",
+      howToPlayList: "<li>Click an open cell to place a point.</li><li>Click a placed point again to remove it.</li><li>Blocked cells are marked with an × — hover over any of them to see which pair of points blocks it (including slanted 1:2, 1:3, and 2:3 lines!).</li>",
       mapTitle: "Flammenkamp's Map of Pure Crystals",
-      mapDesc: "A <strong>pure crystal</strong> on an <em>n × n</em> board is a set of exactly <strong>2n</strong> points with no three on the same straight line (not horizontally, not vertically, and not along any tilted diagonal). Every crystal below is mathematically verified (T = 0) and grouped up to symmetries of the square.",
+      mapDesc: "A <strong>full (maximum) pure crystal</strong> on an <em>n × n</em> board is a set of exactly <strong>2n</strong> points with no three on the same straight line (not horizontally, not vertically, and not along any slanted line). Every crystal below is mathematically verified (T = 0) and grouped up to symmetries of the square.",
       closeAria: "Close",
       inspTryD4: "Try rotating and flipping (D₄):",
       inspFlipX: "↔ Flip",
@@ -1310,9 +1311,9 @@ const I18N = (() => {
       panelGameAria: "Игра Собери кристалл",
       panelMapAria: "Карта Фламменкампа",
       gameTitle: "Собери чистый кристалл",
-      gameDesc: "<strong>Задача об отсутствии трёх точек на одной прямой (задача Генри Дьюдени):</strong> расставь на доске <em>n × n</em> ровно <strong>2n</strong> точек (кристаллов) так, чтобы никакие три не оказались на одной прямой — ни по горизонтали, ни по вертикали, ни по любой наклонной. Как только ты ставишь пару точек, все остальные клетки на их прямой сразу закрываются.",
+      gameDesc: "<strong>Задача об отсутствии трёх точек на одной прямой (задача Генри Дьюдени):</strong> расставь на доске <em>n × n</em> ровно <strong>2n</strong> точек, чтобы собрать чистый кристалл, в котором никакие три точки не лежат на одной прямой — ни по горизонтали, ни по вертикали, ни на любой наклонной прямой. Как только ты ставишь пару точек, все остальные клетки на их прямой сразу закрываются.",
       dudeneySummary: "📜 Откуда взялась задача Генри Дьюдени?",
-      dudeneyP1: "В 1917 году английский математик и автор головоломок <strong>Генри Эрнест Дьюдени</strong> опубликовал в сборнике <em>Amusements in Mathematics</em> (головоломка № 317) задачу о расстановке 16 пешек на шахматной доске 8×8 так, чтобы никакие три не лежали на одной прямой — ни по горизонтали, ни по вертикали, ни по диагонали.",
+      dudeneyP1: "В 1917 году английский математик и автор головоломок <strong>Генри Эрнест Дьюдени</strong> опубликовал в сборнике <em>Amusements in Mathematics</em> (головоломка № 317) задачу о расстановке 16 пешек на шахматной доске 8×8 так, чтобы никакие три не лежали на одной прямой — ни по горизонтали, ни по вертикали, ни по диагонали, ни на любой наклонной прямой.",
       dudeneyP2: "Со временем эта шахматная головоломка выросла в знаменитую открытую проблему комбинаторной геометрии: для каких размеров сетки <em>n × n</em> можно расставить максимальные <strong>2n</strong> точек без единой коллинеарной тройки.",
       glossarySummary: "📖 Глоссарий — основные термины, симметрии и орбиты простым языком",
       glossaryIntro: "Короткие и понятные объяснения математических слов, которые встречаются в игре и на карте (для школьников и всех любопытных):",
@@ -1342,43 +1343,43 @@ const I18N = (() => {
       advancedPanelAria: "Продвинутый режим Найти все решения",
       advancedDesc: "Собирай все уникальные чистые кристаллы для выбранного <em>n</em> (с точностью до поворотов и отражений D₄). Прогресс сохраняется в браузере; нажми на ★, чтобы загрузить уже найденное решение.",
       howToPlayTitle: "Как играть:",
-      howToPlayList: "<li>Кликни по свободной клетке, чтобы поставить точку кристалла.</li><li>Кликни по поставленной точке ещё раз, чтобы снять её.</li><li>Закрытые клетки отмечены крестиком — наведи на любую из них, чтобы увидеть, какая пара точек её перекрывает (включая косые диагонали 1:2, 1:3, 2:3!).</li>",
+      howToPlayList: "<li>Кликни по свободной клетке, чтобы поставить точку.</li><li>Кликни по поставленной точке ещё раз, чтобы снять её.</li><li>Закрытые клетки отмечены крестиком — наведи на любую из них, чтобы увидеть, какая пара точек её перекрывает (включая наклонные прямые 1:2, 1:3, 2:3!).</li>",
       mapTitle: "Карта чистых кристаллов Фламменкампа",
-      mapDesc: "<strong>Чистый кристалл</strong> на доске <em>n × n</em> — это ровно <strong>2n</strong> точек, среди которых никакие три не лежат на одной прямой (ни по горизонтали, ни по вертикали, ни по любой наклонной диагонали). Все кристаллы ниже проверены математически (T = 0) и сгруппированы с учётом симметрий квадрата.",
+      mapDesc: "<strong>Полный (максимальный) чистый кристалл</strong> на доске <em>n × n</em> — это ровно <strong>2n</strong> точек, среди которых никакие три не лежат на одной прямой (ни по горизонтали, ни по вертикали, ни на любой наклонной прямой). Все кристаллы ниже проверены математически (T = 0) и сгруппированы с учётом симметрий квадрата.",
       closeAria: "Закрыть",
       inspTryD4: "Попробуй покрутить и отзеркалить (D₄):",
       inspFlipX: "↔ Отразить",
       inspFlipY: "↕ Отразить",
       inspReset: "↺ Сбросить",
       inspCoordsLabel: "Координаты точек (столбец, строка от 1 до n):",
-      footerText: "Чистые кристаллы · Данные решений: архив Ахима Фламменкампа (n = 3..10, 307 уникальных кристаллов, 2 110 полных решений, проверено T = 0) · Работает полностью офлайн"
+      footerText: "Чистые кристаллы · Данные решений: архив Ахима Фламменкампа (n = 3..10, 307 уникальных кристаллов, 2 110 всех решений с учётом поворотов и отражений, проверено T = 0) · Работает полностью офлайн"
     }
   };
 
   const GLOSSARY_TERMS = {
     en: [
       { icon: "♟️", term: "Grid (n × n)", def: "A square board with n columns and n rows — n² cells in total. For example, a chessboard is an 8×8 grid (64 cells), and a 5×5 grid has 25 cells." },
-      { icon: "📏", term: "Collinear points (Three in a line)", def: "Three or more points you can connect with a single straight ruler. This includes rows, columns, 45° diagonals, and tilted “knight-move” lines — for example, (1,1), (3,2), and (5,3) lie on one line!" },
-      { icon: "🧭", term: "Slope (Direction)", def: "The repeating step (Δx, Δy) from one point to the next along a line. Step (2, 1) means “2 right, 1 down”. If two segments have the same step ratio from a shared point, all three points are collinear." },
-      { icon: "🔷", term: "Crystal", def: "Any arrangement of points placed on an n × n grid. A general crystal may still have forbidden triples on a line (say T = 2 or T = 10) while you are searching for a clean solution." },
-      { icon: "💎", term: "Pure crystal (T = 0)", def: "A configuration with zero collinear triples (T = 0) — no three points lie on any straight line. Your goal here is a pure crystal of maximum size 2n (like 10 points on 5×5)." },
+      { icon: "📏", term: "Collinear points (Three in a line)", def: "Three or more points you can connect with a single straight ruler. This includes rows, columns, 45° diagonals, and slanted “knight-move” lines — for example, (1,1), (3,2), and (5,3) lie on one line!" },
+      { icon: "🧭", term: "Direction & Slope", def: "The step vector (Δx, Δy) from one point to the next along a line — for example, (2, 1) means “2 right, 1 down”. Three points lie on one line if the step vectors from a shared point are proportional (same slope ratio Δy / Δx, or both vertical with Δx = 0)." },
+      { icon: "🔷", term: "Crystal (project metaphor)", def: "A figurative term used in this project for any arrangement of points placed on an n × n grid. A general crystal may still have forbidden triples on a line (say T = 2 or T = 10) while you are searching for a clean solution." },
+      { icon: "💎", term: "Pure crystal (T = 0, project metaphor)", def: "A figurative project term for any configuration with zero collinear triples (T = 0) — no three points lie on any straight line. Your goal in the game is a full (maximum) pure crystal of size 2n (like 10 points on 5×5)." },
       { icon: "🐦", term: "The 2n limit (Pigeonhole Principle)", def: "Why can't you place more than 2n points? Each of the n rows can hold at most 2 points (a 3rd would make three in a horizontal line). So the total is at most 2 × n — just like fitting at most 2 pigeons in each of n boxes!" },
       { icon: "🔄", term: "Symmetry (D₄: rotations & flips)", def: "A square board has 8 ways to turn or mirror it (rotations by 0°, 90°, 180°, 270°, plus 4 mirror flips). This group of 8 moves is called D₄. Turning or flipping a pure crystal gives the “same” unique solution from another angle." },
-      { icon: "🪐", term: "Orbit (×1 to ×8)", def: "How many different-looking boards you get by rotating and flipping one crystal. A snowflake-like crystal with full symmetry (D₄) looks identical under all 8 moves, so its orbit is ×1. An asymmetric crystal (C₁) gives 8 different pictures (orbit ×8). Formula: orbit = 8 / |Aut|." },
+      { icon: "🪐", term: "Orbit (×1 to ×8)", def: "How many different-looking boards you get by rotating and flipping one crystal. Here |Aut| is the stabilizer size — the number of square symmetries (out of 8: 1, 2, 4, or 8) that leave the crystal unchanged. A snowflake-like crystal with full symmetry (D₄, |Aut| = 8) looks identical under all 8 moves (orbit ×1); an asymmetric crystal (C₁, |Aut| = 1) gives 8 different pictures (orbit ×8). Formula: orbit = 8 / |Aut|." },
       { icon: "🚧", term: "Saturated / Dead-end configuration", def: "A pure crystal (T = 0) where every empty cell is already blocked, so you cannot add another point without creating three in a line — even with fewer than 2n points placed. Just undo a couple of moves and try a new path!" },
-      { icon: "📜", term: "Dudeney's 1917 Puzzle", def: "Published by Henry Ernest Dudeney in 1917 (Amusements in Mathematics, #317) as placing 16 pawns on an 8×8 chessboard with no three in a line. Whether 2n points always fit for every n × n grid is still an open math problem!" }
+      { icon: "📜", term: "Dudeney's 1917 Puzzle", def: "Published by Henry Ernest Dudeney in 1917 (Amusements in Mathematics, #317) as placing 16 pawns on an 8×8 chessboard with no three in a line. Whether 2n points always fit for every n × n grid with n ≥ 2 is still an open math problem! Solutions are known for all n ≤ 46, while for large n mathematicians suspect it may be impossible." }
     ],
     ru: [
       { icon: "♟️", term: "Решётка (n × n)", def: "Квадратная доска из n столбцов и n строк — всего n² клеток. Например, шахматная доска — это решётка 8×8 (64 клетки), а доска 5×5 состоит из 25 клеток." },
-      { icon: "📏", term: "Коллинеарные точки (три на одной прямой)", def: "Три или больше точек, которые можно соединить одной линейкой. Сюда входят строки, столбцы, обычные диагонали под 45° и косые прямые вроде «хода коня» — например, клетки (1,1), (3,2) и (5,3) лежат на одной прямой!" },
-      { icon: "🧭", term: "Наклон (направление прямой)", def: "Повторяющийся шаг (Δx, Δy) от одной точки к следующей вдоль прямой. Шаг (2, 1) означает «2 вправо, 1 вниз». Если от первой точки ко второй и от второй к третьей одинаковый наклон, они лежат на одной прямой." },
-      { icon: "🔷", term: "Кристалл", def: "Любая расстановка точек на решётке n × n. У обычного кристалла ещё могут оставаться запрещённые тройки точек на одной прямой (например, T = 2 или T = 10) — с такими конфигурациями работают во время поиска." },
-      { icon: "💎", term: "Чистый кристалл (T = 0)", def: "Конфигурация совсем без троек на одной прямой (T = 0). Цель игры — собрать чистый кристалл максимального размера из 2n точек (например, 10 точек на доске 5×5)." },
+      { icon: "📏", term: "Коллинеарные точки (три на одной прямой)", def: "Три или больше точек, которые можно соединить одной линейкой. Сюда входят строки, столбцы, обычные диагонали под 45° и наклонные прямые вроде «хода коня» — например, клетки (1,1), (3,2) и (5,3) лежат на одной прямой!" },
+      { icon: "🧭", term: "Направление (шаг и наклон) прямой", def: "Вектор шага (Δx, Δy) от одной точки к следующей вдоль прямой — например, (2, 1) означает «2 вправо, 1 вниз». Три точки лежат на одной прямой, если шаги от общей точки пропорциональны (одинаковый угловой коэффициент Δy / Δx или оба вертикальны с Δx = 0)." },
+      { icon: "🔷", term: "Кристалл (образный термин проекта)", def: "Образное название в этом проекте для любой расстановки точек на решётке n × n. У обычного кристалла ещё могут оставаться запрещённые тройки точек на одной прямой (например, T = 2 или T = 10) — с такими конфигурациями работают во время поиска." },
+      { icon: "💎", term: "Чистый кристалл (T = 0, образный термин проекта)", def: "Образное название для любой конфигурации совсем без троек на одной прямой (T = 0). Цель игры — собрать полный (максимальный) чистый кристалл из 2n точек (например, 10 точек на доске 5×5)." },
       { icon: "🐦", term: "Предел 2n (принцип Дирихле)", def: "Почему нельзя поставить больше 2n точек? В каждой из n строк поместится не больше 2 точек (третья сразу даст три на одной горизонтали). Значит, всего точек не больше 2 × n — это знаменитый принцип Дирихле!" },
       { icon: "🔄", term: "Симметрия (D₄: повороты и отражения)", def: "Квадратную доску можно повернуть (0°, 90°, 180°, 270°) или отзеркалить 4 способами — всего 8 движений (группа D₄). Если повернуть или отразить чистый кристалл, получится «тот же самый» уникальный кристалл, просто с другого ракурса." },
-      { icon: "🪐", term: "Орбита (×1 … ×8)", def: "Сколько разных картинок на доске получается, если крутить и отражать один кристалл. Идеально симметричный кристалл (как снежинка, D₄) при всех 8 движениях остаётся собой — орбита ×1. А несимметричный (C₁) даёт 8 разных положений — орбита ×8. Формула: орбита = 8 / |Aut|." },
+      { icon: "🪐", term: "Орбита (×1 … ×8)", def: "Сколько разных картинок на доске получается, если крутить и отражать один кристалл. Здесь |Aut| — размер стабилизатора, то есть число симметрий квадрата (из 8: 1, 2, 4 или 8), которые оставляют кристалл на месте. Идеально симметричный кристалл (как снежинка, D₄, |Aut| = 8) не меняется ни при одном из 8 движений (орбита ×1); несимметричный (C₁, |Aut| = 1) даёт 8 разных положений (орбита ×8). Формула: орбита = 8 / |Aut|." },
       { icon: "🚧", term: "Насыщенная конфигурация (тупик)", def: "Чистый кристалл (T = 0), к которому уже нельзя добавить ни одной точки без образования тройки на одной прямой — даже если поставлено меньше 2n точек. В игре это сигнал отменить пару ходов и пойти другим путём." },
-      { icon: "📜", term: "Задача Дьюдени (1917)", def: "Опубликована Генри Эрнестом Дьюдени в 1917 году (Amusements in Mathematics, № 317) как задача о расстановке 16 пешек на шахматной доске 8×8 без трёх на одной прямой. Можно ли всегда поставить 2n точек на доске n × n — до сих пор открытая задача!" }
+      { icon: "📜", term: "Задача Дьюдени (1917)", def: "Опубликована Генри Эрнестом Дьюдени в 1917 году (Amusements in Mathematics, № 317) как задача о расстановке 16 пешек на шахматной доске 8×8 без трёх на одной прямой. Можно ли всегда поставить 2n точек на доске n × n для любого n ≥ 2 — до сих пор открытая задача! Решения найдены для всех n ≤ 46, но для очень больших n математики предполагают, что это может быть невозможно." }
     ]
   };
 
@@ -1444,20 +1445,20 @@ const SYMMETRY_META_I18N = {
     "D4":      { short: "D₄", label: "Full symmetry (D₄)",      name: "Full square symmetry",       aut: 8, orbit: 1, desc: "All 8 rotations and flips leave the crystal unchanged (orbit ×1)." },
     "C4":      { short: "C₄", label: "90° rotation (C₄)",       name: "90° rotational symmetry",    aut: 4, orbit: 2, desc: "Unchanged by 90°, 180°, and 270° turns, but changes when mirrored (orbit ×2)." },
     "D2-axis": { short: "D₂", label: "2 axes + 180° (D₂)",      name: "Horizontal & vertical axes", aut: 4, orbit: 2, desc: "Symmetric across vertical and horizontal mirrors plus a 180° turn (orbit ×2)." },
-    "D2-diag": { short: "D₂", label: "2 diagonals + 180° (D₂)", name: "Both diagonals + 180°",      aut: 4, orbit: 2, desc: "Symmetric across both main diagonals plus a 180° turn (orbit ×2)." },
-    "C2":      { short: "C₂", label: "180° rotation (C₂)",      name: "180° central symmetry",      aut: 2, orbit: 4, desc: "Matches itself when rotated 180° around the center of the board (orbit ×4)." },
-    "D1-axis": { short: "D₁", label: "1 mirror axis (D₁)",      name: "Single axis reflection",     aut: 2, orbit: 4, desc: "Has one mirror line — either vertical or horizontal (orbit ×4)." },
-    "D1-diag": { short: "D₁", label: "1 diagonal mirror (D₁)",  name: "Single diagonal reflection", aut: 2, orbit: 4, desc: "Has one mirror line along a diagonal of the square (orbit ×4)." },
+    "D2-diag": { short: "D₂", label: "2 diagonals + 180° (D₂)", name: "Both diagonals + 180°",      aut: 4, orbit: 2, desc: "Symmetric across both diagonals (main ↘ and anti-diagonal ↗) plus a 180° turn (orbit ×2)." },
+    "C2":      { short: "C₂", label: "180° rotation (C₂)",      name: "180° central symmetry",      aut: 2, orbit: 4, desc: "Matches itself only under a 180° rotation around the center — no mirror axes and no 90° turns (orbit ×4)." },
+    "D1-axis": { short: "D₁", label: "1 straight axis (D₁)",    name: "Single axis reflection",     aut: 2, orbit: 4, desc: "Has exactly one mirror axis (either vertical or horizontal) and no non-trivial rotations (orbit ×4)." },
+    "D1-diag": { short: "D₁", label: "1 diagonal axis (D₁)",    name: "Single diagonal reflection", aut: 2, orbit: 4, desc: "Has exactly one mirror axis along a diagonal of the square and no non-trivial rotations (orbit ×4)." },
     "C1":      { short: "C₁", label: "No symmetry (C₁)",        name: "Asymmetric",                 aut: 1, orbit: 8, desc: "No rotations or flips repeat it — all 8 positions look different (orbit ×8)." }
   },
   ru: {
     "D4":      { short: "D₄", label: "Полная симметрия (D₄)",   name: "Полная симметрия квадрата",  aut: 8, orbit: 1, desc: "Все 8 поворотов и отражений оставляют кристалл на месте (орбита ×1)." },
     "C4":      { short: "C₄", label: "Поворот 90° (C₄)",        name: "Поворотная 90°",             aut: 4, orbit: 2, desc: "Не меняется при поворотах на 90°, 180° и 270°, но меняется при отражении (орбита ×2)." },
-    "D2-axis": { short: "D₂", label: "2 оси + 180° (D₂)",       name: "Осевые отражения + 180°",    aut: 4, orbit: 2, desc: "Симметричен относительно вертикальной и горизонтальной осей и поворота на 180° (орбита ×2)." },
-    "D2-diag": { short: "D₂", label: "2 диагонали + 180° (D₂)", name: "Обе диагонали + 180°",       aut: 4, orbit: 2, desc: "Симметричен относительно обеих главных диагоналей и поворота на 180° (орбита ×2)." },
-    "C2":      { short: "C₂", label: "Поворот 180° (C₂)",       name: "Центральная 180°",           aut: 2, orbit: 4, desc: "Совпадает с собой при повороте на 180° вокруг центра доски (орбита ×4)." },
-    "D1-axis": { short: "D₁", label: "1 ось зеркала (D₁)",      name: "Осевое отражение",           aut: 2, orbit: 4, desc: "Имеет одну ось симметрии — вертикальную или горизонтальную (орбита ×4)." },
-    "D1-diag": { short: "D₁", label: "1 диагональ (D₁)",        name: "Диагональное отражение",     aut: 2, orbit: 4, desc: "Имеет одну ось симметрии вдоль диагонали квадрата (орбита ×4)." },
+    "D2-axis": { short: "D₂", label: "2 оси + 180° (D₂)",       name: "Осевые отражения + 180°",    aut: 4, orbit: 2, desc: "Симметричен относительно обеих прямых осей (горизонтальной и вертикальной) и сохраняется при повороте на 180° (орбита ×2)." },
+    "D2-diag": { short: "D₂", label: "2 диагонали + 180° (D₂)", name: "Обе диагонали + 180°",       aut: 4, orbit: 2, desc: "Симметричен относительно обеих диагоналей (главной ↘ и побочной ↗) и сохраняется при повороте на 180° (орбита ×2)." },
+    "C2":      { short: "C₂", label: "Поворот 180° (C₂)",       name: "Центральная 180°",           aut: 2, orbit: 4, desc: "Совпадает с собой только при повороте на 180° вокруг центра — без зеркальных осей и поворота на 90° (орбита ×4)." },
+    "D1-axis": { short: "D₁", label: "1 прямая ось (D₁)",       name: "Осевое отражение",           aut: 2, orbit: 4, desc: "Имеет ровно одну ось отражения (вертикальную или горизонтальную), без нетривиальных поворотов (орбита ×4)." },
+    "D1-diag": { short: "D₁", label: "1 диагональная ось (D₁)", name: "Диагональное отражение",     aut: 2, orbit: 4, desc: "Имеет ровно одну ось отражения вдоль диагонали квадрата, без нетривиальных поворотов (орбита ×4)." },
     "C1":      { short: "C₁", label: "Без симметрии (C₁)",      name: "Асимметричный",              aut: 1, orbit: 8, desc: "Нет нетривиальных симметрий — все 8 поворотов и отражений дают разные картинки (орбита ×8)." }
   }
 };
@@ -1473,8 +1474,8 @@ const D4_OP_NAMES_I18N = {
     rot90: "Rotation by 90°",
     rot180: "Rotation by 180°",
     rot270: "Rotation by 270°",
-    flipX: "Vertical mirror flip (↔)",
-    flipY: "Horizontal mirror flip (↕)",
+    flipX: "Flip across vertical axis (left–right ↔)",
+    flipY: "Flip across horizontal axis (top–bottom ↕)",
     diag: "Main diagonal flip (↘)",
     anti: "Anti-diagonal flip (↗)"
   },
@@ -1483,8 +1484,8 @@ const D4_OP_NAMES_I18N = {
     rot90: "Поворот на 90°",
     rot180: "Поворот на 180°",
     rot270: "Поворот на 270°",
-    flipX: "Отражение по вертикали (↔)",
-    flipY: "Отражение по горизонтали (↕)",
+    flipX: "Отражение относительно вертикальной оси (слева направо ↔)",
+    flipY: "Отражение относительно горизонтальной оси (сверху вниз ↕)",
     diag: "Отражение по главной диагонали (↘)",
     anti: "Отражение по побочной диагонали (↗)"
   }
@@ -1621,7 +1622,7 @@ const GeometryEngine = (() => {
   function analyzeSymmetry(pts, n) {
     const base = sortKey(pts);
     const stab = [];
-    for (const op of D4_OPS) {
+    for (const op of ALL_OPS) {
       if (sortKey(applyD4(pts, n, op)) === base) stab.push(op);
     }
     const has = op => stab.indexOf(op) !== -1;
@@ -2015,7 +2016,7 @@ const MapMode = (() => {
     statsEl.innerHTML =
       "<div class=\"stat-box\"><div class=\"stat-label\">" + (isRu ? "Доска и цель" : "Board & goal") + "</div><div class=\"stat-value\">" + currentN + " × " + currentN + " → " + (2 * currentN) + "</div><div class=\"stat-sub\">" + (isRu ? "ровно 2n точек, T = 0" : "exactly 2n points, T = 0") + "</div></div>" +
       "<div class=\"stat-box\"><div class=\"stat-label\">" + (isRu ? "Уникальных кристаллов" : "Unique crystals") + "</div><div class=\"stat-value\">" + entry.unique + "</div><div class=\"stat-sub\">" + (isRu ? "с точностью до симметрий D₄" : "up to D₄ symmetries") + "</div></div>" +
-      "<div class=\"stat-box\"><div class=\"stat-label\">" + (isRu ? "Всего полных решений" : "Total solutions") + "</div><div class=\"stat-value\">" + entry.total.toLocaleString(isRu ? "ru-RU" : "en-US") + "</div><div class=\"stat-sub\">" + (isRu ? "сумма орбит ∑ 8/|Aut|" : "sum of orbits ∑ 8/|Aut|") + "</div></div>" +
+      "<div class=\"stat-box\"><div class=\"stat-label\">" + (isRu ? "Всего решений" : "Total solutions") + "</div><div class=\"stat-value\">" + entry.total.toLocaleString(isRu ? "ru-RU" : "en-US") + "</div><div class=\"stat-sub\">" + (isRu ? "с учётом поворотов и отражений, ∑ 8/|Aut|" : "sum of orbits ∑ 8/|Aut|") + "</div></div>" +
       "<div class=\"stat-box\"><div class=\"stat-label\">" + (isRu ? "Открыто в игре" : "Discovered in game") + "</div><div class=\"stat-value\">" + foundCount + " / " + entry.unique + "</div><div class=\"stat-sub\">" + (foundCount === entry.unique ? (isRu ? "Вся коллекция собрана!" : "Full collection found!") : (isRu ? "собираются в игре" : "collect while playing")) + "</div></div>";
   }
 
