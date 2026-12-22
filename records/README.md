@@ -2,7 +2,9 @@
 
 **Author:** Aleksandr Zakharov
 
-**35 feasible configurations** (`T = 0`, no three collinear points) improving the lower bounds in the [`ntil` catalogue](https://thomasprellberg.github.io/ntil/) maintained by Thomas Prellberg (snapshot `2026-12-22T19:46:12Z`, source revision `5537561d6a5e891808a0e0b4fa58a826c81aff73`, SHA-256 `2784f1fdb98c0ec3adee9c79ea83a54acef03009046489f064502c75a41cb47c`) across `n ∈ [60, 200]`, with gains summing to **63 points**.
+**35 feasible configurations** (`T = 0`, no three collinear points) improving the lower bounds in the [`ntil` catalogue](https://thomasprellberg.github.io/ntil/) maintained by Thomas Prellberg (snapshot `2026-12-22T19:46:12Z`, source revision `5537561d6a5e891808a0e0b4fa58a826c81aff73`, SHA-256 `2784f1fdb98c0ec3adee9c79ea83a54acef03009046489f064502c75a41cb47c`) at 35 sizes from 106 through 198, with gains summing to **63 points**. The search targeted sizes in 81–200. The snapshot and the closure check cover all 141 sizes in 60–200.
+
+For intermediate sizes, the catalogue pads smaller configurations with empty rows and columns or counts points in the best of four corner crops of larger configurations. The general inequalities (1) in the paper are `D(n+1) ≥ D(n)` and `D(n−1) ≥ D(n) − 4`. At `n = 178, 179, 186, 187` the corner counts exceed the bounds inferred from (1) alone by two points. The catalogue skips non-corner windows. The asymmetric solver checks all windows of the specified source.
 
 ### Mutually Exclusive Classification of the 35 Improved Bounds
 Applying the following criteria in order separates numerical implications from search results:
@@ -16,7 +18,7 @@ Applying the following criteria in order separates numerical implications from s
 ### Attribution of Source Boards in the `ntil` Snapshot
 - `100.rle`, `200.rle`: Xuanyi Liu, Shixu Liu et al. (with Dewei Li, Chongqing).
 - `112.rle`: Xuanyi Liu, Shixu Liu, Xiaochen Liao, Jingsong Zhou, Dewei Li.
-- `131.rle`: JackYBT (AI-agent search: Gemini, Codex).
+- `131.rle`: JackYBT.
 - `136.rle`, `140.rle`, `144.rle`, `148.rle`, `152.rle`, `156.rle`, `160.rle`, `164.rle`, `168.rle`, `172.rle`, `176.rle`, `180.rle`, `184.rle`, `188.rle`, `192.rle`, `196.rle`: kiro_conic (rStation).
 - Other Phase 2A sources include `80` by Harrison Green, `89`, `91`, `96`, `121` and `122` by JackYBT, and `117` by Xuanyi Liu, Shixu Liu, Xiaochen Liao, Jingsong Zhou and Dewei Li.
 
@@ -64,12 +66,14 @@ Applying the following criteria in order separates numerical implications from s
 
 - `108 × 108`, `k = 196` (`T = 0`, `rot4` / `C4`): [`n108_k196_c4.rle`](n108_k196_c4.rle) (SHA-256: `ec9a96e7433967de7382dc8773a0b3f3b9809d3ce7ded3387effcc1b563b882c`). Predates the five-phase campaign; one point below the unrestricted 197-point configuration.
 
-## Verification
+## Verification and reproducibility
 
-Decoded coordinates of all **36 RLE files** were checked for `T = 0` by two algorithms:
-1. [`solver/verify_rle.py`](solver/verify_rle.py) (bounds, duplicate check, and reduced-direction uniqueness).
-2. [`tools/verify.cpp`](https://github.com/ThomasPrellberg/ntil/blob/5537561d6a5e891808a0e0b4fa58a826c81aff73/tools/verify.cpp) from `ThomasPrellberg/ntil` (modular hashing + exact 64-bit signed cross-products).
+Three programs implement two algorithms for checking all **36 final witnesses**. All three found `T = 0`.
 
-Separately, [`verify_rle.py`](verify_rle.py) checked cubic triple enumeration, rotational symmetries, and RLE re-encoding point-set preservation (**36/36 by point set**, **33/36 byte-exact**; `n = 166, 174, 194` differ only in RLE formatting).
+1. [`solver/verify_rle.py`](solver/verify_rle.py) checks grid bounds, distinctness and uniqueness of reduced directions. It examines `O(k²)` pairs in `O(k² log n)` expected word operations with `math.gcd` and expected constant-time dictionary access.
+2. [`tools/verify.cpp`](https://github.com/ThomasPrellberg/ntil/blob/5537561d6a5e891808a0e0b4fa58a826c81aff73/tools/verify.cpp) implements the direction test using modular hashing and exact signed 64-bit cross-products.
+3. [`verify_rle.py`](verify_rle.py) enumerates all 154,399,605 triples and checks rotational symmetries and RLE re-encoding. All 36 point sets and 33 byte sequences are preserved. Only RLE formatting differs for `n = 166, 174, 194`.
 
-Full machine-readable metadata is in [`verified_records.json`](verified_records.json), and solver source code, phase scripts, phase summaries, and catalogue snapshot metadata are in [`solver/`](solver/).
+[`verified_records.json`](verified_records.json) contains the metadata and full SHA-256 hashes for the 36 witnesses. Two **intermediate Phase 2C inputs** are stored separately and excluded from this count and manifest. They are the [194-point Phase 2A configuration for 107](solver/inputs/p2a_n107_n107_k194.rle) and the [273-point Phase 1 configuration for 154](solver/inputs/p1_n154_asym_n154_k273.rle). Both pass the reduced-direction check. The earlier 253-point configuration for 142 is in [`052bb33`](https://github.com/alexzah-droid/no-3-inline-problem/blob/052bb33937f3e4773de5161c07588fd9753f7be1/records/n142_k253_asym.rle).
+
+See [`solver/REPRODUCE.md`](solver/REPRODUCE.md) for all three verification commands, input hashes, catalogue reconstruction, solver builds and phase summaries. `targets_60_200.json` ranks sizes by decreasing `score`. Phase 2A used the 84 sizes in 81–200 with `lift != 0` or `n == 100`, from 27 source boards. Exact search trajectories depend on input configurations and point order, random seeds, the implementation of randomised operations and the number of steps completed within the time limit.
