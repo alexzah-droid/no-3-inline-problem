@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Pure Crystals · No-Three-in-Line Problem (Henry Dudeney's Puzzle)</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpolygon points='12,2 21,9 12,22 3,9' fill='%234f46e5' stroke='%23312e81' stroke-width='1.5'/%3E%3Cpolygon points='12,2 21,9 12,11' fill='%2393c5fd'/%3E%3C/svg%3E">
 <style>
@@ -32,6 +32,7 @@
     --radius-sm: 10px;
   }
   * { box-sizing: border-box; }
+  button { font-family: inherit; }
   body {
     margin: 0;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -46,8 +47,9 @@
     position: sticky;
     top: 0;
     z-index: 40;
-    background: rgba(255, 255, 255, 0.92);
-    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
     border-bottom: 1px solid var(--border);
     box-shadow: var(--shadow-sm);
   }
@@ -110,7 +112,6 @@
     align-items: center;
     gap: 7px;
   }
-  .mode-tab:hover { color: var(--text); }
   .mode-tab.active {
     background: var(--card);
     color: var(--primary);
@@ -127,7 +128,7 @@
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    box-shadow: var(--shadow-sm);
+    box-shadow: 0 1px 2px rgba(31, 41, 55, 0.04), 0 8px 24px rgba(31, 41, 55, 0.05);
     padding: 18px 20px;
     margin-bottom: 18px;
   }
@@ -162,8 +163,8 @@
     color: var(--text);
     font-weight: 700;
     font-size: 0.95rem;
-    min-width: 48px;
-    height: 40px;
+    min-width: 44px;
+    min-height: 42px;
     padding: 0 12px;
     border-radius: 12px;
     cursor: pointer;
@@ -172,10 +173,6 @@
     align-items: center;
     justify-content: center;
     gap: 5px;
-  }
-  .n-btn:hover {
-    border-color: var(--primary);
-    background: var(--primary-soft);
   }
   .n-btn.active {
     background: var(--primary);
@@ -289,7 +286,6 @@
     align-items: center;
     gap: 6px;
   }
-  .filter-pill:hover { border-color: var(--primary); }
   .filter-pill.active {
     background: var(--primary);
     border-color: var(--primary);
@@ -328,6 +324,8 @@
     gap: 14px;
   }
   .crystal-card {
+    content-visibility: auto;
+    contain-intrinsic-size: 200px;
     background: var(--card);
     border: 1.5px solid var(--border);
     border-radius: 14px;
@@ -337,11 +335,6 @@
     display: flex;
     flex-direction: column;
     gap: 8px;
-  }
-  .crystal-card:hover {
-    transform: translateY(-2px);
-    border-color: var(--primary);
-    box-shadow: var(--shadow-md);
   }
   .crystal-card.discovered {
     border-color: #6ee7b7;
@@ -407,7 +400,6 @@
     justify-content: center;
     color: var(--text);
   }
-  .modal-close:hover { background: var(--bg-accent); }
   .inspector-grid {
     display: grid;
     grid-template-columns: minmax(240px, 320px) 1fr;
@@ -425,26 +417,17 @@
     padding: 9px 14px;
     border-radius: 11px;
     cursor: pointer;
-    transition: all 0.14s ease;
+    min-height: 44px;
+    transition: transform 0.14s ease, background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 6px;
   }
-  .btn:hover:not(:disabled) {
-    border-color: var(--primary);
-    background: var(--primary-soft);
-    color: var(--primary);
-  }
   .btn:disabled { opacity: 0.45; cursor: not-allowed; }
   .btn-primary {
     background: var(--primary);
     border-color: var(--primary);
-    color: #fff;
-  }
-  .btn-primary:hover:not(:disabled) {
-    background: var(--primary-hover);
-    border-color: var(--primary-hover);
     color: #fff;
   }
   .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -477,10 +460,11 @@
   }
   @media (max-width: 880px) { .game-layout { grid-template-columns: 1fr; } }
   .board-card {
-    background: var(--card);
+    background: linear-gradient(180deg, #fff, #fcfaf6);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    box-shadow: var(--shadow-md);
+    box-shadow: 0 12px 32px rgba(31, 41, 55, 0.08), 0 2px 6px rgba(79, 70, 229, 0.05);
+    transition: box-shadow 0.35s ease, border-color 0.35s ease;
     padding: 16px;
     display: flex;
     flex-direction: column;
@@ -490,6 +474,10 @@
     width: 100%;
     max-width: 520px;
     aspect-ratio: 1 / 1;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 4px 14px rgba(31, 41, 55, 0.06);
+    -webkit-user-select: none;
     user-select: none;
     touch-action: manipulation;
   }
@@ -507,6 +495,7 @@
     align-items: center;
     gap: 8px;
   }
+  .hover-info.won-msg { background: var(--emerald-soft); color: #065f46; font-weight: 700; }
   .hover-info.blocked-msg {
     background: var(--rose-soft);
     border-color: #fecdd3;
@@ -577,34 +566,28 @@
   }
   .victory-title { margin: 0 0 6px; font-size: 1.25rem; font-weight: 800; color: #065f46; }
   .victory-text { margin: 0 0 12px; font-size: 0.94rem; color: #064e3b; }
-  .collection-box {
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 12px 14px;
-    margin-top: 14px;
-  }
   .collection-stickers { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
   .sticker {
-    width: 24px;
-    height: 24px;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    flex-direction: column;
+    line-height: 1.15;
     border-radius: 7px;
-    border: 1px dashed var(--border-strong);
-    background: var(--card);
-    color: var(--muted);
-    font-size: 0.68rem;
+    border: 1px solid #10b981;
+    background: #d1fae5;
+    color: #065f46;
+    font-size: 0.8rem;
     font-weight: 800;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-  }
-  .sticker.found {
-    border-style: solid;
-    border-color: #10b981;
-    background: #d1fae5;
-    color: #065f46;
+    cursor: pointer;
+    transition: transform 0.12s ease;
   }
   #confetti-canvas {
+    width: 100%;
+    height: 100%;
     position: fixed;
     inset: 0;
     pointer-events: none;
@@ -617,13 +600,15 @@
     font-size: 0.84rem;
   }
 
+  #panel-game.active { display: flex; flex-direction: column; }
+  .game-controls { padding-block: 12px; margin-bottom: 14px; }
+  .game-intro-collapsible { order: 1; margin: 18px 0 0; }
   .game-top-row {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    margin-top: 12px;
   }
   .submode-switch {
     display: inline-flex;
@@ -647,7 +632,6 @@
     align-items: center;
     gap: 6px;
   }
-  .submode-btn:hover { color: var(--text); background: rgba(255, 255, 255, 0.65); }
   .submode-btn.active {
     background: var(--card);
     color: var(--primary);
@@ -655,12 +639,13 @@
   }
   .game-hud {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 10px;
     margin-top: 14px;
   }
-  @media (max-width: 680px) { .game-hud { grid-template-columns: 1fr; } }
   .hud-pill {
+    box-shadow: 0 1px 3px rgba(31, 41, 55, 0.04);
+    transition: background-color 0.2s ease, border-color 0.2s ease;
     background: var(--bg);
     border: 1px solid var(--border);
     border-radius: 12px;
@@ -686,7 +671,8 @@
     color: var(--muted);
   }
   .hud-value {
-    font-size: 0.98rem;
+    font-size: 1.04rem;
+    line-height: 1.25;
     font-weight: 800;
     color: var(--text);
     margin-top: 2px;
@@ -740,11 +726,6 @@
     border-color: #cbd5e1;
     color: #1e293b;
   }
-  .btn-export:hover:not(:disabled) {
-    border-color: var(--primary);
-    color: var(--primary);
-    background: var(--primary-soft);
-  }
   .advanced-panel {
     display: none;
     background: var(--bg);
@@ -770,61 +751,20 @@
     border-radius: 999px;
     transition: width 0.22s ease;
   }
-  .sticker.clickable {
-    cursor: pointer;
-    transition: transform 0.12s ease;
-  }
-  .sticker.clickable:hover {
-    transform: scale(1.12);
-  }
 
-
-  /* ==================== POLISH PASS: VISUALS, ANIMATIONS, ROTATION, MOBILE ==================== */
-  body { overflow-x: clip; }
   .hud-value, .stat-value, .progress-head, .rot-badge, .crystal-num, .pill-count, .n-btn {
     font-variant-numeric: tabular-nums;
-  }
-  .card {
-    box-shadow: 0 1px 2px rgba(31, 41, 55, 0.04), 0 8px 24px rgba(31, 41, 55, 0.05);
-    transition: box-shadow 0.2s ease, border-color 0.2s ease;
-  }
-  .board-card {
-    box-shadow: 0 2px 6px rgba(31, 41, 55, 0.05), 0 14px 34px rgba(79, 70, 229, 0.07);
-    transition: box-shadow 0.22s ease;
-  }
-  .btn {
-    min-height: 42px;
-    padding: 9px 14px;
-    touch-action: manipulation;
-    -webkit-tap-highlight-color: transparent;
-    transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
-  }
-  .btn:hover:not(:disabled) {
-    transform: translateY(-1.5px);
-    box-shadow: 0 5px 14px rgba(79, 70, 229, 0.13);
-  }
-  .btn:active:not(:disabled) {
-    transform: translateY(0) scale(0.97);
-    box-shadow: 0 1px 4px rgba(31, 41, 55, 0.08);
   }
   .btn:focus-visible, .n-btn:focus-visible, .submode-btn:focus-visible, .mode-tab:focus-visible {
     outline: 2.5px solid var(--primary);
     outline-offset: 2px;
   }
-  .n-btn {
-    min-width: 44px;
-    min-height: 42px;
-    touch-action: manipulation;
-    -webkit-tap-highlight-color: transparent;
-    transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
-  }
-  .n-btn:hover { transform: translateY(-1px); }
-  .n-btn:active { transform: translateY(0) scale(0.96); }
-  .submode-btn {
-    min-height: 38px;
+  .btn, .n-btn, .submode-btn, .mode-tab, .lang-btn {
     touch-action: manipulation;
     -webkit-tap-highlight-color: transparent;
   }
+  .submode-btn { min-height: 38px; }
+  .lang-btn, .mode-tab { min-height: 36px; }
   .rot-badge {
     display: inline-flex;
     align-items: center;
@@ -839,9 +779,6 @@
     border: 1px solid #c7d2fe;
     line-height: 1.2;
   }
-  .btn-rotate:hover:not(:disabled) .rot-badge {
-    background: #ffffff;
-  }
   .victory-rot-note {
     display: none;
     margin: 8px 0 0;
@@ -855,21 +792,6 @@
   }
   .victory-rot-note.show { display: block; animation: popIn 0.2s ease; }
 
-  /* 4-metric scannable HUD (4 cols desktop, 2x2 mobile) */
-  .game-hud {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 10px;
-    margin-top: 14px;
-  }
-  .hud-pill {
-    box-shadow: 0 1px 3px rgba(31, 41, 55, 0.04);
-    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.18s ease;
-  }
-  .hud-value {
-    font-size: 1.04rem;
-    line-height: 1.25;
-  }
   .hud-sub {
     font-size: 0.76rem;
     color: var(--muted);
@@ -886,23 +808,13 @@
   }
   .cell-blocked-fx.is-blocked { opacity: 1; }
   .cell-hit { -webkit-tap-highlight-color: transparent; }
-  .cell-hit.is-free:hover { fill: rgba(79, 70, 229, 0.08); }
-  .crystal-node {
+  .crystal-node, .crystal-ghost {
     transform-box: fill-box;
     transform-origin: center;
-  }
-  .crystal-node.pop-in {
-    animation: crystalPopIn 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) both;
   }
   .crystal-ghost.pop-out {
-    transform-box: fill-box;
-    transform-origin: center;
+    opacity: 0;
     animation: crystalPopOut 0.19s ease-in forwards;
-  }
-  @keyframes crystalPopIn {
-    0% { opacity: 0; transform: scale(0.35); }
-    70% { opacity: 1; transform: scale(1.12); }
-    100% { opacity: 1; transform: scale(1); }
   }
   @keyframes crystalPopOut {
     0% { opacity: 0.95; transform: scale(1); }
@@ -912,36 +824,14 @@
     animation: boardRotatePulse 0.26s cubic-bezier(0.22, 1, 0.36, 1);
   }
   @keyframes boardRotatePulse {
-    0% { transform: rotate(-10deg) scale(0.985); }
+    0% { transform: rotate(-4deg) scale(0.96); }
     100% { transform: rotate(0deg) scale(1); }
   }
 
-  /* Mobile comfort (~390px and below) */
-  @media (max-width: 760px) {
-    .game-hud { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  }
-  @media (max-width: 520px) {
-    .topbar-inner { padding: 10px 12px; gap: 8px; }
-    .container { padding: 14px 12px 36px; }
-    .card { padding: 14px 14px; border-radius: 14px; }
-    .board-card { padding: 10px; border-radius: 14px; }
-    .section-title { font-size: 1.16rem; }
-    .section-desc { font-size: 0.88rem; }
-    .mode-tabs { width: 100%; justify-content: stretch; }
-    .mode-tab { flex: 1; justify-content: center; padding: 8px 8px; font-size: 0.82rem; }
-    .submode-switch { width: 100%; }
-    .submode-btn { flex: 1; justify-content: center; padding: 8px 8px; font-size: 0.8rem; }
-    .n-btn { min-width: 40px; height: 40px; padding: 0 8px; font-size: 0.9rem; }
-    .hud-pill { padding: 9px 10px; }
-    .hud-value { font-size: 0.95rem; }
-    .btn { padding: 9px 11px; font-size: 0.84rem; }
-    .progress-head { flex-direction: column; gap: 2px; font-size: 0.86rem; }
-  }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
+      animation: none !important;
+      transition: none !important;
     }
   }
 
@@ -973,7 +863,6 @@
     cursor: pointer;
     transition: all 0.16s ease;
   }
-  .lang-btn:hover { color: var(--text); }
   .lang-btn.active {
     background: var(--card);
     color: var(--primary);
@@ -1028,13 +917,408 @@
     color: var(--text);
     margin-bottom: 6px;
   }
-  @media (max-width: 520px) {
-    .topbar-controls { width: 100%; justify-content: space-between; gap: 8px; }
-    .topbar-controls .mode-tabs { flex: 1; min-width: 0; }
-    .lang-btn { padding: 7px 9px; font-size: 0.76rem; }
-    .glossary-grid { grid-template-columns: 1fr; }
+  .board-card.is-victory {
+    border-color: #34d399;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18), 0 14px 36px rgba(16, 185, 129, 0.18);
+  }
+  #game-svg { display: block; touch-action: manipulation; }
+  .btn:active:not(:disabled),
+  .n-btn:active,
+  .submode-btn:active,
+  .mode-tab:active {
+    transform: scale(0.97);
+  }
+  .btn-hint {
+    background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+    border-color: #fcd34d;
+    color: #92400e;
+  }
+  .btn-guide-toggle {
+    display: none;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: var(--card);
+    color: var(--primary);
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    touch-action: manipulation;
+    white-space: nowrap;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.16s ease;
+  }
+  .btn-guide-toggle[aria-expanded="true"] {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+  }
+  .hover-info.hint-msg {
+    background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+    border-color: #fcd34d;
+    color: #92400e;
+    font-weight: 600;
+  }
+  @keyframes hintPulse {
+    0%, 100% { transform: scale(0.94); opacity: 0.95; }
+    50% { transform: scale(1.08); opacity: 0.65; }
+  }
+  .hint-ring {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: hintPulse 1.35s ease-in-out infinite;
+  }
+  .line-flash {
+    stroke: #e11d48;
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    opacity: 0;
+    animation: lineFlash 350ms ease-out;
+  }
+  @keyframes lineFlash {
+    15% { opacity: 0.58; }
+    100% { opacity: 0; }
+  }
+  .sparkle {
+    fill: white;
+    stroke: #fbbf24;
+    stroke-width: 0.65;
+    transform-box: fill-box;
+    transform-origin: center;
+    opacity: 0;
+    animation: sparkle 420ms ease-in-out;
+  }
+  @keyframes sparkle {
+    0%, 100% { transform: scale(0.1); opacity: 0; }
+    45% { transform: scale(1.15); opacity: 1; }
+  }
+  @keyframes blockedShake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-4px); }
+    45% { transform: translateX(4px); }
+    70% { transform: translateX(-2px); }
+  }
+  .hover-info.shake {
+    animation: blockedShake 0.3s ease;
+  }
+  @keyframes undoNudge {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+    50% { box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.35); }
+  }
+  .btn.nudge-highlight {
+    border-color: #f59e0b;
+    animation: undoNudge 0.8s ease 2;
+  }
+  #hover-line-layer {
+    filter: drop-shadow(0 0 4px rgba(225, 29, 72, 0.4));
+  }
+  .crystal-node.pop-in {
+    animation: crystalPopIn 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  @keyframes crystalPopIn {
+    0% { transform: scale(0.35); opacity: 0.2; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  .help-details {
+    margin-top: 12px;
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.55;
+    border-top: 1px solid var(--border);
+    padding-top: 10px;
+  }
+  .help-details > summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--text);
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    user-select: none;
+    touch-action: manipulation;
+  }
+  .help-details > summary::-webkit-details-marker { display: none; }
+  .help-details > summary::after {
+    content: "▾";
+    font-size: 0.8rem;
+    color: var(--muted);
+    transition: transform 0.18s ease;
+  }
+  .help-details[open] > summary::after {
+    transform: rotate(180deg);
+  }
+  .game-top-bar-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .game-action-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .game-action-row .btn {
+    justify-content: center;
+    width: 100%;
   }
 
+  @media (hover: hover) {
+    .mode-tab:not(.active):hover, .lang-btn:not(.active):hover { color: var(--text); }
+    .n-btn:hover { transform: translateY(-1px); border-color: var(--primary); }
+    .n-btn:not(.active):hover { background: var(--primary-soft); }
+    .filter-pill:hover { border-color: var(--primary); }
+    .crystal-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-md);
+    }
+    .modal-close:hover { background: var(--bg-accent); }
+    .submode-btn:not(.active):hover { color: var(--text); background: rgba(255, 255, 255, 0.65); }
+    .sticker.clickable:hover { transform: scale(1.08); }
+    .cell-hit.is-free:hover { fill: rgba(79, 70, 229, 0.08); }
+    .btn:hover:not(:disabled):not(:active) {
+      transform: translateY(-1.5px);
+      box-shadow: 0 5px 14px rgba(79, 70, 229, 0.13);
+    }
+    .btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+      color: #fff;
+    }
+    .btn-rotate:hover:not(:disabled) .rot-badge { background: #fff; }
+    .btn-hint:hover:not(:disabled) {
+      background: linear-gradient(135deg, #fef3c7, #fde68a);
+      border-color: #f59e0b;
+      color: #78350f;
+    }
+  }
+
+  .victory-exports { margin-top: 12px; color: #065f46; }
+  .victory-exports summary { cursor: pointer; font-weight: 700; font-size: 0.88rem; }
+  .victory-exports .btn-row { margin-top: 8px; }
+  .game-layout > .card, .board-card { min-width: 0; }
+  .game-action-row .short-label { display: none; }
+  .progress-head { flex-wrap: wrap; gap: 4px; }
+
+  @media (max-width: 960px) {
+    .brand-sub { display: none; }
+    .game-action-row .btn { padding: 8px 4px; font-size: 0.81rem; }
+    .game-action-row .rot-badge { display: none; }
+  }
+
+  @media (min-width: 641px) and (max-width: 880px) and (orientation: portrait) {
+    .game-hud { margin-top: 8px; gap: 6px; }
+    .hud-sub, .progress-wrap { display: none; }
+    .hud-pill { padding: 6px 8px; }
+    .hud-value { font-size: 0.9rem; }
+    .game-action-row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .game-layout { gap: 12px; }
+  }
+
+  /* Keep the same compact controls on phones in either orientation. */
+  @media (max-width: 640px), (orientation: landscape) and (max-height: 539px),
+         (min-width: 768px) and (orientation: landscape) and (max-height: 860px) {
+    .btn-guide-toggle { display: inline-flex; min-height: 38px; }
+    .game-intro-collapsible { display: none; }
+    .game-intro-collapsible.is-open { display: block; order: 0; margin: 0 0 8px; }
+    .game-top-row { gap: 6px; }
+    .game-hud { margin-top: 6px; gap: 5px; }
+    .hud-pill {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 3px;
+      padding: 5px 8px;
+      border-radius: 10px;
+    }
+    .hud-label { text-transform: none; letter-spacing: 0; font-size: 0.78rem; }
+    .hud-value { margin: 0; font-size: 0.92rem; }
+    .hud-sub { display: none; }
+    .board-card { padding: 6px; border-radius: 14px; }
+    .hover-info {
+      min-height: 46px;
+      margin-top: 6px;
+      padding: 5px 8px;
+      font-size: 0.81rem;
+      line-height: 1.3;
+    }
+    .game-layout { gap: 8px; }
+    .game-layout > .card { padding: 10px; }
+    .victory-banner, .deadend-banner { padding: 10px 12px; margin-bottom: 10px; }
+    .victory-title { font-size: 1.05rem; }
+    footer { padding: 12px 10px; font-size: 0.76rem; }
+  }
+
+  @media (max-width: 640px), (orientation: landscape) and (max-height: 539px) {
+    .topbar { position: static; }
+    .topbar-inner { padding: 3px 10px; gap: 8px; flex-wrap: nowrap; }
+    .brand > div { display: none; }
+    .brand-gem { width: 30px; height: 30px; border-radius: 8px; }
+    .topbar-controls { flex: 1; flex-wrap: nowrap; gap: 8px; }
+    .mode-tabs, .lang-switch { padding: 2px; gap: 2px; border-radius: 11px; }
+    .mode-tabs { flex: 1; }
+    .mode-tab {
+      flex: 1;
+      justify-content: center;
+      padding: 4px;
+      font-size: 0.84rem;
+      gap: 4px;
+      border-radius: 8px;
+    }
+    .lang-btn { padding: 4px 10px; }
+    .container { padding: 6px 8px 16px; }
+    .card { padding: 12px; border-radius: 14px; margin-bottom: 10px; }
+    .section-title { font-size: 1.15rem; }
+    .section-desc { font-size: 0.88rem; }
+    .glossary-grid { grid-template-columns: minmax(0, 1fr); }
+    .game-controls { padding: 7px; margin-bottom: 8px; }
+    .game-top-row { flex-direction: column; align-items: stretch; flex-wrap: nowrap; }
+    #game-n-selector, #map-n-selector {
+      display: grid;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      gap: 4px;
+      overflow: visible;
+    }
+    .n-label { display: none; }
+    .n-btn {
+      position: relative;
+      min-width: 0;
+      min-height: 0;
+      height: 38px;
+      padding: 0;
+      border-radius: 9px;
+      font-size: 0.9rem;
+    }
+    .n-check {
+      position: absolute;
+      top: -2px;
+      right: 0;
+      width: 13px;
+      height: 13px;
+      font-size: 0.59rem;
+      box-shadow: 0 0 0 1px white;
+    }
+    .game-top-bar-right { gap: 5px; flex-wrap: nowrap; }
+    .submode-switch { flex: 1; padding: 2px; gap: 2px; }
+    .submode-btn, .btn-guide-toggle {
+      justify-content: center;
+      padding: 4px;
+      font-size: 0.78rem;
+      white-space: nowrap;
+    }
+    .submode-btn { flex: 1 0 auto; min-height: 36px; }
+    .btn-guide-toggle { padding-inline: 8px; }
+    .game-hud { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    #hud-goal-pill, .progress-wrap { display: none; }
+    .hud-label { font-size: 0.74rem; }
+    .game-action-row { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
+    .game-action-row .btn {
+      flex-direction: column;
+      padding: 3px 1px;
+      gap: 2px;
+      font-size: 0.77rem;
+      line-height: 1.2;
+    }
+    .game-action-row .full-label, .game-action-row .rot-badge { display: none; }
+    .game-action-row .short-label { display: inline; }
+    .game-action-row .action-icon { font-size: 1rem; }
+    .gallery { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+    .crystal-card { padding: 8px; }
+    .crystal-card-foot { flex-wrap: wrap; }
+    .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+    .stat-box { padding: 8px; }
+    .stat-value { font-size: 1.16rem; }
+    .stat-label { text-transform: none; letter-spacing: 0; }
+    .filter-pill { min-height: 40px; }
+    .modal { padding: 16px; max-height: 92dvh; }
+    .modal-close { top: 6px; right: 6px; width: 44px; height: 44px; }
+  }
+
+  @media (max-width: 640px) {
+    .container { padding-bottom: calc(70px + env(safe-area-inset-bottom)); }
+    .board-svg-wrap { max-width: min(100%, 420px, max(230px, calc(100svh - 334px - env(safe-area-inset-bottom)))); }
+    .game-action-row {
+      position: fixed;
+      inset: auto 0 0;
+      z-index: 30;
+      margin: 0;
+      padding: 7px 8px calc(7px + env(safe-area-inset-bottom));
+      background: #fff;
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -3px 14px rgba(31, 41, 55, 0.07);
+    }
+    body:has(#panel-game.active) footer { padding-bottom: calc(74px + env(safe-area-inset-bottom)); }
+  }
+
+  @media (max-width: 359px) {
+    .mode-tab span:first-child { display: none; }
+    .submode-btn, .btn-guide-toggle { font-size: 0.7rem; padding-inline: 3px; }
+    .hud-pill { padding-inline: 4px; }
+    .hud-label { font-size: 0.67rem; }
+    .game-action-row .btn { font-size: 0.7rem; }
+  }
+
+  /* Landscape phones use the full left column for the board. */
+  @media (orientation: landscape) and (max-height: 539px) {
+    .topbar-inner, .container {
+      padding-left: max(8px, env(safe-area-inset-left));
+      padding-right: max(8px, env(safe-area-inset-right));
+    }
+    .container { padding-bottom: 8px; }
+    #panel-game.active {
+      display: grid;
+      grid-template-columns: minmax(0, 43%) minmax(0, 1fr);
+      gap: 8px;
+      align-items: start;
+    }
+    .game-layout { display: contents; }
+    .board-card { grid-area: 1 / 1 / 3; }
+    .game-intro-collapsible.is-open { grid-column: 2; }
+    .board-svg-wrap { max-width: min(100%, max(182px, calc(100svh - 130px))); }
+    .game-controls { margin: 0; }
+    .game-layout > .card { grid-column: 2; display: flex; flex-direction: column; padding: 6px; }
+    .game-action-row { position: static; order: -1; margin: 0 0 6px; padding: 0; border: 0; box-shadow: none; }
+    .toggle-label { padding: 5px 7px; font-size: 0.8rem; }
+    .submode-btn, .btn-guide-toggle { padding-inline: 3px; font-size: 0.72rem; }
+    .game-action-row .btn { font-size: 0.73rem; }
+    .hud-pill { padding-inline: 5px; }
+    .hover-info { font-size: 0.76rem; line-height: 1.2; }
+  }
+
+  @media (min-width: 768px) and (orientation: landscape) and (max-height: 860px) and (min-height: 540px) {
+    .topbar-inner { padding: 6px 16px; }
+    .brand-sub { display: none; }
+    .container { padding: 10px 16px 16px; }
+    .game-controls { padding: 9px 12px; margin-bottom: 10px; }
+    .game-top-row { flex-wrap: nowrap; }
+    #game-n-selector { flex: 1; gap: 5px; flex-wrap: nowrap; max-width: 530px; }
+    .n-btn { min-width: 0; flex: 1; padding: 0 4px; }
+    .n-check { position: absolute; top: -3px; right: 0; }
+    .game-layout {
+      grid-template-columns: minmax(0, min(55vw, calc(100svh - 220px), 580px)) minmax(0, 1fr);
+      gap: 14px;
+    }
+    .board-card { padding: 10px 12px; }
+    .board-svg-wrap { max-width: min(100%, calc(100svh - 275px), 520px); }
+    .hover-info { font-size: 0.83rem; }
+    .game-layout > .card { padding: 12px; }
+    .game-action-row .btn { padding: 7px 4px; font-size: 0.8rem; }
+    .advanced-panel { margin-top: 10px; padding: 10px; }
+  }
+
+  @media (min-width: 768px) and (max-width: 960px) and (orientation: landscape) and (max-height: 860px) {
+    #game-n-selector .n-label { display: none; }
+    .submode-btn, .btn-guide-toggle { padding-inline: 6px; font-size: 0.75rem; }
+  }
 </style>
 </head>
 <body>
@@ -1057,11 +1341,11 @@
     </div>
     <div class="topbar-controls">
       <nav class="mode-tabs" role="tablist" data-i18n-aria="modeTabsAria" aria-label="App modes">
-        <button class="mode-tab active" id="tab-game" data-mode="game" role="tab" aria-selected="true">
-          <span>💎</span> <span data-i18n="tabGame">Play: Build a Crystal</span>
+        <button class="mode-tab active" id="tab-game" data-i18n-aria="panelGameAria" data-mode="game" role="tab" aria-selected="true">
+          <span>💎</span> <span data-i18n="tabGame">Play</span>
         </button>
-        <button class="mode-tab" id="tab-map" data-mode="map" role="tab" aria-selected="false">
-          <span>🗺️</span> <span data-i18n="tabMap">Flammenkamp's Map</span>
+        <button class="mode-tab" id="tab-map" data-i18n-aria="panelMapAria" data-mode="map" role="tab" aria-selected="false">
+          <span>🗺️</span> <span data-i18n="tabMap">Map</span>
         </button>
       </nav>
       <div class="lang-switch" role="group" data-i18n-aria="langSwitchAria" aria-label="Language">
@@ -1075,25 +1359,15 @@
 <main class="container">
   <!-- ==================== MODE 1 (DEFAULT): PURE CRYSTAL GAME (SPOILER-FREE) ==================== -->
   <section id="panel-game" class="mode-panel active" data-i18n-aria="panelGameAria" aria-label="Play: Build a Crystal">
-    <div class="card">
-      <h1 class="section-title" data-i18n="gameTitle">Build a Pure Crystal</h1>
-      <p class="section-desc" data-i18n-html="gameDesc">
-        <strong>No-Three-in-Line Problem (Henry Dudeney's Puzzle):</strong> place exactly <strong>2n</strong> points on an <em>n × n</em> board to build a pure crystal so that no three points lie on the same straight line — not horizontally, not vertically, and not along any slanted line. As soon as you place a pair of points, all other cells on their line are blocked.
-      </p>
-      <details class="explainer" style="margin-top: 10px; margin-bottom: 10px;">
-        <summary data-i18n="dudeneySummary">📜 Where did Henry Dudeney's puzzle come from?</summary>
-        <p data-i18n-html="dudeneyP1"></p>
-        <p data-i18n-html="dudeneyP2"></p>
-      </details>
-      <details class="explainer glossary-explainer" id="game-glossary">
-        <summary data-i18n="glossarySummary">📖 Math Glossary — simple guide to terms, symmetries &amp; orbits</summary>
-        <div data-glossary-body></div>
-      </details>
+    <div class="card game-controls">
       <div class="game-top-row">
-        <div class="n-selector" id="game-n-selector" style="margin-top: 0;"><span class="n-label" data-i18n="levelLabel">Level n:</span></div>
-        <div class="submode-switch" role="group" data-i18n-aria="submodeAria" aria-label="Game mode">
-          <button class="submode-btn active" id="submode-classic" data-submode="classic" aria-pressed="true" data-i18n="submodeClassic">🎯 Classic play</button>
-          <button class="submode-btn" id="submode-all" data-submode="all" aria-pressed="false" data-i18n="submodeAll">🏆 Find all solutions</button>
+        <div class="n-selector" id="game-n-selector" role="group" data-i18n-aria="levelLabel" style="margin-top: 0;"><span class="n-label" data-i18n="levelLabel">Level n:</span></div>
+        <div class="game-top-bar-right">
+          <div class="submode-switch" role="group" data-i18n-aria="submodeAria" aria-label="Game mode">
+            <button class="submode-btn active" id="submode-classic" data-submode="classic" aria-pressed="true" data-i18n="submodeClassic">🎯 Classic</button>
+            <button class="submode-btn" id="submode-all" data-submode="all" aria-pressed="false" data-i18n-aria="advancedPanelAria">🏆 Find all · 0/5</button>
+          </div>
+          <button type="button" class="btn-guide-toggle" id="btn-toggle-guide" aria-expanded="false" aria-controls="game-intro-collapsible" data-i18n="btnGuideToggle">Rules</button>
         </div>
       </div>
       <div class="game-hud" aria-live="polite">
@@ -1109,48 +1383,67 @@
         <div class="hud-pill" id="hud-left-pill">
           <div class="hud-label" data-i18n="hudLeft">Left</div>
           <div class="hud-value" id="game-left-val">10</div>
-          <div class="hud-sub" data-i18n="hudLeftSub">to a pure crystal</div>
+          <div class="hud-sub" data-i18n="hudLeftSub">to a full pure crystal</div>
         </div>
         <div class="hud-pill" id="hud-avail-pill">
-          <div class="hud-label" data-i18n="hudAvail">Available cells</div>
+          <div class="hud-label" data-i18n="hudAvail">Free</div>
           <div class="hud-value" id="game-avail-val">25</div>
           <div class="hud-sub" id="game-avail-label">Available cells: 25</div>
         </div>
       </div>
     </div>
 
-    <div id="game-deadend" class="deadend-banner" role="alert" aria-live="assertive">
-      <div>
-        <div class="deadend-title" data-i18n="deadendTitle">⚠️ No free cells left — try another configuration</div>
-        <div style="font-size: 0.85rem; margin-top: 2px;" id="game-deadend-sub">Every remaining empty cell creates three points in a line.</div>
-      </div>
-      <div class="btn-row">
-        <button class="btn" id="btn-deadend-undo" data-i18n="btnUndo">↩️ Undo</button>
-        <button class="btn" id="btn-deadend-reset" data-i18n="btnStartOver">🧹 Start over</button>
-      </div>
-    </div>
-
-    <div id="game-victory" class="victory-banner" role="status" aria-live="polite">
-      <h2 class="victory-title" data-i18n="victoryTitle">🎉 You found a solution!</h2>
-      <p class="victory-text" id="game-victory-text"></p>
-      <div class="victory-sym-box" id="game-victory-sym"></div>
-      <div class="victory-rot-note" id="victory-rot-note"></div>
-      <div class="btn-row" style="margin-top: 10px;">
-        <button class="btn btn-primary" id="btn-play-another" data-i18n="btnPlayAnother">✨ Find another</button>
-        <button class="btn btn-rotate" id="btn-victory-rotate"><span data-i18n="btnRotate90">↻ Rotate 90°</span> <span class="rot-badge" id="victory-rot-badge">0°</span></button>
-        <button class="btn btn-export" id="btn-export-png" data-i18n="btnExportPng">🖼️ Save PNG</button>
-        <button class="btn btn-export" id="btn-export-svg" data-i18n="btnExportSvg">📐 Save SVG</button>
-        <button class="btn btn-export" id="btn-export-txt" data-i18n="btnExportTxt">📄 Save .txt</button>
-        <button class="btn" id="btn-next-level" data-i18n="btnNextLevel">➡️ Next n</button>
-      </div>
+    <div class="game-intro-collapsible card" id="game-intro-collapsible">
+      <h1 class="section-title" data-i18n="gameTitle">Build a Full Pure Crystal</h1>
+      <p class="section-desc" data-i18n-html="gameDesc"></p>
+      <details class="explainer" style="margin-top: 10px; margin-bottom: 10px;">
+        <summary data-i18n="dudeneySummary">📜 Where did Henry Dudeney's puzzle come from?</summary>
+        <p data-i18n-html="dudeneyP1"></p>
+        <p data-i18n-html="dudeneyP2"></p>
+      </details>
+      <details class="explainer glossary-explainer" id="game-glossary">
+        <summary data-i18n="glossarySummary">📖 Math Glossary — simple guide to terms, symmetries &amp; orbits</summary>
+        <div data-glossary-body></div>
+      </details>
     </div>
 
     <div class="game-layout">
       <div class="board-card">
         <div class="board-svg-wrap" id="game-board-wrap"></div>
-        <div class="hover-info" id="game-hover-info">Click an open cell to place a point, or click a placed point to remove it.</div>
+        <div class="hover-info" id="game-hover-info" role="status">5×5 board: place 10 points with no three in a line.</div>
       </div>
       <div class="card" style="margin-bottom: 0;">
+        <div id="game-deadend" class="deadend-banner" role="alert" aria-live="assertive">
+          <div>
+            <div class="deadend-title" data-i18n="deadendTitle">⚠️ No free cells left!</div>
+            <div style="font-size: 0.85rem; margin-top: 2px;" id="game-deadend-sub">Every remaining empty cell creates three points in a line.</div>
+          </div>
+          <div class="btn-row">
+            <button class="btn" id="btn-deadend-undo" data-i18n="btnUndo">↩️ Undo</button>
+            <button class="btn" id="btn-deadend-reset" data-i18n="btnStartOver">🧹 Start over</button>
+          </div>
+        </div>
+
+        <div id="game-victory" class="victory-banner" role="status" aria-live="polite">
+          <h2 class="victory-title" data-i18n="victoryTitle">🎉 You did it!</h2>
+          <p class="victory-text" id="game-victory-text"></p>
+          <div class="victory-sym-box" id="game-victory-sym"></div>
+          <div class="victory-rot-note" id="victory-rot-note"></div>
+          <div class="btn-row" style="margin-top: 10px;">
+            <button class="btn btn-primary" id="btn-play-another" data-i18n="btnPlayAnother">✨ Find another</button>
+            <button class="btn btn-rotate" id="btn-victory-rotate"><span data-i18n="btnRotate90">↻ Rotate 90°</span> <span class="rot-badge" id="victory-rot-badge">0°</span></button>
+            <button class="btn" id="btn-next-level" data-i18n="btnNextLevel">➡️ Next level</button>
+          </div>
+          <details class="victory-exports">
+            <summary data-i18n="exportSummary">Save your crystal</summary>
+            <div class="btn-row">
+              <button class="btn btn-export" id="btn-export-png" data-i18n="btnExportPng">🖼️ Save PNG</button>
+              <button class="btn btn-export" id="btn-export-svg" data-i18n="btnExportSvg">📐 Save SVG</button>
+              <button class="btn btn-export" id="btn-export-txt" data-i18n="btnExportTxt">📄 Save .txt</button>
+            </div>
+          </details>
+        </div>
+
         <div class="progress-wrap" style="margin-top: 0;">
           <div class="progress-head">
             <span id="game-progress-label">Placed: 0, left: 10</span>
@@ -1158,10 +1451,20 @@
           </div>
           <div class="progress-track"><div class="progress-fill" id="game-progress-fill"></div></div>
         </div>
-        <div class="btn-row" style="margin-bottom: 14px;">
-          <button class="btn" id="btn-undo" disabled data-i18n="btnUndo">↩️ Undo</button>
-          <button class="btn btn-rotate" id="btn-rotate-90" disabled><span data-i18n="btnRotate90">↻ Rotate 90°</span> <span class="rot-badge" id="game-rot-badge">0°</span></button>
-          <button class="btn" id="btn-reset" disabled data-i18n="btnClear">🧹 Clear</button>
+        <div class="game-action-row">
+          <button class="btn" id="btn-undo" disabled data-i18n-aria="undoAria">
+            <span class="action-icon" aria-hidden="true">↩</span><span data-i18n="undoLabel">Undo</span>
+          </button>
+          <button class="btn btn-hint" id="btn-hint" data-i18n-aria="hintAria">
+            <span class="action-icon" aria-hidden="true">💡</span><span data-i18n="hintLabel">Hint</span>
+          </button>
+          <button class="btn btn-rotate" id="btn-rotate-90" disabled data-i18n-aria="rotateAria">
+            <span class="action-icon" aria-hidden="true">↻</span><span class="full-label" data-i18n="rotateLabel">Rotate 90°</span><span class="short-label">90°</span>
+            <span class="rot-badge" id="game-rot-badge">0°</span>
+          </button>
+          <button class="btn" id="btn-reset" disabled data-i18n-aria="clearAria">
+            <span class="action-icon" aria-hidden="true">🧹</span><span data-i18n="clearLabel">Clear</span>
+          </button>
         </div>
         <label class="toggle-label">
           <input type="checkbox" id="toggle-all-lines">
@@ -1177,10 +1480,10 @@
           <div style="font-size: 0.81rem; color: var(--muted);" data-i18n-html="advancedDesc"></div>
           <div class="collection-stickers" id="game-collection-stickers"></div>
         </div>
-        <div style="margin-top: 14px; font-size: 0.85rem; color: var(--muted); line-height: 1.55;">
-          <strong data-i18n="howToPlayTitle">How to play:</strong>
-          <ul style="margin: 6px 0 0; padding-left: 18px;" data-i18n-html="howToPlayList"></ul>
-        </div>
+        <details class="help-details" id="game-help-details">
+          <summary data-i18n="howToPlayTitle">How to play</summary>
+          <ul style="margin: 8px 0 0; padding-left: 18px;" data-i18n-html="howToPlayList"></ul>
+        </details>
       </div>
     </div>
   </section>
@@ -1190,7 +1493,7 @@
     <div class="card">
       <h1 class="section-title" data-i18n="mapTitle">Flammenkamp's Map of Pure Crystals</h1>
       <p class="section-desc" data-i18n-html="mapDesc"></p>
-      <div class="n-selector" id="map-n-selector"><span class="n-label" data-i18n="sizeLabel">Size n:</span></div>
+      <div class="n-selector" id="map-n-selector" role="group" data-i18n-aria="sizeLabel"><span class="n-label" data-i18n="sizeLabel">Size n:</span></div>
       <div class="stats-grid" id="map-stats"></div>
       <details class="explainer glossary-explainer" id="map-glossary">
         <summary data-i18n="glossarySummary">📖 Math Glossary — simple guide to terms, symmetries &amp; orbits</summary>
@@ -1252,48 +1555,57 @@ const I18N = (() => {
       brandSub: "No-Three-in-Line Problem (Henry Dudeney's Puzzle) · n = 3..10",
       modeTabsAria: "App modes",
       langSwitchAria: "Language",
-      tabGame: "Play: Build a Crystal",
-      tabMap: "Flammenkamp's Map",
+      tabGame: "Play",
+      tabMap: "Map",
       panelGameAria: "Play: Build a Crystal",
       panelMapAria: "Flammenkamp's Map",
-      gameTitle: "Build a Pure Crystal",
-      gameDesc: "<strong>No-Three-in-Line Problem (Henry Dudeney's Puzzle):</strong> place exactly <strong>2n</strong> points on an <em>n × n</em> board to build a pure crystal so that no three points lie on the same straight line — not horizontally, not vertically, and not along any slanted line. As soon as you place a pair of points, all other cells on their line are blocked.",
+      gameTitle: "Build a Full Pure Crystal",
+      gameDesc: "Each gem is one point. Together they form a crystal.<br>Place <strong>2n</strong> points on an <em>n × n</em> board with no three in a line. Two points block every other cell on their line, even when it slopes.",
       dudeneySummary: "📜 Where did Henry Dudeney's puzzle come from?",
       dudeneyP1: "In 1917, English mathematician and puzzle creator <strong>Henry Ernest Dudeney</strong> published Puzzle #317 in <em>Amusements in Mathematics</em>: place 16 pawns on an 8×8 chessboard so that no three lie on the same straight line — horizontally, vertically, diagonally, or along any slanted line.",
       dudeneyP2: "Over time, that chessboard puzzle grew into a famous open problem in combinatorial geometry: for which grid sizes <em>n × n</em> can you place the maximum <strong>2n</strong> points without a single collinear triple?",
       glossarySummary: "📖 Math Glossary — simple guide to terms, symmetries & orbits",
-      glossaryIntro: "Plain-language explanations of the math words used in this app (written for school students):",
+      glossaryIntro: "Explore the words behind the puzzle.",
       glossarySymTitle: "Symmetry classes on a square board (from most symmetric to none):",
       levelLabel: "Level n:",
       sizeLabel: "Size n:",
       submodeAria: "Game mode",
-      submodeClassic: "🎯 Classic play",
-      submodeAll: "🏆 Find all solutions",
+      submodeClassic: "🎯 Classic",
+      submodeAll: "🏆 Find all",
       hudGoal: "Goal",
       hudPlaced: "Placed",
       hudLeft: "Left",
-      hudLeftSub: "to a pure crystal",
-      hudAvail: "Available cells",
-      deadendTitle: "⚠️ No free cells left — try another configuration",
+      hudLeftSub: "to a full pure crystal",
+      hudAvail: "Free",
+      deadendTitle: "⚠️ No free cells left!",
       btnUndo: "↩️ Undo",
       btnStartOver: "🧹 Start over",
-      btnClear: "🧹 Clear",
+      undoLabel: "Undo",
+      hintLabel: "Hint",
+      rotateLabel: "Rotate 90°",
+      clearLabel: "Clear",
+      undoAria: "Undo last move",
+      hintAria: "Show a hint",
+      rotateAria: "Rotate 90° clockwise",
+      clearAria: "Clear the board",
       btnRotate90: "↻ Rotate 90°",
-      victoryTitle: "🎉 You found a solution!",
+      exportSummary: "Save your crystal",
+      btnGuideToggle: "Rules",
+      victoryTitle: "🎉 You did it!",
       btnPlayAnother: "✨ Find another",
       btnExportPng: "🖼️ Save PNG",
       btnExportSvg: "📐 Save SVG",
       btnExportTxt: "📄 Save .txt",
-      btnNextLevel: "➡️ Next n",
+      btnNextLevel: "➡️ Next level",
       toggleAllLines: "Show all lines between points",
       advancedPanelAria: "Advanced mode: Find all solutions",
-      advancedDesc: "Collect all unique pure crystals for the chosen <em>n</em> (up to rotations and reflections D₄). Your progress is saved in the browser; click a ★ to load a solution you already found.",
-      howToPlayTitle: "How to play:",
-      howToPlayList: "<li>Click an open cell to place a point.</li><li>Click a placed point again to remove it.</li><li>Blocked cells are marked with an × — hover over any of them to see which pair of points blocks it (including slanted 1:2, 1:3, and 2:3 lines!).</li>",
+      advancedDesc: "Turns and flips count as the same crystal. Your finds are saved in this browser. Tap a ★ to play one again.",
+      howToPlayTitle: "How to play",
+      howToPlayList: "<li>Tap a free cell to place a point. Tap the gem to remove it.</li><li>Tap an × to see the two points that block that cell. Watch for sloping lines too!</li>",
       mapTitle: "Flammenkamp's Map of Pure Crystals",
-      mapDesc: "A <strong>full (maximum) pure crystal</strong> on an <em>n × n</em> board is a set of exactly <strong>2n</strong> points with no three on the same straight line (not horizontally, not vertically, and not along any slanted line). Every crystal below is mathematically verified (T = 0) and grouped up to symmetries of the square.",
+      mapDesc: "A <strong>full pure crystal</strong> has <strong>2n</strong> points on an <em>n × n</em> board, with no three in a line. Tap a crystal to see how it looks when you turn it or flip it.",
       closeAria: "Close",
-      inspTryD4: "Try rotating and flipping (D₄):",
+      inspTryD4: "Try turning and flipping the crystal (D₄)",
       inspFlipX: "↔ Flip",
       inspFlipY: "↕ Flip",
       inspReset: "↺ Reset",
@@ -1306,48 +1618,57 @@ const I18N = (() => {
       brandSub: "Задача об отсутствии трёх точек на одной прямой (задача Генри Дьюдени) · n = 3..10",
       modeTabsAria: "Режимы приложения",
       langSwitchAria: "Язык",
-      tabGame: "Игра «Собери кристалл»",
-      tabMap: "Карта Фламменкампа",
-      panelGameAria: "Игра Собери кристалл",
+      tabGame: "Игра",
+      tabMap: "Карта",
+      panelGameAria: "Игра «Собери кристалл»",
       panelMapAria: "Карта Фламменкампа",
-      gameTitle: "Собери чистый кристалл",
-      gameDesc: "<strong>Задача об отсутствии трёх точек на одной прямой (задача Генри Дьюдени):</strong> расставь на доске <em>n × n</em> ровно <strong>2n</strong> точек, чтобы собрать чистый кристалл, в котором никакие три точки не лежат на одной прямой — ни по горизонтали, ни по вертикали, ни на любой наклонной прямой. Как только ты ставишь пару точек, все остальные клетки на их прямой сразу закрываются.",
+      gameTitle: "Собери полный чистый кристалл",
+      gameDesc: "Каждый самоцвет — это точка. Все вместе они образуют кристалл.<br>Поставь на поле <em>n × n</em> ровно <strong>2n</strong> точек так, чтобы никакие три не лежали на одной прямой. Две точки закрывают все остальные клетки на их прямой, даже наклонной.",
       dudeneySummary: "📜 Откуда взялась задача Генри Дьюдени?",
-      dudeneyP1: "В 1917 году английский математик и автор головоломок <strong>Генри Эрнест Дьюдени</strong> опубликовал в сборнике <em>Amusements in Mathematics</em> (головоломка № 317) задачу о расстановке 16 пешек на шахматной доске 8×8 так, чтобы никакие три не лежали на одной прямой — ни по горизонтали, ни по вертикали, ни по диагонали, ни на любой наклонной прямой.",
-      dudeneyP2: "Со временем эта шахматная головоломка выросла в знаменитую открытую проблему комбинаторной геометрии: для каких размеров сетки <em>n × n</em> можно расставить максимальные <strong>2n</strong> точек без единой коллинеарной тройки.",
+      dudeneyP1: "В 1917 году <strong>Генри Эрнест Дьюдени</strong> опубликовал в книге <em>Amusements in Mathematics</em> головоломку № 317. Попробуй поставить на шахматную доску 8×8 сразу 16 пешек так, чтобы никакие три не лежали на одной прямой!",
+      dudeneyP2: "А что, если взять доску другого размера? Можно ли на любом поле <em>n × n</em> при n ≥ 2 расставить <strong>2n</strong> точек по тем же правилам?",
       glossarySummary: "📖 Глоссарий — основные термины, симметрии и орбиты простым языком",
-      glossaryIntro: "Короткие и понятные объяснения математических слов, которые встречаются в игре и на карте (для школьников и всех любопытных):",
+      glossaryIntro: "Узнай, что означают слова из игры и карты.",
       glossarySymTitle: "Виды симметрий на квадратной доске (от самой симметричной до асимметричной):",
       levelLabel: "Уровень n:",
       sizeLabel: "Размер n:",
       submodeAria: "Режим игры",
-      submodeClassic: "🎯 Обычная игра",
-      submodeAll: "🏆 Найти все решения",
+      submodeClassic: "🎯 Играть",
+      submodeAll: "🏆 Найти все",
       hudGoal: "Цель",
-      hudPlaced: "Поставлено",
+      hudPlaced: "Точки",
       hudLeft: "Осталось",
-      hudLeftSub: "до чистого кристалла",
-      hudAvail: "Доступно клеток",
-      deadendTitle: "⚠️ Свободных клеток нет, попробуйте другую конфигурацию",
+      hudLeftSub: "до полного чистого кристалла",
+      hudAvail: "Свободно",
+      deadendTitle: "⚠️ Свободных клеток нет!",
       btnUndo: "↩️ Отменить ход",
       btnStartOver: "🧹 Начать заново",
-      btnClear: "🧹 Очистить",
-      btnRotate90: "↻ Повернуть 90°",
-      victoryTitle: "🎉 Вы нашли решение!",
+      undoLabel: "Отменить",
+      hintLabel: "Подсказка",
+      rotateLabel: "Поворот на 90°",
+      clearLabel: "Очистить",
+      undoAria: "Отменить ход",
+      hintAria: "Показать подсказку",
+      rotateAria: "Повернуть на 90° по часовой стрелке",
+      clearAria: "Очистить поле",
+      btnRotate90: "↻ Поворот на 90°",
+      exportSummary: "Сохранить кристалл",
+      btnGuideToggle: "Правила",
+      victoryTitle: "🎉 Ура! Кристалл собран!",
       btnPlayAnother: "✨ Найти другое",
       btnExportPng: "🖼️ Скачать PNG",
       btnExportSvg: "📐 Скачать SVG",
       btnExportTxt: "📄 Скачать .txt",
-      btnNextLevel: "➡️ Перейти к следующему n",
+      btnNextLevel: "➡️ Следующий уровень",
       toggleAllLines: "Показать все прямые между точками",
-      advancedPanelAria: "Продвинутый режим Найти все решения",
-      advancedDesc: "Собирай все уникальные чистые кристаллы для выбранного <em>n</em> (с точностью до поворотов и отражений D₄). Прогресс сохраняется в браузере; нажми на ★, чтобы загрузить уже найденное решение.",
-      howToPlayTitle: "Как играть:",
-      howToPlayList: "<li>Кликни по свободной клетке, чтобы поставить точку.</li><li>Кликни по поставленной точке ещё раз, чтобы снять её.</li><li>Закрытые клетки отмечены крестиком — наведи на любую из них, чтобы увидеть, какая пара точек её перекрывает (включая наклонные прямые 1:2, 1:3, 2:3!).</li>",
+      advancedPanelAria: "Найти все решения",
+      advancedDesc: "Повороты и отражения одного кристалла считаются за одно решение. Твои находки сохраняются в браузере. Нажми на ★, чтобы открыть кристалл.",
+      howToPlayTitle: "Как играть",
+      howToPlayList: "<li>Нажми на свободную клетку, чтобы поставить точку. Нажми на самоцвет, чтобы убрать его.</li><li>Нажми на × и посмотри, какие две точки закрыли клетку. Прямая может идти и под наклоном!</li>",
       mapTitle: "Карта чистых кристаллов Фламменкампа",
-      mapDesc: "<strong>Полный (максимальный) чистый кристалл</strong> на доске <em>n × n</em> — это ровно <strong>2n</strong> точек, среди которых никакие три не лежат на одной прямой (ни по горизонтали, ни по вертикали, ни на любой наклонной прямой). Все кристаллы ниже проверены математически (T = 0) и сгруппированы с учётом симметрий квадрата.",
+      mapDesc: "<strong>Полный чистый кристалл</strong> — это <strong>2n</strong> точек на поле <em>n × n</em>, среди которых никакие три не лежат на одной прямой. Нажми на кристалл, чтобы повернуть или отразить его.",
       closeAria: "Закрыть",
-      inspTryD4: "Попробуй покрутить и отзеркалить (D₄):",
+      inspTryD4: "Попробуй повернуть и отразить кристалл (D₄)",
       inspFlipX: "↔ Отразить",
       inspFlipY: "↕ Отразить",
       inspReset: "↺ Сбросить",
@@ -1361,25 +1682,25 @@ const I18N = (() => {
       { icon: "♟️", term: "Grid (n × n)", def: "A square board with n columns and n rows — n² cells in total. For example, a chessboard is an 8×8 grid (64 cells), and a 5×5 grid has 25 cells." },
       { icon: "📏", term: "Collinear points (Three in a line)", def: "Three or more points you can connect with a single straight ruler. This includes rows, columns, 45° diagonals, and slanted “knight-move” lines — for example, (1,1), (3,2), and (5,3) lie on one line!" },
       { icon: "🧭", term: "Direction & Slope", def: "The step vector (Δx, Δy) from one point to the next along a line — for example, (2, 1) means “2 right, 1 down”. Three points lie on one line if the step vectors from a shared point are proportional (same slope ratio Δy / Δx, or both vertical with Δx = 0)." },
-      { icon: "🔷", term: "Crystal (project metaphor)", def: "A figurative term used in this project for any arrangement of points placed on an n × n grid. A general crystal may still have forbidden triples on a line (say T = 2 or T = 10) while you are searching for a clean solution." },
-      { icon: "💎", term: "Pure crystal (T = 0, project metaphor)", def: "A figurative project term for any configuration with zero collinear triples (T = 0) — no three points lie on any straight line. Your goal in the game is a full (maximum) pure crystal of size 2n (like 10 points on 5×5)." },
+      { icon: "🔷", term: "Crystal (project metaphor)", def: "Any pattern of points on the board. We use T to count how many triples lie on a straight line." },
+      { icon: "💎", term: "Pure crystal (T = 0, project metaphor)", def: "No three points lie on one line. Even a partly filled board in this game is pure. A full pure crystal has exactly 2n points, like 10 on a 5×5 board. That’s your goal!" },
       { icon: "🐦", term: "The 2n limit (Pigeonhole Principle)", def: "Why can't you place more than 2n points? Each of the n rows can hold at most 2 points (a 3rd would make three in a horizontal line). So the total is at most 2 × n — just like fitting at most 2 pigeons in each of n boxes!" },
       { icon: "🔄", term: "Symmetry (D₄: rotations & flips)", def: "A square board has 8 ways to turn or mirror it (rotations by 0°, 90°, 180°, 270°, plus 4 mirror flips). This group of 8 moves is called D₄. Turning or flipping a pure crystal gives the “same” unique solution from another angle." },
-      { icon: "🪐", term: "Orbit (×1 to ×8)", def: "How many different-looking boards you get by rotating and flipping one crystal. Here |Aut| is the stabilizer size — the number of square symmetries (out of 8: 1, 2, 4, or 8) that leave the crystal unchanged. A snowflake-like crystal with full symmetry (D₄, |Aut| = 8) looks identical under all 8 moves (orbit ×1); an asymmetric crystal (C₁, |Aut| = 1) gives 8 different pictures (orbit ×8). Formula: orbit = 8 / |Aut|." },
+      { icon: "🪐", term: "Orbit (×1 to ×8)", def: "Imagine a pattern on a square tile. Its orbit is the set of different pictures you get by turning and flipping the tile. The stabilizer size |Aut| counts how many of the 8 moves keep the picture unchanged, including doing nothing. Orbit size = 8 / |Aut|." },
       { icon: "🚧", term: "Saturated / Dead-end configuration", def: "A pure crystal (T = 0) where every empty cell is already blocked, so you cannot add another point without creating three in a line — even with fewer than 2n points placed. Just undo a couple of moves and try a new path!" },
-      { icon: "📜", term: "Dudeney's 1917 Puzzle", def: "Published by Henry Ernest Dudeney in 1917 (Amusements in Mathematics, #317) as placing 16 pawns on an 8×8 chessboard with no three in a line. Whether 2n points always fit for every n × n grid with n ≥ 2 is still an open math problem! Solutions are known for all n ≤ 46, while for large n mathematicians suspect it may be impossible." }
+      { icon: "📜", term: "Dudeney's 1917 Puzzle", def: "Can you place 16 pawns on an 8×8 chessboard with no three in a line? Now try the same challenge with 2n points on an n × n board, for any n ≥ 2." }
     ],
     ru: [
       { icon: "♟️", term: "Решётка (n × n)", def: "Квадратная доска из n столбцов и n строк — всего n² клеток. Например, шахматная доска — это решётка 8×8 (64 клетки), а доска 5×5 состоит из 25 клеток." },
       { icon: "📏", term: "Коллинеарные точки (три на одной прямой)", def: "Три или больше точек, которые можно соединить одной линейкой. Сюда входят строки, столбцы, обычные диагонали под 45° и наклонные прямые вроде «хода коня» — например, клетки (1,1), (3,2) и (5,3) лежат на одной прямой!" },
       { icon: "🧭", term: "Направление (шаг и наклон) прямой", def: "Вектор шага (Δx, Δy) от одной точки к следующей вдоль прямой — например, (2, 1) означает «2 вправо, 1 вниз». Три точки лежат на одной прямой, если шаги от общей точки пропорциональны (одинаковый угловой коэффициент Δy / Δx или оба вертикальны с Δx = 0)." },
-      { icon: "🔷", term: "Кристалл (образный термин проекта)", def: "Образное название в этом проекте для любой расстановки точек на решётке n × n. У обычного кристалла ещё могут оставаться запрещённые тройки точек на одной прямой (например, T = 2 или T = 10) — с такими конфигурациями работают во время поиска." },
-      { icon: "💎", term: "Чистый кристалл (T = 0, образный термин проекта)", def: "Образное название для любой конфигурации совсем без троек на одной прямой (T = 0). Цель игры — собрать полный (максимальный) чистый кристалл из 2n точек (например, 10 точек на доске 5×5)." },
+      { icon: "🔷", term: "Кристалл (образный термин проекта)", def: "Любая расстановка точек на поле. Буква T обозначает число троек точек, лежащих на одной прямой." },
+      { icon: "💎", term: "Чистый кристалл (T = 0, образный термин проекта)", def: "Никакие три точки не лежат на одной прямой. В игре твой кристалл всегда чистый. Твоя цель — собрать полный чистый кристалл из 2n точек, например 10 точек на поле 5×5." },
       { icon: "🐦", term: "Предел 2n (принцип Дирихле)", def: "Почему нельзя поставить больше 2n точек? В каждой из n строк поместится не больше 2 точек (третья сразу даст три на одной горизонтали). Значит, всего точек не больше 2 × n — это знаменитый принцип Дирихле!" },
       { icon: "🔄", term: "Симметрия (D₄: повороты и отражения)", def: "Квадратную доску можно повернуть (0°, 90°, 180°, 270°) или отзеркалить 4 способами — всего 8 движений (группа D₄). Если повернуть или отразить чистый кристалл, получится «тот же самый» уникальный кристалл, просто с другого ракурса." },
-      { icon: "🪐", term: "Орбита (×1 … ×8)", def: "Сколько разных картинок на доске получается, если крутить и отражать один кристалл. Здесь |Aut| — размер стабилизатора, то есть число симметрий квадрата (из 8: 1, 2, 4 или 8), которые оставляют кристалл на месте. Идеально симметричный кристалл (как снежинка, D₄, |Aut| = 8) не меняется ни при одном из 8 движений (орбита ×1); несимметричный (C₁, |Aut| = 1) даёт 8 разных положений (орбита ×8). Формула: орбита = 8 / |Aut|." },
+      { icon: "🪐", term: "Орбита (×1 … ×8)", def: "Представь узор на квадратной плитке. Его орбита — все разные картинки, которые получаются при поворотах и отражениях плитки. Число |Aut| — размер стабилизатора. Оно показывает, сколько из 8 движений оставляют узор прежним, включая поворот на 0°. Размер орбиты равен 8 / |Aut|." },
       { icon: "🚧", term: "Насыщенная конфигурация (тупик)", def: "Чистый кристалл (T = 0), к которому уже нельзя добавить ни одной точки без образования тройки на одной прямой — даже если поставлено меньше 2n точек. В игре это сигнал отменить пару ходов и пойти другим путём." },
-      { icon: "📜", term: "Задача Дьюдени (1917)", def: "Опубликована Генри Эрнестом Дьюдени в 1917 году (Amusements in Mathematics, № 317) как задача о расстановке 16 пешек на шахматной доске 8×8 без трёх на одной прямой. Можно ли всегда поставить 2n точек на доске n × n для любого n ≥ 2 — до сих пор открытая задача! Решения найдены для всех n ≤ 46, но для очень больших n математики предполагают, что это может быть невозможно." }
+      { icon: "📜", term: "Задача Дьюдени (1917)", def: "Сможешь поставить 16 пешек на шахматную доску 8×8 так, чтобы никакие три не лежали на одной прямой? А если взять 2n точек и поле n × n при n ≥ 2?" }
     ]
   };
 
@@ -1498,7 +1819,7 @@ function getD4OpName(op) {
 
 const SYM_DETAIL_I18N = {
   en: {
-    C1: "Asymmetric crystal (no non-trivial rotations or reflections)",
+    C1: "Each turn or flip gives a different picture",
     D4: "Full square symmetry: 90°, 180°, 270° turns and 4 mirror axes (vertical, horizontal, both diagonals)",
     C4: "Rotational symmetry: 90°, 180°, 270° turns, no mirror axes",
     "D2-axis": "180° turn and 2 mirror axes (vertical ↔ and horizontal ↕)",
@@ -1510,7 +1831,7 @@ const SYM_DETAIL_I18N = {
     "D1-anti": "Mirror symmetry: 1 mirror axis (anti-diagonal ↗)"
   },
   ru: {
-    C1: "Асимметричный кристалл (нет нетривиальных поворотов и отражений)",
+    C1: "Каждый поворот или отражение даёт новую картинку",
     D4: "Полная симметрия квадрата: повороты на 90°, 180°, 270° и 4 оси отражения (вертикальная, горизонтальная, обе диагонали)",
     C4: "Поворотная симметрия: повороты на 90°, 180°, 270°, без осей отражения",
     "D2-axis": "Поворот на 180° и 2 оси отражения (вертикальная ↔ и горизонтальная ↕)",
@@ -1522,15 +1843,6 @@ const SYM_DETAIL_I18N = {
     "D1-anti": "Зеркальная симметрия: 1 ось отражения (побочная диагональ ↗)"
   }
 };
-
-function pluralRu(num, one, few, many) {
-  const n100 = Math.abs(num) % 100;
-  const n10 = n100 % 10;
-  if (n100 >= 11 && n100 <= 19) return many;
-  if (n10 === 1) return one;
-  if (n10 >= 2 && n10 <= 4) return few;
-  return many;
-}
 
 // ==================== MODULE 2: GEOMETRY & SYMMETRY ENGINE ====================
 const GeometryEngine = (() => {
@@ -1553,34 +1865,6 @@ const GeometryEngine = (() => {
       }
     }
     return count;
-  }
-  function countAvailableCells(pts, n) {
-    const m = pts.length;
-    if (m === 0) return n * n;
-    if (m === 1) return n * n - 1;
-    const occupied = new Uint8Array(n * n);
-    for (let i = 0; i < m; i++) {
-      occupied[pts[i][1] * n + pts[i][0]] = 1;
-    }
-    let available = 0;
-    for (let y = 0; y < n; y++) {
-      for (let x = 0; x < n; x++) {
-        if (occupied[y * n + x]) continue;
-        let blocked = false;
-        for (let i = 0; i < m && !blocked; i++) {
-          const x1 = pts[i][0], y1 = pts[i][1];
-          for (let j = i + 1; j < m; j++) {
-            const x2 = pts[j][0], y2 = pts[j][1];
-            if ((x2 - x1) * (y - y1) === (y2 - y1) * (x - x1)) {
-              blocked = true;
-              break;
-            }
-          }
-        }
-        if (!blocked) available++;
-      }
-    }
-    return available;
   }
   function decodePoints(flat, n) {
     const pts = [];
@@ -1756,7 +2040,7 @@ const GeometryEngine = (() => {
     return out.join("");
   }
   return {
-    gcd, isCollinear, countCollinearTriples, countAvailableCells,
+    gcd, isCollinear, countCollinearTriples,
     decodePoints, applyD4, sortKey, canonicalKey, analyzeSymmetry,
     identifyCrystal, computeBlocked, renderCrystalSVG
   };
@@ -1957,7 +2241,14 @@ const ExportEngine = (() => {
 const DiscoveryStore = (() => {
   const KEY = "pure_crystals_discovered_v1";
   let state = {};
-  try { state = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (_) { state = {}; }
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY) || "{}");
+    for (let n = 3; n <= 10; n++) {
+      if (Array.isArray(saved[n])) {
+        state[n] = saved[n].filter(i => Number.isInteger(i) && FLAMMENKAMP_DATA[n].crystals[i]);
+      }
+    }
+  } catch (_) { state = {}; }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (_) {} }
   function getFound(n) { return Array.isArray(state[String(n)]) ? state[String(n)] : []; }
   function getTotalFound() {
@@ -2066,17 +2357,17 @@ const MapMode = (() => {
 
   function renderInspectorMeta() {
     const isRu = I18N.getLang() === "ru";
-    const c = FLAMMENKAMP_DATA[String(inspN)].crystals[inspIdx];
-    const meta = getSymMeta(c.g);
+    const sym = GeometryEngine.analyzeSymmetry(inspCurrentPts, inspN);
+    const meta = getSymMeta(sym.code);
     inspTitleEl.textContent = isRu
       ? "Чистый кристалл #" + (inspIdx + 1) + " (доска " + inspN + "×" + inspN + ", " + (2 * inspN) + " точек)"
       : "Pure crystal #" + (inspIdx + 1) + " (" + inspN + "×" + inspN + " board, " + (2 * inspN) + " points)";
-    inspSubEl.innerHTML = "<span class=\"sym-badge sym-" + c.g + "\">" + meta.label + "</span> · " + (isRu ? "Орбита: ×" : "Orbit: ×") + c.o;
-    const stabList = c.s.map(op => "<li>" + getD4OpName(op) + "</li>").join("");
+    inspSubEl.innerHTML = "<span class=\"sym-badge sym-" + sym.code + "\">" + meta.label + "</span> · " + (isRu ? "Орбита: ×" : "Orbit: ×") + sym.orbit;
+    const stabList = sym.stabilizer.map(op => "<li>" + getD4OpName(op) + "</li>").join("");
     inspSymInfo.innerHTML = "<p style=\"margin:0 0 8px;\">" + meta.desc + "</p><div style=\"font-weight:700;margin-bottom:4px;\">" +
       (isRu
-        ? "Стабилизатор (движения, оставляющие кристалл на месте, " + c.s.length + " из 8):"
-        : "Stabilizer (moves that leave this crystal unchanged, " + c.s.length + " of 8):") +
+        ? "Стабилизатор (движения, оставляющие кристалл на месте, " + sym.aut + " из 8):"
+        : "Stabilizer (moves that leave this crystal unchanged, " + sym.aut + " of 8):") +
       "</div><ul style=\"margin:0;padding-left:18px;\">" + stabList + "</ul>";
   }
 
@@ -2087,12 +2378,12 @@ const MapMode = (() => {
     inspOriginalPts = GeometryEngine.decodePoints(c.p, n);
     inspCurrentPts = inspOriginalPts.map(p => [p[0], p[1]]);
     inspRotDeg = 0;
-    renderInspectorMeta();
     updateInspectorView();
     modalEl.classList.add("open");
   }
 
   function updateInspectorView() {
+    renderInspectorMeta();
     const isRu = I18N.getLang() === "ru";
     const badge = document.getElementById("insp-rot-badge");
     if (badge) badge.textContent = inspRotDeg + "°";
@@ -2100,7 +2391,7 @@ const MapMode = (() => {
     const same = GeometryEngine.sortKey(inspCurrentPts) === GeometryEngine.sortKey(inspOriginalPts);
     inspMatchWrap.innerHTML = same
       ? "<span class=\"match-pill same\">" + (isRu ? "✓ Совпадает с исходным положением!" : "✓ Matches the original position!") + "</span>"
-      : "<span class=\"match-pill diff\">" + (isRu ? "↻ Другое положение из той же D₄-орбиты" : "↻ Another position in the same D₄ orbit") + "</span>";
+      : "<span class=\"match-pill diff\">" + (isRu ? "↻ Тот же кристалл в другом положении" : "↻ Same crystal, different position") + "</span>";
     const sorted = inspCurrentPts.slice().sort((a, b) => (a[0] - b[0]) || (a[1] - b[1]));
     inspCoords.textContent = sorted.map(p => "(" + (p[0] + 1) + ", " + (p[1] + 1) + ")").join("  ");
   }
@@ -2118,7 +2409,6 @@ const MapMode = (() => {
   function onLanguageChange() {
     render();
     if (modalEl.classList.contains("open")) {
-      renderInspectorMeta();
       updateInspectorView();
     }
   }
@@ -2126,48 +2416,84 @@ const MapMode = (() => {
 })();
 
 // ==================== CONFETTI ENGINE (PURE JS) ====================
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const Confetti = (() => {
   const canvas = document.getElementById("confetti-canvas");
   const ctx = canvas.getContext("2d");
-  let particles = [];
-  let animId = null;
-  function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+  const colors = ["#4f46e5", "#0ea5e9", "#10b981", "#f59e0b", "#ec4899", "#8b5cf6"];
+  const particles = [];
+  let frame = null;
+  let previousTime = 0;
+  let life = 0;
+
+  function resize() {
+    const dpr = window.devicePixelRatio || 1;
+    const width = Math.round(window.innerWidth * dpr);
+    const height = Math.round(window.innerHeight * dpr);
+    if (canvas.width !== width || canvas.height !== height) {
+      canvas.width = width;
+      canvas.height = height;
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
   window.addEventListener("resize", resize);
   resize();
+
   function burst() {
-    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const colors = ["#4f46e5", "#0ea5e9", "#10b981", "#f59e0b", "#ec4899", "#8b5cf6"];
-    const cx = canvas.width / 2, cy = Math.min(260, canvas.height * 0.35);
+    if (reducedMotion.matches) return;
+    resize();
+    particles.length = 0;
+    previousTime = performance.now();
+    life = 1;
+    const cx = window.innerWidth / 2, cy = Math.min(260, window.innerHeight * 0.35);
     for (let i = 0; i < 90; i++) {
       const angle = Math.random() * Math.PI * 2;
-      const speed = 4 + Math.random() * 10;
+      const speed = 240 + Math.random() * 600;
       particles.push({
-        x: cx, y: cy, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed - 4,
+        x: cx, y: cy, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed - 240,
         size: 5 + Math.random() * 6, color: colors[i % colors.length],
-        rot: Math.random() * Math.PI * 2, vrot: (Math.random() - 0.5) * 0.25, life: 1
+        rot: Math.random() * Math.PI * 2, vrot: (Math.random() - 0.5) * 15
       });
     }
-    if (!animId) loop();
+    if (frame === null) frame = requestAnimationFrame(loop);
   }
-  function loop() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    particles = particles.filter(p => p.life > 0.02);
-    for (const p of particles) {
-      p.x += p.vx; p.y += p.vy; p.vy += 0.22; p.vx *= 0.99; p.rot += p.vrot; p.life -= 0.012;
-      ctx.save(); ctx.globalAlpha = Math.max(0, p.life); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
-      ctx.fillStyle = p.color; ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65); ctx.restore();
+  function loop(now) {
+    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    const dt = Math.max(0, (now - previousTime) / 1000);
+    previousTime = now;
+    life -= dt * 0.72;
+    if (reducedMotion.matches || life <= 0) {
+      particles.length = 0;
+      frame = null;
+      return;
     }
-    if (particles.length > 0) { animId = requestAnimationFrame(loop); }
-    else { ctx.clearRect(0, 0, canvas.width, canvas.height); animId = null; }
+    const gravity = 792, drag = Math.exp(-0.6 * dt);
+    for (const p of particles) {
+      p.x += p.vx * (1 - drag) / 0.6;
+      p.vx *= drag;
+      p.y += (p.vy + gravity * dt / 2) * dt;
+      p.vy += gravity * dt;
+      p.rot += p.vrot * dt;
+      ctx.save();
+      ctx.globalAlpha = life;
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+      ctx.restore();
+    }
+    frame = requestAnimationFrame(loop);
   }
   return { burst };
 })();
 
-// ==================== MODULE 4: MODE 2 — PURE CRYSTAL GAME (SPOILER-FREE + ADVANCED) ====================
+// ==================== MODULE 4: MODE 1 — PURE CRYSTAL GAME (SPOILER-FREE + ADVANCED) ====================
 const GameMode = (() => {
+  const pad = 28, cell = 48;
+  const center = i => pad + (i + 0.5) * cell;
   let n = 5;
   let placed = [];
-  let history = [];
+  const history = [];
   let showAllLines = false;
   let hoveredBlocked = null;
   let wonCurrentBoard = false;
@@ -2178,8 +2504,8 @@ const GameMode = (() => {
   let builtBoardN = null;
   let currentBlocked = new Map();
   let currentAvailCount = 25;
-  let lastAddedKey = null;
-  let removedGhost = null;
+  let activeHintCell = null;
+  let noCompletion = false;
 
   const nSelectorEl = document.getElementById("game-n-selector");
   const submodeClassicBtn = document.getElementById("submode-classic");
@@ -2206,6 +2532,11 @@ const GameMode = (() => {
   const btnRotate90 = document.getElementById("btn-rotate-90");
   const gameRotBadge = document.getElementById("game-rot-badge");
   const btnReset = document.getElementById("btn-reset");
+  const btnHint = document.getElementById("btn-hint");
+  const boardCardEl = boardWrap.closest(".board-card");
+  const btnToggleGuide = document.getElementById("btn-toggle-guide");
+  const introCollapsibleEl = document.getElementById("game-intro-collapsible");
+  const helpDetailsEl = document.getElementById("game-help-details");
   const toggleLines = document.getElementById("toggle-all-lines");
   const liveSymEl = document.getElementById("game-live-symmetry");
   const victoryEl = document.getElementById("game-victory");
@@ -2227,8 +2558,8 @@ const GameMode = (() => {
 
   function syncRotationBadges() {
     const label = rotationDeg + "°";
-    if (gameRotBadge) gameRotBadge.textContent = label;
-    if (victoryRotBadge) victoryRotBadge.textContent = label;
+    gameRotBadge.textContent = label;
+    victoryRotBadge.textContent = label;
   }
 
   function updateVictoryRotationNote() {
@@ -2240,19 +2571,110 @@ const GameMode = (() => {
     const curKey = GeometryEngine.sortKey(placed);
     const sameAsStart = victoryBaseKey && curKey === victoryBaseKey;
     const isRu = I18N.getLang() === "ru";
-    victoryRotNoteEl.textContent = sameAsStart
-      ? (isRu ? "↻ Поворот " + rotationDeg + "° — кристалл совпал сам с собой (инвариантен относительно поворота на " + rotationDeg + "°)!" : "↻ Rotated " + rotationDeg + "° — the crystal matches itself (invariant under a " + rotationDeg + "° turn)!")
-      : (isRu ? "↻ Поворот " + rotationDeg + "° — другое положение той же уникальной конфигурации (с точностью до симметрий D₄, T = 0)." : "↻ Rotated " + rotationDeg + "° — another position of the same unique crystal (up to D₄ symmetries, T = 0).");
+    victoryRotNoteEl.textContent = "↻ " + rotationDeg + "° · " + (sameAsStart
+      ? (isRu ? "Узор снова совпал с исходным!" : "The pattern matches the original!")
+      : (isRu ? "Тот же кристалл в другом положении." : "Same crystal, different position."));
     victoryRotNoteEl.classList.add("show");
   }
 
-  function setLevel(newN) {
-    n = newN; placed = []; history = []; hoveredBlocked = null; wonCurrentBoard = false;
-    rotationDeg = 0; victoryBaseKey = null; lastAddedKey = null; removedGhost = null;
-    victoryEl.classList.remove("show");
-    deadendEl.classList.remove("show");
-    syncRotationBadges();
+  function drawHintCell(cellCoord) {
+    const layer = document.getElementById("hint-layer");
+    if (!layer) return;
+    if (!cellCoord) { layer.innerHTML = ""; return; }
+    const cx = center(cellCoord[0]), cy = center(cellCoord[1]);
+    const r = cell * 0.37;
+    layer.innerHTML =
+      "<g class=\"hint-ring\">" +
+      "<circle cx=\"" + cx + "\" cy=\"" + cy + "\" r=\"" + (r * 1.18) + "\" fill=\"#f59e0b\" fill-opacity=\"0.16\" stroke=\"#f59e0b\" stroke-width=\"2.8\" stroke-dasharray=\"6 4\"/>" +
+      "<circle cx=\"" + cx + "\" cy=\"" + cy + "\" r=\"" + (r * 0.38) + "\" fill=\"#f59e0b\" fill-opacity=\"0.85\"/>" +
+      "</g>";
+  }
+
+  function computeHint() {
+    const target = 2 * n;
+    if (placed.length >= target && GeometryEngine.countCollinearTriples(placed) === 0) {
+      return { type: "done" };
+    }
+    const entry = FLAMMENKAMP_DATA[String(n)];
+    if (!entry || !entry.crystals) return { type: "none" };
+    const placedKeys = new Set(placed.map(p => p[0] + "," + p[1]));
+    const foundSet = new Set(DiscoveryStore.getFound(n));
+    const ops = ["id", "rot90", "rot180", "rot270", "flipX", "flipY", "diag", "anti"];
+    const order = entry.crystals.map((c, idx) => ({ c, idx }));
+    if (advancedMode) {
+      order.sort((a, b) => (foundSet.has(a.idx) ? 1 : 0) - (foundSet.has(b.idx) ? 1 : 0));
+    }
+    for (const item of order) {
+      const basePts = GeometryEngine.decodePoints(item.c.p, n);
+      for (const op of ops) {
+        const transformed = GeometryEngine.applyD4(basePts, n, op);
+        const solSet = new Set(transformed.map(p => p[0] + "," + p[1]));
+        let matches = true;
+        for (const k of placedKeys) {
+          if (!solSet.has(k)) { matches = false; break; }
+        }
+        if (matches) {
+          for (const pt of transformed) {
+            const pk = pt[0] + "," + pt[1];
+            if (!placedKeys.has(pk) && !currentBlocked.has(pk)) {
+              return { type: "cell", x: pt[0], y: pt[1] };
+            }
+          }
+        }
+      }
+    }
+    return { type: "deadend" };
+  }
+
+  function clearFeedback() {
+    activeHintCell = null;
+    noCompletion = false;
+    hoveredBlocked = null;
+    boardWrap.classList.remove("rot-pulse");
+    btnUndo.classList.remove("nudge-highlight");
+    drawHintCell(null);
+    drawHoverReasons(0, 0, null);
+  }
+
+  function showHint() {
+    clearFeedback();
+    const res = computeHint();
+    if (res.type === "cell") {
+      activeHintCell = [res.x, res.y];
+      drawHintCell(activeHintCell);
+      btnReset.disabled = false;
+    } else if (res.type === "deadend") {
+      noCompletion = true;
+      if (!btnUndo.disabled) btnUndo.classList.add("nudge-highlight");
+    }
+    updateHoverUI(currentAvailCount);
+  }
+
+  function saveMove() {
+    // Point coordinates and victory metadata are immutable between moves.
+    history.push({ pts: placed.slice(), rot: rotationDeg, won: wonCurrentBoard, victoryBaseKey, lastVictoryMeta });
+    clearFeedback();
+  }
+
+  function clearVictory() {
+    wonCurrentBoard = false;
+    victoryBaseKey = null;
+    lastVictoryMeta = null;
+  }
+
+  function startFresh() {
+    clearFeedback();
+    clearVictory();
+    placed = [];
+    history.length = 0;
+    rotationDeg = 0;
     renderAll();
+  }
+
+  function setLevel(newN) {
+    if (newN === n) return;
+    n = newN;
+    startFresh();
   }
 
   function setSubmode(isAdvanced) {
@@ -2261,8 +2683,7 @@ const GameMode = (() => {
     submodeClassicBtn.setAttribute("aria-pressed", String(!advancedMode));
     submodeAllBtn.classList.toggle("active", advancedMode);
     submodeAllBtn.setAttribute("aria-pressed", String(advancedMode));
-    advancedPanel.classList.toggle("show", advancedMode);
-    if (advancedMode) renderCollection();
+    renderCollection();
   }
 
   function renderNSelector() {
@@ -2279,203 +2700,163 @@ const GameMode = (() => {
   }
 
   function renderCollection() {
+    const total = FLAMMENKAMP_DATA[n].unique;
+    const found = DiscoveryStore.getFound(n);
+    const count = found.length + "/" + total;
+    submodeAllBtn.textContent = I18N.t("submodeAll") + " · " + count;
+    submodeAllBtn.setAttribute("aria-label", I18N.t("advancedPanelAria") + " · " + count);
     advancedPanel.classList.toggle("show", advancedMode);
     if (!advancedMode) return;
-    const totalUnique = FLAMMENKAMP_DATA[String(n)].unique;
-    const found = DiscoveryStore.getFound(n);
-    const foundSet = new Set(found);
-    const isRu = I18N.getLang() === "ru";
-    collectionTitle.textContent = isRu
-      ? "Найдено " + found.length + " из " + totalUnique + " " + pluralRu(totalUnique, "уникального решения", "уникальных решений", "уникальных решений") + " (n = " + n + ")"
-      : "Found " + found.length + " of " + totalUnique + " unique " + (totalUnique === 1 ? "solution" : "solutions") + " (n = " + n + ")";
-    collectionTotal.textContent = (isRu ? "Всего открыто: " : "Total discovered: ") + DiscoveryStore.getTotalFound() + " / 307";
-    collectionFill.style.width = Math.min(100, (found.length / totalUnique) * 100) + "%";
 
-    const maxShow = Math.min(totalUnique, 36);
-    let html = "";
-    for (let i = 0; i < maxShow; i++) {
-      const isF = foundSet.has(i);
-      if (isF) {
-        html += "<button type=\"button\" class=\"sticker found clickable\" data-cidx=\"" + i + "\" title=\"" + (isRu ? "Кристалл #" + (i + 1) + " открыт — нажми, чтобы загрузить на доску" : "Crystal #" + (i + 1) + " discovered — click to load on the board") + "\">★</button>";
-      } else {
-        html += "<span class=\"sticker\" title=\"" + (isRu ? "Кристалл #" + (i + 1) + " ещё не найден" : "Crystal #" + (i + 1) + " not found yet") + "\">?</span>";
-      }
-    }
-    if (totalUnique > maxShow) {
-      const extraFound = found.filter(i => i >= maxShow).length;
-      html += "<span style=\"font-size:0.78rem;color:var(--muted);align-self:center;margin-left:4px;\">" + (isRu ? "+ ещё " + (totalUnique - maxShow) + " (найдено: " + extraFound + ")" : "+ " + (totalUnique - maxShow) + " more (found: " + extraFound + ")") + "</span>";
-    }
-    collectionStickers.innerHTML = html;
-    collectionStickers.querySelectorAll("button.sticker.clickable").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const idx = Number(btn.dataset.cidx);
-        const c = FLAMMENKAMP_DATA[String(n)].crystals[idx];
-        if (!c) return;
-        history.push(placed.map(p => [p[0], p[1]]));
-        placed = GeometryEngine.decodePoints(c.p, n);
-        hoveredBlocked = null;
-        wonCurrentBoard = true;
-        rotationDeg = 0;
-        lastAddedKey = null;
-        removedGhost = null;
-        syncRotationBadges();
-        renderBoardAndStatus();
-        onVictory(true);
-      });
-    });
+    const isRu = I18N.getLang() === "ru";
+    collectionTitle.textContent = isRu ? "Найдено " + found.length + " из " + total : "Found " + found.length + " of " + total;
+    collectionTotal.textContent = (isRu ? "Всего открыто: " : "Total discovered: ") + DiscoveryStore.getTotalFound() + " / 307";
+    collectionFill.style.width = (found.length / total) * 100 + "%";
+    collectionStickers.innerHTML = found.map(i => {
+      const label = (isRu ? "Открыть кристалл #" : "Load crystal #") + (i + 1);
+      return '<button type="button" class="sticker found clickable" data-cidx="' + i +
+        '" title="' + label + '" aria-label="' + label + '">★<span>' + (i + 1) + '</span></button>';
+    }).join("");
   }
+
+  collectionStickers.addEventListener("click", e => {
+    const button = e.target.closest("button[data-cidx]");
+    if (!button) return;
+    const crystal = FLAMMENKAMP_DATA[n].crystals[button.dataset.cidx];
+    saveMove();
+    placed = GeometryEngine.decodePoints(crystal.p, n);
+    onVictory(true);
+    renderBoardAndStatus();
+    if (boardCardEl.getBoundingClientRect().top < 0) boardCardEl.scrollIntoView({ block: "center" });
+  });
 
   function handleCellClick(x, y) {
     const idx = placed.findIndex(p => p[0] === x && p[1] === y);
-    if (idx !== -1) {
-      history.push(placed.map(p => [p[0], p[1]]));
-      placed.splice(idx, 1);
-      wonCurrentBoard = false;
-      victoryBaseKey = null;
-      victoryEl.classList.remove("show");
-      hoveredBlocked = null;
-      lastAddedKey = null;
-      removedGhost = [x, y];
-      renderBoardAndStatus();
+    const cellKey = x + "," + y;
+    if (currentBlocked.has(cellKey)) {
+      clearFeedback();
+      const reasons = currentBlocked.get(cellKey);
+      hoveredBlocked = { x, y, reasons };
+      drawHoverReasons(x, y, reasons);
+      updateHoverUI(currentAvailCount);
+      hoverInfoEl.classList.add("shake");
       return;
     }
-    if (currentBlocked.has(x + "," + y)) return;
-    history.push(placed.map(p => [p[0], p[1]]));
-    placed.push([x, y]);
-    hoveredBlocked = null;
-    lastAddedKey = x + "," + y;
-    removedGhost = null;
-    renderBoardAndStatus();
-    if (placed.length === 2 * n && GeometryEngine.countCollinearTriples(placed) === 0 && !wonCurrentBoard) {
-      wonCurrentBoard = true;
+    saveMove();
+    if (idx !== -1) {
+      const [removed] = placed.splice(idx, 1);
+      clearVictory();
+      renderBoardAndStatus(null, removed);
+      return;
+    }
+    const point = [x, y];
+    placed.push(point);
+    if (placed.length === 2 * n && GeometryEngine.countCollinearTriples(placed) === 0) {
       onVictory(false);
     }
+    renderBoardAndStatus(point);
   }
 
   function rotate90() {
-    if (placed.length === 0) return;
-    history.push(placed.map(p => [p[0], p[1]]));
+    if (!placed.length) return;
+    saveMove();
     placed = GeometryEngine.applyD4(placed, n, "rot90");
     rotationDeg = (rotationDeg + 90) % 360;
-    hoveredBlocked = null;
-    lastAddedKey = null;
-    removedGhost = null;
-    syncRotationBadges();
-    boardWrap.classList.remove("rot-pulse");
-    void boardWrap.offsetWidth;
-    boardWrap.classList.add("rot-pulse");
+    if (!reducedMotion.matches) boardWrap.classList.add("rot-pulse");
     renderBoardAndStatus();
-    if (wonCurrentBoard) {
-      const sym = GeometryEngine.analyzeSymmetry(placed, n);
-      victorySymEl.innerHTML = renderSymmetryHtml(sym);
-      updateVictoryRotationNote();
-    }
   }
+  boardWrap.addEventListener("animationend", e => {
+    if (e.animationName === "boardRotatePulse") boardWrap.classList.remove("rot-pulse");
+    if (e.target.matches(".sparkle, .line-flash, .crystal-ghost")) e.target.remove();
+  });
 
   function renderSymmetryHtml(sym) {
-    const isRu = I18N.getLang() === "ru";
-    const meta = getSymMeta(sym.code);
-    if (sym.isSymmetric) {
-      const opsList = sym.stabilizer.filter(op => op !== "id").map(op => getD4OpName(op)).join("; ");
-      return "<div><strong>" + (isRu ? "Симметрия кристалла:" : "Crystal symmetry:") + "</strong> <span class=\"sym-badge sym-" + sym.code + "\">" + meta.label + "</span> — " + sym.detail + "</div>" +
-             "<div style=\"font-size:0.82rem;color:var(--muted);margin-top:4px;\">" + (isRu ? "Нетривиальные преобразования" : "Non-trivial symmetries") + " (" + (sym.aut - 1) + "): " + opsList + " · " + (isRu ? "орбита ×" : "orbit ×") + sym.orbit + "</div>";
-    }
-    return "<div><strong>" + (isRu ? "Симметрия кристалла:" : "Crystal symmetry:") + "</strong> <span class=\"sym-badge sym-C1\">" + meta.label + "</span> — " + (isRu ? "асимметричный кристалл (нет нетривиальных поворотов и отражений, орбита ×8)." : "asymmetric crystal (no non-trivial rotations or flips, orbit ×8).") + "</div>";
+    return '<span class="sym-badge sym-' + sym.code + '">' + getSymMeta(sym.code).label + '</span> ' + sym.detail;
   }
 
-  function renderVictoryContent() {
-    if (!wonCurrentBoard || !lastVictoryMeta) return;
+  function renderVictoryContent(sym) {
     const isRu = I18N.getLang() === "ru";
-    const sym = GeometryEngine.analyzeSymmetry(placed, n);
-    const { totalUnique, matchNumber, isNew, fromReplay, foundNow } = lastVictoryMeta;
+    const { matchNumber, isNew, fromReplay } = lastVictoryMeta;
+    const size = n + "×" + n;
+    const number = matchNumber ? " #" + matchNumber : "";
+    const article = n === 8 ? "an" : "a";
     let msg = isRu
-      ? "Чистый кристалл на сетке <strong>" + n + "×" + n + "</strong>: поставлено <strong>" + (2 * n) + "</strong> точек, коллинеарных троек <strong>T = 0</strong>."
-      : "Pure crystal on an <strong>" + n + "×" + n + "</strong> grid: <strong>" + (2 * n) + "</strong> points placed, collinear triples <strong>T = 0</strong>.";
-    if (totalUnique !== null) {
-      msg += isRu
-        ? "<br>Для сетки " + n + "×" + n + " существует <strong>" + totalUnique + "</strong> " + pluralRu(totalUnique, "уникальное решение", "уникальных решения", "уникальных решений") + " (с точностью до симметрий D₄)."
-        : "<br>For an " + n + "×" + n + " grid, there " + (totalUnique === 1 ? "is" : "are") + " <strong>" + totalUnique + "</strong> unique " + (totalUnique === 1 ? "solution" : "solutions") + " (up to D₄ symmetries).";
+      ? "Полный чистый кристалл" + number + " на поле " + size + ". Все " + (2 * n) + " точек на месте!"
+      : "Full pure crystal" + number + " on " + article + " " + size + " board. All " + (2 * n) + " points fit!";
+    if (isNew) {
+      msg += isRu ? " 🌟 В коллекции новый кристалл!" : " 🌟 New crystal in your collection!";
+    } else if (matchNumber && !fromReplay) {
+      msg += isRu ? " Этот кристалл уже есть в коллекции." : " This crystal is already in your collection.";
     }
-    if (matchNumber !== null) {
-      msg += isRu ? " Это кристалл <strong>#" + matchNumber + "</strong>." : " This is crystal <strong>#" + matchNumber + "</strong>.";
-      if (!fromReplay) {
-        if (advancedMode) {
-          msg += "<br>" + (isNew
-            ? (isRu ? "🌟 Новое уникальное решение добавлено в коллекцию!" : "🌟 New unique solution added to your collection!")
-            : (isRu ? "✨ Это решение уже было найдено ранее (возможно, в другом повороте или отражении)." : "✨ You already found this solution earlier (perhaps rotated or flipped).")) +
-            (isRu ? " Прогресс для n = " + n + ": <strong>" + foundNow + " из " + totalUnique + "</strong>." : " Progress for n = " + n + ": <strong>" + foundNow + " of " + totalUnique + "</strong>.");
-        } else if (isNew) {
-          msg += "<br>" + (isRu ? "🌟 Новое уникальное решение сохранено!" : "🌟 New unique solution saved!");
-        }
-      }
-    }
-    victoryText.innerHTML = msg;
+    victoryText.textContent = msg;
     victorySymEl.innerHTML = renderSymmetryHtml(sym);
+    btnNextLevel.style.display = n < 10 ? "inline-flex" : "none";
     updateVictoryRotationNote();
   }
 
   function onVictory(fromReplay) {
-    if (!fromReplay) Confetti.burst();
+    wonCurrentBoard = true;
     victoryBaseKey = GeometryEngine.sortKey(placed);
     rotationDeg = 0;
-    syncRotationBadges();
-
     const match = GeometryEngine.identifyCrystal(placed, n);
-    const entry = FLAMMENKAMP_DATA[String(n)];
-    const totalUnique = entry ? entry.unique : null;
-    let isNew = false;
-    let matchNumber = null;
-    let foundNow = DiscoveryStore.getFound(n).length;
-    if (match) {
-      isNew = DiscoveryStore.record(n, match.index);
-      matchNumber = match.number;
-      foundNow = DiscoveryStore.getFound(n).length;
+    const isNew = !fromReplay && match && DiscoveryStore.record(n, match.index);
+    lastVictoryMeta = { matchNumber: match?.number, isNew, fromReplay };
+    if (!fromReplay) {
+      Confetti.burst();
+      renderNSelector();
+      renderCollection();
     }
-    lastVictoryMeta = { totalUnique, matchNumber, isNew, fromReplay: Boolean(fromReplay), foundNow };
-    renderVictoryContent();
-    btnNextLevel.style.display = n < 10 ? "inline-flex" : "none";
-    victoryEl.classList.add("show");
-    renderNSelector();
-    renderCollection();
   }
 
   function updateHoverUI(availCount) {
+    const isRu = I18N.getLang() === "ru";
+    const target = 2 * n;
+    const size = n + "×" + n;
     hoverInfoEl.className = "hover-info";
     if (hoveredBlocked) {
-      const x = hoveredBlocked.x, y = hoveredBlocked.y, reasons = hoveredBlocked.reasons;
-      const r0 = reasons[0];
-      const isRu = I18N.getLang() === "ru";
-      const extra = reasons.length > 1 ? (isRu ? " (и ещё " + (reasons.length - 1) + ")" : " (and " + (reasons.length - 1) + " more)") : "";
+      const { x, y, reasons } = hoveredBlocked;
+      const { p1, p2 } = reasons[0];
+      const coords = ([a, b]) => "(" + (a + 1) + ", " + (b + 1) + ")";
+      const extra = reasons.length > 1 ? (isRu ? " (и ещё " : " (+") + (reasons.length - 1) + ")" : "";
       hoverInfoEl.classList.add("blocked-msg");
       hoverInfoEl.textContent = isRu
-        ? "⛔ Клетка (" + (x + 1) + ", " + (y + 1) + ") закрыта: на одной прямой с (" + (r0.p1[0] + 1) + ", " + (r0.p1[1] + 1) + ") и (" + (r0.p2[0] + 1) + ", " + (r0.p2[1] + 1) + ")" + extra
-        : "⛔ Cell (" + (x + 1) + ", " + (y + 1) + ") is blocked: in a line with (" + (r0.p1[0] + 1) + ", " + (r0.p1[1] + 1) + ") and (" + (r0.p2[0] + 1) + ", " + (r0.p2[1] + 1) + ")" + extra;
-      return;
-    }
-    const isRu = I18N.getLang() === "ru";
-    if (placed.length < 2 * n && availCount === 0) {
-      hoverInfoEl.classList.add("deadend-msg");
+        ? "⛔ Клетка " + coords([x, y]) + " на одной прямой с " + coords(p1) + " и " + coords(p2) + extra
+        : "⛔ Cell " + coords([x, y]) + " is in line with " + coords(p1) + " and " + coords(p2) + extra;
+    } else if (activeHintCell) {
+      const coords = "(" + (activeHintCell[0] + 1) + ", " + (activeHintCell[1] + 1) + ")";
+      hoverInfoEl.classList.add("hint-msg");
       hoverInfoEl.textContent = isRu
-        ? "⚠️ Свободных клеток нет, попробуйте другую конфигурацию (поставлено " + placed.length + " из " + (2 * n) + ")."
-        : "⚠️ No free cells left — try another configuration (" + placed.length + " of " + (2 * n) + " placed).";
-      return;
+        ? "💡 Попробуй клетку " + coords + ", чтобы собрать полный чистый кристалл!"
+        : "💡 Try cell " + coords + " to build a full pure crystal!";
+    } else if (wonCurrentBoard) {
+      hoverInfoEl.classList.add("won-msg");
+      hoverInfoEl.textContent = isRu ? "✨ Полный чистый кристалл собран!" : "✨ Your full pure crystal is complete!";
+    } else if (noCompletion || availCount === 0) {
+      hoverInfoEl.classList.add("deadend-msg");
+      hoverInfoEl.textContent = availCount === 0
+        ? (isRu ? "Свободных клеток нет. Отмени ход и попробуй ещё раз!" : "No free cells left. Undo a move and try again!")
+        : (isRu ? "Так все " + target + " точек не поставить. Попробуй отменить ход." : "You can’t fit all " + target + " points from here. Try undoing a move.");
+    } else if (!placed.length) {
+      hoverInfoEl.textContent = isRu
+        ? "Поле " + size + ": поставь " + target + " точек так, чтобы никакие три не лежали на одной прямой."
+        : size + " board: place " + target + " points with no three in a line.";
+    } else {
+      hoverInfoEl.textContent = isRu
+        ? "Нажми на клетку, чтобы поставить точку, или на самоцвет, чтобы убрать его."
+        : "Tap a free cell to place a point. Tap a gem to remove it.";
     }
-    hoverInfoEl.textContent = isRu
-      ? "Нажми на свободную клетку, чтобы поставить точку, или на точку, чтобы убрать её."
-      : "Click an open cell to place a point, or click a placed point to remove it.";
   }
 
   function drawHoverReasons(x, y, reasons) {
     const hoverLayer = document.getElementById("hover-line-layer");
     if (!hoverLayer) return;
     if (!reasons || reasons.length === 0) { hoverLayer.innerHTML = ""; return; }
-    const pad = 28, cell = 48, r = cell * 0.34;
+    const r = cell * 0.34;
     const r0 = reasons[0], seg = r0.seg;
-    const x1 = pad + seg[0] * cell + cell / 2, y1 = pad + seg[1] * cell + cell / 2;
-    const x2 = pad + seg[2] * cell + cell / 2, y2 = pad + seg[3] * cell + cell / 2;
-    const hx = pad + x * cell + cell / 2, hy = pad + y * cell + cell / 2;
-    const p1x = pad + r0.p1[0] * cell + cell / 2, p1y = pad + r0.p1[1] * cell + cell / 2;
-    const p2x = pad + r0.p2[0] * cell + cell / 2, p2y = pad + r0.p2[1] * cell + cell / 2;
+    const [x1, y1, x2, y2] = seg.map(center);
+    const hx = center(x), hy = center(y);
+    const [p1x, p1y] = r0.p1.map(center);
+    const [p2x, p2y] = r0.p2.map(center);
     hoverLayer.innerHTML =
       "<line x1=\"" + x1 + "\" y1=\"" + y1 + "\" x2=\"" + x2 + "\" y2=\"" + y2 + "\" stroke=\"#e11d48\" stroke-width=\"3.2\" stroke-dasharray=\"7 5\" stroke-linecap=\"round\" opacity=\"0.88\"/>" +
       "<circle cx=\"" + p1x + "\" cy=\"" + p1y + "\" r=\"" + (r * 1.25) + "\" fill=\"none\" stroke=\"#e11d48\" stroke-width=\"3\"/>" +
@@ -2486,10 +2867,15 @@ const GameMode = (() => {
   function ensureBoardScaffold() {
     if (builtBoardN === n && document.getElementById("game-svg")) return;
     builtBoardN = n;
-    const pad = 28, cell = 48, gridSize = n * cell, total = gridSize + pad * 2;
+    const gridSize = n * cell, total = gridSize + pad * 2;
     const out = [];
     out.push("<svg id=\"game-svg\" viewBox=\"0 0 " + total + " " + total + "\" width=\"100%\" height=\"100%\" xmlns=\"http://www.w3.org/2000/svg\">");
-    out.push("<defs><pattern id=\"hatch\" width=\"8\" height=\"8\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"8\" stroke=\"#e2d9cb\" stroke-width=\"2\"/></pattern></defs>");
+    out.push("<defs>" +
+    "<pattern id=\"hatch\" width=\"8\" height=\"8\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"8\" stroke=\"#e2d9cb\" stroke-width=\"2\"/></pattern>" +
+    "<linearGradient id=\"crystal-grad\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0%\" stop-color=\"#6366f1\"/><stop offset=\"55%\" stop-color=\"#4f46e5\"/><stop offset=\"100%\" stop-color=\"#312e81\"/></linearGradient>" +
+    "<linearGradient id=\"crystal-facet\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0%\" stop-color=\"#e0f2fe\" stop-opacity=\"0.95\"/><stop offset=\"100%\" stop-color=\"#7dd3fc\" stop-opacity=\"0.75\"/></linearGradient>" +
+    "<radialGradient id=\"crystal-aura\" cx=\"50%\" cy=\"50%\" r=\"50%\"><stop offset=\"0%\" stop-color=\"#6366f1\" stop-opacity=\"0.34\"/><stop offset=\"100%\" stop-color=\"#6366f1\" stop-opacity=\"0\"/></radialGradient>" +
+    "</defs>");
     out.push("<rect x=\"" + pad + "\" y=\"" + pad + "\" width=\"" + gridSize + "\" height=\"" + gridSize + "\" rx=\"8\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"2\"/>");
     for (let i = 0; i < n; i++) {
       const c = pad + i * cell + cell / 2;
@@ -2506,13 +2892,14 @@ const GameMode = (() => {
         out.push("<rect class=\"cell-bg\" data-cell=\"" + key + "\" data-base-fill=\"" + baseFill + "\" x=\"" + rx + "\" y=\"" + ry + "\" width=\"" + cell + "\" height=\"" + cell + "\" fill=\"" + baseFill + "\" stroke=\"#e5ded3\" stroke-width=\"1\"/>");
         out.push("<g class=\"cell-blocked-fx\" data-cell=\"" + key + "\">");
         out.push("<rect x=\"" + rx + "\" y=\"" + ry + "\" width=\"" + cell + "\" height=\"" + cell + "\" fill=\"url(#hatch)\" opacity=\"0.75\"/>");
-        out.push("<line x1=\"" + (cx - d) + "\" y1=\"" + (cy - d) + "\" x2=\"" + (cx + d) + "\" y2=\"" + (cy + d) + "\" stroke=\"#cbd5e1\" stroke-width=\"2.2\" stroke-linecap=\"round\"/>");
-        out.push("<line x1=\"" + (cx + d) + "\" y1=\"" + (cy - d) + "\" x2=\"" + (cx - d) + "\" y2=\"" + (cy + d) + "\" stroke=\"#cbd5e1\" stroke-width=\"2.2\" stroke-linecap=\"round\"/>");
+        out.push("<line x1=\"" + (cx - d) + "\" y1=\"" + (cy - d) + "\" x2=\"" + (cx + d) + "\" y2=\"" + (cy + d) + "\" stroke=\"#8896a8\" stroke-width=\"2.2\" stroke-linecap=\"round\"/>");
+        out.push("<line x1=\"" + (cx + d) + "\" y1=\"" + (cy - d) + "\" x2=\"" + (cx - d) + "\" y2=\"" + (cy + d) + "\" stroke=\"#8896a8\" stroke-width=\"2.2\" stroke-linecap=\"round\"/>");
         out.push("</g>");
       }
     }
-    out.push("<g id=\"all-lines-layer\" pointer-events=\"none\"></g>");
+    out.push("<g id=\"all-lines-layer\" pointer-events=\"none\" stroke=\"#6366f1\" stroke-width=\"2.2\" stroke-linecap=\"round\"></g>");
     out.push("<g id=\"hover-line-layer\" pointer-events=\"none\"></g>");
+    out.push("<g id=\"hint-layer\" pointer-events=\"none\"></g>");
     out.push("<g id=\"fx-layer\" pointer-events=\"none\"></g>");
     out.push("<g id=\"points-layer\" pointer-events=\"none\"></g>");
     for (let y = 0; y < n; y++) {
@@ -2526,7 +2913,8 @@ const GameMode = (() => {
     boardWrap.querySelectorAll(".cell-hit").forEach(rect => {
       const x = Number(rect.dataset.x), y = Number(rect.dataset.y), key = x + "," + y;
       rect.addEventListener("click", () => handleCellClick(x, y));
-      rect.addEventListener("mouseenter", () => {
+      rect.addEventListener("pointerenter", e => {
+        if (e.pointerType !== "mouse") return;
         if (currentBlocked.has(key)) {
           const reasons = currentBlocked.get(key);
           hoveredBlocked = { x: x, y: y, reasons: reasons };
@@ -2539,7 +2927,8 @@ const GameMode = (() => {
         }
       });
     });
-    boardWrap.onmouseleave = () => {
+    boardWrap.onpointerleave = e => {
+      if (e.pointerType !== "mouse") return;
       if (hoveredBlocked) {
         hoveredBlocked = null;
         drawHoverReasons(0, 0, null);
@@ -2548,38 +2937,66 @@ const GameMode = (() => {
     };
   }
 
-  function renderBoardAndStatus() {
+  function lineSVG([x1, y1, x2, y2]) {
+    return '<line x1="' + center(x1) + '" y1="' + center(y1) + '" x2="' + center(x2) + '" y2="' + center(y2) + '"/>';
+  }
+
+  function jewelSVG([x, y], classes, delay) {
+    const cx = center(x), cy = center(y), r = cell * 0.34;
+    const top = cx + "," + (cy - r), right = (cx + r * 0.88) + "," + cy;
+    const bottom = cx + "," + (cy + r), left = (cx - r * 0.88) + "," + cy;
+    const sparkle = delay == null ? "" :
+      '<path class="sparkle" style="animation-delay:' + delay + 'ms" d="M' + (cx + 7) + ' ' + (cy - 18) +
+      ' q1 9 9 10 q-8 1 -9 10 q-1 -9 -9 -10 q8 -1 9 -10Z"/>';
+    return '<g class="' + classes + '">' +
+      '<circle cx="' + cx + '" cy="' + cy + '" r="' + (r * 1.32) + '" fill="url(#crystal-aura)"/>' +
+      '<polygon points="' + [top, right, bottom, left].join(" ") + '" fill="url(#crystal-grad)" stroke="#312e81" stroke-width="1.6"/>' +
+      '<polygon points="' + top + ' ' + right + ' ' + cx + ',' + (cy - r * 0.06) + '" fill="url(#crystal-facet)"/>' +
+      '<polygon points="' + left + ' ' + bottom + ' ' + cx + ',' + (cy + r * 0.08) + '" fill="#312e81" fill-opacity="0.28"/>' +
+      '<circle cx="' + (cx - r * 0.22) + '" cy="' + (cy - r * 0.22) + '" r="' + (r * 0.16) +
+      '" fill="#fff" fill-opacity="0.92"/>' + sparkle + '</g>';
+  }
+
+  function renderBoardAndStatus(added = null, removed = null) {
     ensureBoardScaffold();
 
     const res = GeometryEngine.computeBlocked(placed, n);
+    const flash = new Set();
+    if (added && !reducedMotion.matches) {
+      // Newly blocked cells on the same line share one segment.
+      for (const [key, reasons] of res.blocked) {
+        if (!currentBlocked.has(key)) flash.add(reasons[0].seg);
+      }
+    }
     currentBlocked = res.blocked;
-    const lines = res.lines;
-    const availCount = GeometryEngine.countAvailableCells(placed, n);
+    const availCount = n * n - placed.length - currentBlocked.size;
     currentAvailCount = availCount;
     const target = 2 * n;
     const remaining = Math.max(0, target - placed.length);
     const isDeadEnd = placed.length < target && availCount === 0;
-    const isSolvedNow = placed.length === target && GeometryEngine.countCollinearTriples(placed) === 0;
+    syncRotationBadges();
 
     const isRu = I18N.getLang() === "ru";
-    goalLabelEl.textContent = isRu ? "Надо поставить 2n = " + target + " точек" : "Place 2n = " + target + " points";
+    goalLabelEl.textContent = isRu ? "Поставь " + target + " точек" : "Place " + target + " points";
     placedValEl.textContent = String(placed.length);
     leftValEl.textContent = String(remaining);
     availValEl.textContent = String(availCount);
     counterLabelEl.textContent = isRu ? "Поставлено: " + placed.length + ", осталось: " + remaining : "Placed: " + placed.length + ", left: " + remaining;
     availLabelEl.textContent = (isRu ? "Доступно клеток: " : "Available cells: ") + availCount;
 
-    hudPlacedPill.classList.toggle("done", isSolvedNow);
-    hudLeftPill.classList.toggle("done", isSolvedNow);
+    hudPlacedPill.classList.toggle("done", wonCurrentBoard);
+    hudLeftPill.classList.toggle("done", wonCurrentBoard);
     hudAvailPill.classList.toggle("warn", isDeadEnd);
-    hudAvailPill.classList.toggle("done", isSolvedNow);
+    hudAvailPill.classList.toggle("done", wonCurrentBoard);
 
-    progressLabel.textContent = isRu ? "Поставлено: " + placed.length + ", осталось: " + remaining : "Placed: " + placed.length + ", left: " + remaining;
-    freeLabel.textContent = (isRu ? "Доступно клеток: " : "Available cells: ") + availCount;
+    progressLabel.textContent = counterLabelEl.textContent;
+    freeLabel.textContent = availLabelEl.textContent;
     progressFill.style.width = Math.min(100, (placed.length / target) * 100) + "%";
     btnUndo.disabled = history.length === 0;
     btnRotate90.disabled = placed.length === 0;
-    btnReset.disabled = placed.length === 0;
+    btnReset.disabled = !placed.length && !activeHintCell;
+    btnHint.disabled = wonCurrentBoard;
+    boardCardEl.classList.toggle("is-victory", wonCurrentBoard);
 
     deadendEl.classList.toggle("show", isDeadEnd);
     if (isDeadEnd) {
@@ -2589,18 +3006,15 @@ const GameMode = (() => {
       btnDeadendUndo.disabled = history.length === 0;
     }
 
-    if (placed.length >= 2) {
-      const sym = GeometryEngine.analyzeSymmetry(placed, n);
-      if (sym.isSymmetric) {
-        liveSymEl.style.display = "block";
-        liveSymEl.className = "sym-card is-sym";
-        liveSymEl.innerHTML = renderSymmetryHtml(sym);
-      } else {
-        liveSymEl.style.display = "none";
-      }
-    } else {
-      liveSymEl.style.display = "none";
+    const sym = placed.length >= 2 ? GeometryEngine.analyzeSymmetry(placed, n) : null;
+    liveSymEl.style.display = sym?.isSymmetric ? "block" : "none";
+    if (sym?.isSymmetric) {
+      liveSymEl.className = "sym-card is-sym";
+      liveSymEl.innerHTML = wonCurrentBoard ? getSymMeta(sym.code).desc : renderSymmetryHtml(sym);
     }
+    victoryEl.classList.toggle("show", wonCurrentBoard);
+    if (wonCurrentBoard) renderVictoryContent(sym);
+    else victoryEl.querySelector("details").open = false;
 
     // Update persistent SVG cell states smoothly (fade in/out forbidden cells)
     const placedSet = new Set(placed.map(p => p[0] + "," + p[1]));
@@ -2620,81 +3034,69 @@ const GameMode = (() => {
       rect.classList.toggle("is-free", !isB && !isP);
     });
 
-    const pad = 28, cell = 48, r = cell * 0.34;
     const allLinesLayer = document.getElementById("all-lines-layer");
-    if (showAllLines) {
-      const lOut = [];
-      for (const seg of lines) {
-        const x1 = pad + seg[0] * cell + cell / 2, y1 = pad + seg[1] * cell + cell / 2;
-        const x2 = pad + seg[2] * cell + cell / 2, y2 = pad + seg[3] * cell + cell / 2;
-        lOut.push("<line x1=\"" + x1 + "\" y1=\"" + y1 + "\" x2=\"" + x2 + "\" y2=\"" + y2 + "\" stroke=\"#6366f1\" stroke-opacity=\"0.28\" stroke-width=\"2.2\" stroke-linecap=\"round\"/>");
-      }
-      allLinesLayer.innerHTML = lOut.join("");
-    } else {
-      allLinesLayer.innerHTML = "";
-    }
+    allLinesLayer.innerHTML = showAllLines ? res.lines.map(lineSVG).join("") : "";
+    allLinesLayer.setAttribute("stroke-opacity", res.lines.length > 50 ? "0.13" : "0.28");
 
     const fxLayer = document.getElementById("fx-layer");
-    if (removedGhost) {
-      const gx = pad + removedGhost[0] * cell + cell / 2, gy = pad + removedGhost[1] * cell + cell / 2;
-      const top = gx + "," + (gy - r), right = (gx + r * 0.88) + "," + gy, bottom = gx + "," + (gy + r), left = (gx - r * 0.88) + "," + gy;
-      fxLayer.innerHTML = "<g class=\"crystal-ghost pop-out\"><polygon points=\"" + top + " " + right + " " + bottom + " " + left + "\" fill=\"#818cf8\" stroke=\"#4338ca\" stroke-width=\"1.6\"/></g>";
-      removedGhost = null;
-    } else {
-      fxLayer.innerHTML = "";
-    }
+    fxLayer.innerHTML = removed && !reducedMotion.matches
+      ? jewelSVG(removed, "crystal-ghost pop-out")
+      : flash.size ? '<g class="line-flash">' + Array.from(flash, lineSVG).join("") + '</g>' : "";
 
-    const ptsLayer = document.getElementById("points-layer");
-    const pOut = [];
-    for (const p of placed) {
-      const key = p[0] + "," + p[1];
-      const cx = pad + p[0] * cell + cell / 2, cy = pad + p[1] * cell + cell / 2;
-      const top = cx + "," + (cy - r), right = (cx + r * 0.88) + "," + cy, bottom = cx + "," + (cy + r), left = (cx - r * 0.88) + "," + cy;
-      const cls = key === lastAddedKey ? "crystal-node pop-in" : "crystal-node";
-      pOut.push("<g class=\"" + cls + "\">");
-      pOut.push("<circle cx=\"" + cx + "\" cy=\"" + cy + "\" r=\"" + (r * 1.18) + "\" fill=\"#6366f1\" fill-opacity=\"0.15\"/>");
-      pOut.push("<polygon points=\"" + top + " " + right + " " + bottom + " " + left + "\" fill=\"#4f46e5\" stroke=\"#312e81\" stroke-width=\"1.8\"/>");
-      pOut.push("<polygon points=\"" + top + " " + right + " " + cx + "," + (cy - r * 0.08) + "\" fill=\"#93c5fd\" fill-opacity=\"0.88\"/>");
-      pOut.push("<circle cx=\"" + (cx - r * 0.22) + "\" cy=\"" + (cy - r * 0.22) + "\" r=\"" + (r * 0.16) + "\" fill=\"#ffffff\" fill-opacity=\"0.92\"/>");
-      pOut.push("</g>");
-    }
-    ptsLayer.innerHTML = pOut.join("");
-    lastAddedKey = null;
+    const celebrate = added && wonCurrentBoard && !reducedMotion.matches;
+    const points = celebrate ? placed.slice().sort(([x, y], [a, b]) => (x + y) - (a + b) || x - a) : placed;
+    document.getElementById("points-layer").innerHTML = points.map((point, i) =>
+      jewelSVG(point, point === added ? "crystal-node pop-in" : "crystal-node", celebrate ? 120 + i * 55 : null)
+    ).join("");
 
-    drawHoverReasons(0, 0, null);
+    if (hoveredBlocked) drawHoverReasons(hoveredBlocked.x, hoveredBlocked.y, hoveredBlocked.reasons);
+    drawHintCell(activeHintCell);
     updateHoverUI(availCount);
   }
 
   function renderAll() { renderNSelector(); renderCollection(); renderBoardAndStatus(); }
 
   function doUndo() {
-    if (history.length === 0) return;
-    placed = history.pop(); wonCurrentBoard = false; victoryBaseKey = null;
-    victoryEl.classList.remove("show"); hoveredBlocked = null; lastAddedKey = null; removedGhost = null;
-    renderBoardAndStatus();
+    if (!history.length) return;
+    clearFeedback();
+    const previous = history.pop();
+    const undoPlacement = placed.length === previous.pts.length + 1 && previous.pts.every((p, i) => p === placed[i]);
+    const removed = undoPlacement ? placed[placed.length - 1] : null;
+    placed = previous.pts;
+    rotationDeg = previous.rot;
+    wonCurrentBoard = previous.won;
+    victoryBaseKey = previous.victoryBaseKey;
+    lastVictoryMeta = previous.lastVictoryMeta;
+    renderBoardAndStatus(null, removed);
   }
+
   function doReset() {
-    if (placed.length === 0) return;
-    history.push(placed.map(p => [p[0], p[1]]));
-    placed = []; wonCurrentBoard = false; victoryBaseKey = null; rotationDeg = 0;
-    victoryEl.classList.remove("show"); hoveredBlocked = null; lastAddedKey = null; removedGhost = null;
-    syncRotationBadges();
+    if (placed.length) saveMove();
+    else clearFeedback();
+    placed = [];
+    clearVictory();
+    rotationDeg = 0;
     renderBoardAndStatus();
   }
 
   btnUndo.addEventListener("click", doUndo);
+  btnHint.addEventListener("click", showHint);
+  if (btnToggleGuide && introCollapsibleEl) {
+    btnToggleGuide.addEventListener("click", () => {
+      const open = introCollapsibleEl.classList.toggle("is-open");
+      btnToggleGuide.setAttribute("aria-expanded", String(open));
+    });
+  }
+  if (helpDetailsEl && window.matchMedia && window.matchMedia("(min-width: 881px) and (min-height: 861px)").matches) {
+    helpDetailsEl.open = true;
+  }
   btnRotate90.addEventListener("click", rotate90);
   btnVictoryRotate.addEventListener("click", rotate90);
   btnReset.addEventListener("click", doReset);
   btnDeadendUndo.addEventListener("click", doUndo);
   btnDeadendReset.addEventListener("click", doReset);
   toggleLines.addEventListener("change", () => { showAllLines = toggleLines.checked; renderBoardAndStatus(); });
-  btnPlayAnother.addEventListener("click", () => {
-    placed = []; history = []; wonCurrentBoard = false; victoryBaseKey = null; rotationDeg = 0;
-    victoryEl.classList.remove("show"); hoveredBlocked = null; lastAddedKey = null; removedGhost = null;
-    syncRotationBadges();
-    renderBoardAndStatus();
-  });
+  btnPlayAnother.addEventListener("click", startFresh);
   btnNextLevel.addEventListener("click", () => { if (n < 10) setLevel(n + 1); });
   btnExportPng.addEventListener("click", () => { if (placed.length > 0) ExportEngine.downloadPng(placed, n, GeometryEngine.analyzeSymmetry(placed, n)); });
   btnExportSvg.addEventListener("click", () => { if (placed.length > 0) ExportEngine.downloadSvg(placed, n, GeometryEngine.analyzeSymmetry(placed, n)); });
@@ -2702,11 +3104,7 @@ const GameMode = (() => {
   submodeClassicBtn.addEventListener("click", () => setSubmode(false));
   submodeAllBtn.addEventListener("click", () => setSubmode(true));
 
-  function onLanguageChange() {
-    renderAll();
-    if (wonCurrentBoard) renderVictoryContent();
-  }
-  return { renderAll, onLanguageChange };
+  return { renderAll };
 })();
 
 // ==================== MODULE 5: APP SHELL & NAVIGATION ====================
@@ -2738,14 +3136,19 @@ const GameMode = (() => {
   });
 
   I18N.onChange(() => {
-    GameMode.onLanguageChange();
-    MapMode.onLanguageChange();
+    GameMode.renderAll();
+    if (activeMode === "map") MapMode.onLanguageChange();
   });
 
   document.querySelectorAll(".lang-btn").forEach(btn => {
     btn.addEventListener("click", () => {
       I18N.setLang(btn.dataset.lang, true);
     });
+  });
+
+  window.addEventListener("hashchange", () => {
+    const targetMode = window.location.hash === "#map" ? "map" : "game";
+    if (targetMode !== activeMode) switchMode(targetMode);
   });
 
   I18N.applyStatic();
