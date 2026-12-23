@@ -272,6 +272,7 @@
     margin-bottom: 16px;
     align-items: center;
   }
+  .filter-pill, .sticker-btn, .modal-close { touch-action: manipulation; }
   .filter-pill {
     border: 1.5px solid var(--border);
     background: var(--card);
@@ -1655,7 +1656,7 @@ const I18N = (() => {
       exportSummary: "Сохранить кристалл",
       btnGuideToggle: "Правила",
       victoryTitle: "🎉 Ура! Кристалл собран!",
-      btnPlayAnother: "✨ Найти другое",
+      btnPlayAnother: "✨ Найти ещё",
       btnExportPng: "🖼️ Скачать PNG",
       btnExportSvg: "📐 Скачать SVG",
       btnExportTxt: "📄 Скачать .txt",
@@ -1673,7 +1674,7 @@ const I18N = (() => {
       inspFlipY: "↕ Отразить",
       inspReset: "↺ Сбросить",
       inspCoordsLabel: "Координаты точек (столбец, строка от 1 до n):",
-      footerText: "Чистые кристаллы · Данные решений: архив Ахима Фламменкампа (n = 3..10, 307 уникальных кристаллов, 2 110 всех решений с учётом поворотов и отражений, проверено T = 0) · Работает полностью офлайн"
+      footerText: "Чистые кристаллы · Данные решений: архив Ахима Фламменкампа (n = 3..10, 307 уникальных кристаллов, всего 2 110 решений с учётом поворотов и отражений, проверено T = 0) · Работает полностью офлайн"
     }
   };
 
@@ -2060,20 +2061,21 @@ const ExportEngine = (() => {
     const pad = 42;
     const cell = 56;
     const gridSize = n * cell;
-    const width = gridSize + pad * 2;
+    const width = Math.max(520, gridSize + pad * 2);
     const height = headerH + gridSize + pad * 2;
     const r = cell * 0.34;
     const triples = GeometryEngine.countCollinearTriples(pts);
     const isRu = I18N.getLang() === "ru";
     const title = (isRu ? "Чистый кристалл " : "Pure crystal ") + n + "×" + n + " · " + pts.length + (isRu ? " точек · T = " : " points · T = ") + triples;
-    const subtitle = (isRu ? "Симметрия: " : "Symmetry: ") + getSymMeta(sym.code).label + " (" + sym.detail + ")";
+    const symMeta = getSymMeta(sym.code);
+    const subtitle = (isRu ? "Симметрия: " : "Symmetry: ") + symMeta.label + " — " + symMeta.name;
     const out = [];
     out.push("<?xml version=\"1.0\" encoding=\"UTF-8\"?>");
     out.push("<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 " + width + " " + height + "\" width=\"" + width + "\" height=\"" + height + "\">");
     out.push("<rect x=\"0\" y=\"0\" width=\"" + width + "\" height=\"" + height + "\" rx=\"16\" fill=\"#fdfaf5\"/>");
     out.push("<text x=\"" + (width / 2) + "\" y=\"30\" text-anchor=\"middle\" font-family=\"-apple-system,Segoe UI,Roboto,Arial,sans-serif\" font-size=\"20\" font-weight=\"800\" fill=\"#1f2937\">" + escapeXml(title) + "</text>");
     out.push("<text x=\"" + (width / 2) + "\" y=\"52\" text-anchor=\"middle\" font-family=\"-apple-system,Segoe UI,Roboto,Arial,sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#475569\">" + escapeXml(subtitle) + "</text>");
-    const gx = pad, gy = headerH + pad - 12;
+    const gx = Math.round((width - gridSize) / 2), gy = headerH + pad - 12;
     out.push("<rect x=\"" + gx + "\" y=\"" + gy + "\" width=\"" + gridSize + "\" height=\"" + gridSize + "\" rx=\"8\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"2\"/>");
     for (let y = 0; y < n; y++) {
       for (let x = 0; x < n; x++) {
@@ -2114,7 +2116,7 @@ const ExportEngine = (() => {
     const pad = 44;
     const cell = 64;
     const gridSize = n * cell;
-    const width = gridSize + pad * 2;
+    const width = Math.max(560, gridSize + pad * 2);
     const height = headerH + gridSize + pad * 2;
     const canvas = document.createElement("canvas");
     canvas.width = width * scale;
@@ -2130,14 +2132,14 @@ const ExportEngine = (() => {
     ctx.font = "800 22px -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Arial, sans-serif";
     ctx.textAlign = "center";
     const isRu = I18N.getLang() === "ru";
-    ctx.fillText((isRu ? "Чистый кристалл " : "Pure crystal ") + n + "×" + n + " · " + pts.length + (isRu ? " точек · T = " : " points · T = ") + triples, width / 2, 34);
+    ctx.fillText((isRu ? "Чистый кристалл " : "Pure crystal ") + n + "×" + n + " · " + pts.length + (isRu ? " точек · T = " : " points · T = ") + triples, width / 2, 34, width - 32);
 
     ctx.fillStyle = "#475569";
     ctx.font = "600 13px -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Arial, sans-serif";
     const subText = (isRu ? "Симметрия: " : "Symmetry: ") + getSymMeta(sym.code).label + " — " + getSymMeta(sym.code).name;
-    ctx.fillText(subText, width / 2, 56);
+    ctx.fillText(subText, width / 2, 56, width - 32);
 
-    const gx = pad, gy = headerH + pad - 12;
+    const gx = Math.round((width - gridSize) / 2), gy = headerH + pad - 12;
     ctx.fillStyle = "#ffffff";
     ctx.fillRect(gx, gy, gridSize, gridSize);
 
@@ -2645,7 +2647,7 @@ const GameMode = (() => {
       btnReset.disabled = false;
     } else if (res.type === "deadend") {
       noCompletion = true;
-      if (!btnUndo.disabled) btnUndo.classList.add("nudge-highlight");
+      if (!btnUndo.disabled) { void btnUndo.offsetWidth; btnUndo.classList.add("nudge-highlight"); }
     }
     updateHoverUI(currentAvailCount);
   }
@@ -2678,7 +2680,12 @@ const GameMode = (() => {
   }
 
   function setSubmode(isAdvanced) {
-    advancedMode = Boolean(isAdvanced);
+    const next = Boolean(isAdvanced);
+    if (next !== advancedMode && (activeHintCell || noCompletion)) {
+      clearFeedback();
+      updateHoverUI(currentAvailCount);
+    }
+    advancedMode = next;
     submodeClassicBtn.classList.toggle("active", !advancedMode);
     submodeClassicBtn.setAttribute("aria-pressed", String(!advancedMode));
     submodeAllBtn.classList.toggle("active", advancedMode);
@@ -2739,7 +2746,7 @@ const GameMode = (() => {
       hoveredBlocked = { x, y, reasons };
       drawHoverReasons(x, y, reasons);
       updateHoverUI(currentAvailCount);
-      hoverInfoEl.classList.add("shake");
+      (hoverInfoEl.classList.remove("shake"), void hoverInfoEl.offsetWidth, hoverInfoEl.classList.add("shake"));
       return;
     }
     saveMove();
@@ -2805,6 +2812,15 @@ const GameMode = (() => {
       Confetti.burst();
       renderNSelector();
       renderCollection();
+      if (window.innerWidth <= 880) {
+        window.setTimeout(() => {
+          if (!wonCurrentBoard) return;
+          const rect = victoryEl.getBoundingClientRect();
+          if (rect.bottom > window.innerHeight - 64) {
+            victoryEl.scrollIntoView({ behavior: reducedMotion.matches ? "auto" : "smooth", block: "nearest" });
+          }
+        }, reducedMotion.matches ? 50 : 650);
+      }
     }
   }
 
